@@ -1,0 +1,28 @@
+{
+  "about": "Kinds used in answer keys (D33, D34). Matches the kinds in the LabelMapper draft (D19), plus breadboard and other. 'other' = an electronic component not in this list. 'ignore' = an area with parts you can't separate or identify; Ada's boxes there are neither counted as invented nor as missed. Tools (D38): kinds starting with 'tool:' are scored separately from components and only on videos labeled after 2026-12-11.",
+  "kinds": [
+    "resistor",
+    "potentiometer",
+    "capacitor",
+    "diode",
+    "LED",
+    "transistor",
+    "chip",
+    "inductor",
+    "fuse",
+    "switch",
+    "battery",
+    "buzzer",
+    "motor",
+    "board/module",
+    "breadboard",
+    "tool: multimeter",
+    "tool: soldering iron",
+    "tool: screwdriver",
+    "tool: tweezers",
+    "tool: pliers/cutters",
+    "tool: test probe",
+    "other",
+    "ignore"
+  ]
+}

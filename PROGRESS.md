@@ -1,0 +1,1098 @@
+# Ada: progress notebook
+
+What we checked, what we found, and what it led to, in the order it happened.
+The current design is in [DESIGN.md](DESIGN.md). Decision IDs (D1, D2, ...) refer to it.
+
+Rules for this notebook:
+- Every check gets an ID (K-xx). Every prediction (P-xx) is written **before** the run,
+  with a pass rule, then scored **held** or **missed**. Misses stay on record.
+- Only our own measurements or sources we opened count as facts. Everything else is marked
+  *from memory*, *assumption* or *lead*.
+- Mistakes are corrected in place, with a note.
+
+## Pick-up card
+- **Where things stand (2026-12-14):** M1, M2, M3 done; M4 nearly done; M5 started.
+  - **Seeing:** `runs/kinds_mix` (YOLO11n, pretrained via D42, trained on our kinds D44 with ElectroCom61 +
+    AI Breadboard + Resistor Detection): 90.6% named right on our ElectroCom61 test, **8.0% on our 9 videos**
+    (see the correction table below). Main false alarms: text on screens (K-21), hands (K-20), boards in pieces.
+  - **Tags:** IouTracker (D45, D47, D50), 18.1 new tags per min on falcon_blink (from 52.9). Grouped display
+    (D46, P-23). Ada shows parts at conf 0.4 (D49).
+  - **Speed:** 29.8 ms per frame on the M1 GPU when plugged in (P-18); speed runs only on AC power.
+  - **Run Ada:** `python -m ada.run VIDEO --weights runs/kinds_mix/weights/best.pt`
+- **Next:** labeling plan for extra training frames plus "nothing here" negatives (PLAN.md, Next session).
+- Earlier pick-up notes, oldest first:
+- **Where things stand (2026-11-25, last session):** planning done; **M1 complete**; M2 in progress.
+  `mit_sp3` answer key complete. `mit_sp2`: frames picked with Bank's three bench stretches, Claude's
+  draft (with individual LEDs in 6 frames) merged; Bank was confirming drafts, last seen at
+  **13/18 labeled, 5 drafts to check**. Decisions D1 to D35 in DESIGN.md; D36 (display grouping)
+  parked as an open question.
+- **`mit_sp2` answer key complete (2026-12-11).** Both dev tutorial videos labeled.
+- **M2 test set: 9 dev videos labeled (2026-12-11).** Bank chose to start M3 now (thin kinds reported as "too few to judge"; add videos later).
+- **M3 task 1 done (2026-12-11):** group split made, leak check PASS. Task 3 decided: D41, train from scratch. Task 2 done: 61 classes mapped (`catalog/electrocom61_to_kind.json`, `ada/label_mapper.py`); 5 hidden. Next: task 4, install Ultralytics and train.
+- Mistake/limit (2026-12-11): first smoke run (batch 8, 2 loader workers) ran the Mac out of memory with VS Code
+  and Chrome open (Terminal 3.75 GB). Defaults changed to batch 4, workers 0. Real cause: disk nearly full
+  (0.7 GB free, so no room to swap); Bank freed ~30 GB (simulators, caches, an old download).
+- Smoke run (2026-12-11): Ultralytics 8.4.234, torch 2.15.0, MPS on M1. 1 epoch on 10% of train = 0.009 h
+  (32 s) incl. 10 s validation on all 356 valid images. Scores all 0, as expected after 1 epoch from scratch.
+  Rough estimate (one short run, first-epoch overhead included): ~4 min per full epoch, so 150 epochs ~10 h.
+- **CORRECTION (2026-12-13):** every "all videos", by-type, by-kind and by-size number from
+  `score_detections` before today counted 17 frames twice: it read merge_draft's `*.bak.json` backups as
+  well as the keys (170 frames reported; the 9 keys hold 153). Per-video lines were right. Fixed (backups
+  skipped, test added). **Rescored 2026-12-13** (153 frames, 538 parts); every verdict is unchanged:
+  | run | named right (was) | found (was) | invented/frame |
+  |---|---|---|---|
+  | scratch_n | 2.2% (2.2%) | 2.4% (2.3%) | 0.42 |
+  | scratch_n conf 0.05 (P-09) | 3.2% (3.1%) | 4.6% (4.5%) | 3.67 |
+  | scratch_n 1280 px (P-10) | 0.9% (0.9%) | 1.1% (1.1%) | 1.81 |
+  | pre_n (P-11) | 5.2% (5.0%) | 6.5% (6.3%) | 0.51 |
+  | kinds_mix (P-13) | 8.0% (7.7%) | 9.3% (9.0%) | 1.05 |
+  | kinds_mix 1280 px (P-14) | 4.6% (4.5%) | 5.4% (5.2%) | 1.39 |
+  P-12 corrected: median video part 0.401% (was 0.458%), ElectroCom61 parts **8.5x** larger (was 7.5x); medium
+  video parts 120 (was 139). (b) with pre_n: medium+large 28/194 = 14.4% vs tiny+small 0/344: gap 14.4 points,
+  still MISSED. Resistors on video unchanged (kinds_mix 5/30). P-01 gaps: 66.8 / 86.9 / 82.6 points.
+  New: scratch_n on ElectroCom61 by size: small 45.5%, medium 72.7%, large 81.3%.
+  Older numbers further down are left as first written; this table supersedes them.
+- **P-01 HELD, P-09 and P-10 MISSED (2026-12-11):** from scratch is 69% on ElectroCom61 but 2% on bench
+  video; not confidence, not plain enlarging. **P-11 MISSED (2026-12-12):** pretrained 92% on ElectroCom61 but 5% on video; only big things found.
+  P-12: video parts 7.5x smaller, but same-size parts still 0%. K-15/K-16: ElectroCom61 shows loose parts; our videos show parts in circuits. D43 (no own recordings),
+  D44 (train on kinds). P-13 MISSED (8.0% after correction, resistors 5/30), P-14 MISSED (1280 px worse). Bank chose option 2 first (build the demo with the
+  current detector, then label frames from other videos). M3 closed with `YoloDetector` in Ada
+  (`python -m ada.run VIDEO --weights runs/kinds_mix/weights/best.pt`). On the M1 GPU with the resize fix: 29.8 ms per
+  frame (P-18), under the 30 fps budget on this 15 fps video. Next: M4 (steady tags; D36 display). M5 leads: resize 12 ms, then detect 21 ms.
+- **P-08 HELD (mAP50 0.685 on valid).** M3 task 5: `tools/score_detections.py` written (5 rule tests + an
+  end-to-end run with a fake model). Next: Bank runs it, then P-01 is scored.
+- Full run `scratch_n` started 2026-12-11 15:23 (overnight, caffeinate). 188 batches per epoch, so batch 8
+  (the older train.py; batch 4 version not moved in), 0 loader workers, 2.2 GB GPU memory, 1.3 it/s
+  (~2.6 min per epoch incl. validation, so ~6.5 h for 150). Notes: MPS warns that two operations are not
+  deterministic (results may differ slightly on a rerun); Ultralytics wrote its labels cache into the
+  download folder (`.../test/labels.cache`), used for both train and val because both lists start there.
+- **`bigclive_20190203` and `bigclive_20200609` answer keys complete (2026-12-11).** Both dev (drafted by Claude, checked by Bank). Locked group: only the exit sign `bigclive_20181108` (downloading), for Bank to label alone.
+- **Very next task:** find videos beyond MIT (unboxing, repair, and the locked set from other creators).
+- **Open predictions:** P-01, P-04.
+
+## Contents
+- [Session 1 (2026-11-23): design](#session-1-2026-11-23-design)
+- [Checks](#checks)
+- [Predictions](#predictions)
+- [Mistakes and corrections](#mistakes-and-corrections)
+- [Next steps](#next-steps)
+
+## Session 1 (2026-11-23): design
+Design talk, step by step. Each step: question → choice → why → decision ID.
+
+| Step | Question | Outcome |
+|---|---|---|
+| 1 | What does "done" mean? | Demo (A), with study tips (B) noted along the way → D1 |
+| 2 | Fixed set of parts or any part? | Growing catalog; a part needs pictures + test frames to be labeled, + datasheet to be asked about → D2, D3 |
+| 3 | What does a label promise? | Kind always; value/part number only when "obvious" (confident + steady ~1 s); "even we can't tell if too small" → D4 |
+| 4 | One loop or two? | Two loops at the same time so the video never waits → D5 |
+| 5 | How do loops share the scene? | Lock + snapshot. Bank's point: questions are about parts by name, often already off screen → tags + basic scene memory → D6 |
+|  | Pausing | Bank: in real use you hold the camera on a part; pause is the stand-in → D7, later folded into D12 |
+| 7 | Tag style | Asked what engineers use → checked (K-01) → reference designators + kind → D8 |
+|  | Debugging | Bank: "anything that makes debug easier; make things small" → fakes for every part + JSON Lines log + separate scorer → D9, D10 |
+| 6 | Replay clock | Bank: design for the real camera; YouTube is the special case → D11, D12 |
+| 8 | What writes answers? | Bank chose a local model (b); 8 GB RAM noted → D13, D14. Then Q&A **parked** to focus on vision |
+|  | Milestones | Reordered vision-first; test set (M2) before any model (M3) |
+| 9 | How to score seeing? | Found / named right / missed / invented by IoU; flicker; speed → D15 |
+| 10 | Which frames to label? | 15 random + 5 held per video; own labeling tool. Bank: one `value` field is enough (null = not readable) → D16 |
+| 11 | Training data | Searched (K-02, K-03, K-04) → ElectroCom61; downloaded and checked (K-05, K-06, K-07) → D17, D18, D19 |
+| 12 | Tracker | Three classes (Matcher, TagKeeper, LabelVoter) so a failure points to one class → D20 (confirmed) |
+| 14 | Test videos | General purpose, three types tagged and scored separately; `other` for unknown parts → D22. 12 videos; Bank expects enough exist, so the YouTube count check (K-08) is skipped for now and done while picking videos in M2 → D23 |
+| 15 | M1 in detail | 10 small tasks, each with a "done when"; no YouTube needed for M1; prediction P-03 written. Two questions left open (display, YouTube download method) |
+| 13 | Outside code | Rule rewritten: well-known packages from pip/Homebrew allowed and pinned; code inside downloads, unneeded SDKs and others' pickles not allowed → D21 |
+
+Leads from earlier chats (unverified, not used as facts): the Aevumed chat's five-layer
+surgical-video pipeline and the suggestion that the temporal layer stands out; the
+predictions-first style from the XOR / carry-chain projects.
+
+## Session 2 (2026-11-25): planning continued
+| Step | Question | Outcome |
+|---|---|---|
+| 1 | Where does the video show in M1? | Bank chose the browser page from the start, then WebSocket over MJPEG so chat can reuse the connection → D24 |
+| 2 | How to get test videos? | Checked YouTube's Terms (K-08) → no downloading. Bank asked about playing YouTube in a page and reading frames: the page can't read the player's pixels (cross-site), screen capture is probably the same rules problem, and YouTube is test-only anyway → D25 |
+| 3 | Repo layout | App code, tests, tools (outside Ada), experiments, catalog; `data/` kept out of git; Bank sets it up with plain mkdir commands on the Desktop → D26 |
+| 4 | Choosing the detector | Checked licenses and pickle safety (K-09). Bank asked for the most common choice, like React for web → Ultralytics YOLO, with Ada released under AGPL-3.0; train on Mac first, Colab as fallback → D27, D28 |
+| 5 | README structure | Skeleton README with 8 Parts mapped to milestones and the tables/figures each one must produce → D29 |
+| 6 | Timeline | No deadline; session-sized tasks, a pick-up card, showable checkpoints → D30. Planning finished. |
+
+## Session 3 (2026-11-25): first check run, M1 started
+- Ran P-02: HELD. Group split planned (D31), new prediction P-04.
+- M1 task 1 done: `.venv` created in the repo; installed and pinned OpenCV 5.1.0, NumPy 2.5.5,
+  aiohttp 3.14.5 (`requirements.txt` from `pip freeze`); all three import.
+- M1 task 2 done: `ada/records.py` (Box, Frame, Detection, Track, Scene; frozen records),
+  10 tests pass on the Mac.
+- M1 task 3 done: `ada/clock.py` (Clock interface, RealClock, FakeClock with pause), 17 tests pass.
+- M1 task 4 done: `ada/video_source.py` (VideoSource interface, VideoFile with replay clock:
+  frame for current time, drops counted, no look-ahead, frozen on pause, edits marked), 26 tests.
+- M1 task 5 done: `ada/preprocessor.py` (resize to ≤ 640 wide, steadiness, sharpness), 31 tests.
+- M1 task 6 done: `ada/detector.py` (Detector, FakeDetector with delay), `ada/tracker.py`
+  (Tracker, FakeTracker, tag letters in one place), 35 tests.
+- M1 task 7 drafted: `ada/overlay.py`, `ada/web_view.py` (aiohttp, one WebSocket, newest frame only),
+  `ada/web/index.html`, temporary `ada/try_page.py`. Tested in the workspace end to end on a
+  made-up 1280×720, 30 fps clip: page served, ~30 fps delivered, 0 dropped, pause froze the clock.
+- First Mac run (iPhone clip `IMG_0338.MOV`): OpenCV opened it. Two runs: delivered 205 / dropped 56
+  and 206 / 55, i.e. about **21% dropped with a fake detector that takes 0 ms**. The page showed
+  "disconnected" because the video had already ended (and the old tab pointed at a stopped server).
+  Fixes: video now waits for the page to connect; a page that connects late gets the current frame;
+  the page reconnects by itself. 41 tests.
+- Second Mac run with the fixes: the page showed the video with the three fake boxes and the scene
+  list. Status at the end: t 4.4 s, 36.5 fps processed, 101 dropped (159 delivered).
+- Pause/Play checked on the Mac: paused at t 3.0 s, video and time froze, button switched to Play.
+  **M1 task 7 done.** Noticed: the status "fps" is frames shown ÷ total wall time, so it sinks
+  while paused (showed 5.4). Fix in task 9: fps over the last second of playing time only.
+- M1 task 8 drafted: `ada/event_log.py` (EventLog writing JSON Lines, thread safe; StageTimer;
+  FakeEventLog; read_log). `try_page` now logs every frame with ms per stage (read, pre, detect,
+  track, draw, encode, send) to `data/logs/` and prints the medians at the end. 46 tests.
+  **Task 8 done** on the Mac; P-05 scored (HELD, preprocessing is 75% of each frame).
+- M1 task 9 drafted: `ada/assistant.py` (owns all parts; `step()` handles one frame, `run()` the
+  whole video; logs `frame`, `tracks`, `command`, `run_end`), `ada/scene_state.py` (latest scene
+  under a lock), `ada/run.py` (command line, `--headless`, `--delay-ms`), `NullView`.
+  Preprocessing time now split into resize / steady / sharp. Page fps now measured over the last
+  30 frames, so it no longer sinks during a pause. `try_page.py` removed. 54 tests.
+  Workspace check (synthetic 1080 × 1920, 60 fps): resize 6.5, steady 0.9, sharp 3.7 ms.
+  **Task 9 done** on the Mac: 54 tests, page run fine, P-06 scored (HELD).
+- M1 task 10 drafted: `tools/scorer.py` (speed report: processed fps over playing time, dropped
+  share, latest frame lag, stage medians), `tools/make_clip30.py` (keeps every second frame).
+  `run.py` no longer prints its own summary; the Assistant logs `video_start` and the clock time
+  when it asks for each frame. 59 tests.
+- Fixed while testing: lag was first measured *after* reading the frame, which added the read
+  time (40.5 ms in a dry run); it now uses the time Ada asks (32.9 ms max, under one frame).
+- **Task 10 done** on the Mac: 59 tests; P-03 MISSED, P-07 MISSED (both on drop share; the
+  lag rule held). **M1 complete** (all 10 tasks).
+- README Part 1 written (Figure 1 cropped from Bank's screenshot; Tables 1 and 2 from the pasted
+  Mac outputs). `experiments/part1_skeleton/summarize.py` rebuilds both tables from the logs and
+  saves `results.json`. **Checked on the Mac logs:** all numbers match; the one estimate in the
+  README (processed fps "≈ 47") corrected to the measured 47.5.
+- **Correction (K-10):** my guess that "the pipeline is too slow" was aimed at the wrong question.
+  The clip is **60 fps**, not 30, so dropping frames is the live rules working as designed.
+  Ada processed about 36 fps with the page open (≈ 27 ms per frame, inside the 33 ms budget for
+  30 fps video) and about 47 fps without it (205 of 261 frames over 4.35 s).
+
+## Session 4 (2026-11-25): M2 started
+- M2 task list: (1) collect videos, (2) video list file, (3) frame picker, (4) labeling tool, (5) label.
+- First source found (K-11): MIT OCW RES.3-002, 15 Arduino student-project videos, CC BY-NC-SA 4.0,
+  MP4 downloads offered by MIT (hosted on archive.org). Bank downloaded all 15 to `data/videos/mit/`.
+  Rule set: one course filmed the same way = one creator, so all MIT videos are **dev only**
+  (D23, leakage); unused ones are spares and are never trained on.
+- `experiments/part2_test_set/videos.csv` started (one row per video). `tools/skim_videos.py`
+  prints each video's fps, length and size and writes a 12-frame contact sheet per video.
+- Skimmed the 10 MIT videos that downloaded (all 640 × 360, 30 fps, "300k" low bitrate; several open
+  with a card saying the quality is the best available). Most show people, not parts.
+  **Picked for dev:** Short Project 3 (calculator, bench about 30 to 140 s) and Short Project 2
+  (bench about 62 to 135 s). Spares: Short Project 1, Long Projects 1 and 2. Rejected: 5 others.
+  Bench times are from the contact sheets; Bank to confirm by watching.
+- D32: frame picking = 15 random inside the bench stretch + 5 held + 3 random outside ("no parts").
+- M2 task 3 drafted: `tools/pick_frames.py` (seeded, frames ≥ 2 s apart, skips title cards,
+  saves PNGs to `data/frames/<id>/` and starts `data/answer_keys/<id>.json`; never overwrites a key).
+  66 tests.
+- Ran the picker on `mit_sp3` (Mac): 18 frames, 15 inside + 3 outside, no held. 13 of 15 inside frames
+  show the bench clearly; outside frames at 16.2 and 20.3 s show only people (good "no parts" tests);
+  the outside frame at 142.6 s still shows the bench, because the stretch end (140 s, from the
+  contact sheet) was early. Kept the set as picked (choosing again after seeing frames would look
+  like picking); every frame is labeled by what is visible anyway.
+- Seen in the frames: the round yellow and red parts look like push buttons with caps, not LEDs,
+  although the description says LEDs. Led to D33 (labeling rules).
+
+## Session 5 (2026-11-25 evening): `mit_sp2`
+- Bank watched `mit_sp2` ("Back in Black Light Show"): the bench is on screen in three stretches,
+  0:16 to 0:25, 1:00 to 1:08, 1:30 to 2:20 (my contact-sheet guess of 62 to 135 s missed the first one).
+  `pick_frames.py` now accepts several stretches (`bench` column, e.g. `16-25;60-68;90-140`); 74 tests.
+- The picker refused to run because `mit_sp2.json` already existed: it had been picked this morning
+  with my wrong single stretch (62 to 135 s). Nothing was labeled in it yet, so it was deleted
+  (key + frames) and picked again with Bank's stretches. Reason for redoing: the stretch definition
+  was wrong (found by watching), not the difficulty of the frames.
+- Fixed the ResourceWarning: it came from the test file opening the key without closing it.
+- Re-picked `mit_sp2` (18 frames). Claude drafted labels (`experiments/part2_test_set/mit_sp2_draft.json`):
+  small breadboard on the laptop (LEDs and buttons inside it as `ignore`), Arduino board (model not
+  readable, so no value), breadboard with red/green/blue LEDs (LED rows as `ignore`); 3 frames with
+  blur or a far camera fully `ignore`; 3 outside frames empty (people). D35 extended: drafts for dev
+  videos only, locked videos labeled by Bank alone.
+- Bank asked for individual LEDs. Added one box per LED (red, green, blue) on the right breadboard in
+  the 6 clearest frames (19.7, 103.6, 110.7, 114.8, 123.1, 137.1 s), 10 to 13 LEDs each, read from
+  6x zoomed crops; the lowest blurry rows stay `ignore`. LEDs are about 8 x 12 px, so IoU 0.5 is
+  harsh for them: question for M3 (report small parts separately or use a looser threshold).
+- Bank: the real app must not show clustered tags like this. Idea D36 noted in DESIGN.md open
+  questions; to discuss later (before M4).
+- **2026-12-11: `mit_sp2` answer key complete** (Bank confirmed 18/18). Both dev tutorial videos are labeled.
+- Searched for more videos: NYU ITP physical computing tutorials (Vimeo; no license or download shown)
+  and "Circuits I" lab videos on Manifold (download offered; no license or author shown). Bank decided
+  not to email creators (D37), so ITP is out unless a license and download turn up.
+- Bank looked at three Big Clive videos (exit sign, UVC lamp, LED wall light): sharp, close, well lit.
+  Bank: tools should be labeled too, so D38 (tools as `tool:` kinds, scored separately).
+- Moved `bigclive_20190203` (LED wall light) and `bigclive_20200609` (UVC lamps) into
+  `data/videos/bigclive`; exit sign still downloading. Contact sheets: top-down bench view in all
+  frames; mostly products (bulbs, lamp housing, driver box, LED strip) plus multimeter, clamp meter,
+  power meter, pliers, magnifier; 20200609 has hand-drawn circuit diagrams at about 472 s and 535 s.
+  Agreed D39 (how to label products and unlisted tools). `bigclive_20190203`: Bank watched; whole
+  video is bench (the start and 3:55-4:27 show the product in packaging), so it gets no outside frames.
+  Frames picked: seed 807814794, 15 in, 0 out, 0 held. Bank asked Claude to draft the labels, so the
+  video moved from locked to dev (D35: drafts only on dev videos) and is excluded from study B.
+  `bigclive_20200609` and the exit sign stay locked.
+- Claude drafted `bigclive_20190203` (15 frames, 35 boxes): 29 `ignore` (products, LED strip,
+  clamp meter, red test box), 4 pliers, 1 multimeter, 1 board/module (bare driver board at 741.78 s).
+  Only 6 boxes are scored, and only 1 is a component: in this repair video almost everything on the
+  bench is a whole product. It mainly tests tools and false alarms (Ada inventing parts on products).
+- Bank checked all 15 frames (2026-12-11). Rule of thumb from Bank: unusual objects are not named;
+  `ignore` box if Ada could mistake them for a part, otherwise no box (fits D39).
+- `bigclive_20200609`: Bank chose the whole video as bench (0:00-12:35), so no outside frames from
+  Big Clive. The "nothing here" test now rests on the 3 outside frames of each MIT video.
+- Bank wanted tool frames. Instead of more random frames (re-rolling would be cherry-picking), used
+  D32 held frames for the first time: Bank marked tool stretches 1:10-2:00, 3:13-3:52, 10:27-12:00;
+  5 times drawn inside them with seed 20261211. First random pick (seed not recorded) discarded
+  before any labeling and picked again.
+- Bank asked Claude to draft `bigclive_20200609` too, so it moved to dev. Locked group now empty
+  except the exit sign (`bigclive_20181108`, still downloading). Study B needs videos Bank labels alone.
+- Claude drafted `bigclive_20200609` (20 frames, 66 boxes): 46 ignore, 8 capacitor, 7 board/module,
+  3 multimeter, 2 test probe. Two diagram frames (471.84, 497.65) have no boxes. Bank checked all 20 (2026-12-11).
+- `bigclive_20181108` (exit sign, 17:44) downloaded and skimmed: close-up boards with many parts; the
+  hardest and most useful Big Clive video. Whole video as bench, no held frames. Bank asked Claude to
+  draft it too, so it moved to dev. **Locked group is now empty**: study B needs new videos labeled by
+  Bank alone, most likely Bank's own iPhone recordings (D37).
+- Claude drafted `bigclive_20181108` (15 frames, 1920x1080, 167 boxes): 40 ignore, 30 capacitor,
+  29 switch, 14 buzzer, 13 board/module, 13 battery, 13 LED, 11 inductor, 3 screwdriver, 1 multimeter.
+  Transformer and choke labeled `inductor`. Parts under the clear film in the housing frames: ignore.
+  Black round part near the board edge and tiny crystal/chip: ignore (unsure).
+- Bank confirmed all 15 frames but said he cannot tell whether the part kinds are correct. So this key
+  is really Claude's labels with Bank checking boxes and positions, not kinds. Scores on this video measure
+  agreement with Claude's labeling, not checked truth. To strengthen: Bank learns to recognise the main
+  kinds (see LEARNING) and rechecks the 4 board close-ups (840, 845, 927, 970 s).
+- D40: Bank asked Claude to draft all answer keys from now on. Study B parked (no non-AI keys). Added L-32.
+- Kind count from drafts: no resistors, chips, transistors, diodes yet. Downloaded 4 videos to fill the gap:
+  `falcon_pushbutton`, `falcon_blink` (tutorial), `scanlime_008`, `scanlime_014` (kit). Contact sheets show
+  resistors, 8-pin chip, Arduino ATmega, 2N7000 transistor, soldering iron. Stretches set from contact
+  sheets (not watched): code/browser screens used as outside frames for the Falconphysics videos.
+- Claude drafted `falcon_pushbutton` (18 frames, 1280x720 letterboxed, 95 boxes): first resistors (12) and
+  chips (20: ATmega, FTDI, one small SOIC). Crystal labeled `other`; scissors `ignore` (D39); 3 code frames empty. Bank confirmed (2026-12-11).
+- Claude drafted `falcon_blink` (18 frames, 1024x768, 52 boxes): mostly breadboard and Arduino; 6 resistors,
+  2 LEDs, 9 chips. Two browser frames empty (a photo of a breadboard on a web page gets no box, like D39 diagrams).
+- Claude drafted `scanlime_014` (15 frames, 640x360, 17 boxes): first transistor (2N7000), 5 resistors, a piezo
+  disc as buzzer, pile of 1N400x diodes as ignore. 10 frames have no parts (screens, 3D prints, resin): heavily
+  edited maker video, not a steady bench view; weakest video in the set.
+- Claude drafted `scanlime_008` (16 frames, 640x360): kit PCB through the build, resistors, LEDs, transistor,
+  LM331 chip, cutters, screwdriver; oscilloscope and USB meter `ignore`; 4 datasheet frames empty.
+- 2026-12-11: Bank confirmed `falcon_blink`, `scanlime_014`, `scanlime_008`. Test set: 9 dev videos, 3 types
+  (tutorial 4, repair 3, kit 2), all drafted by Claude (D40). Still thin: resistor ~12, chip ~6, transistor 2,
+  diode 0 different parts. Next: decide more videos vs start M3.
+
+## Checks
+
+### K-01 What tag style do engineers use?
+- **Why:** choosing tag style for D8.
+- **What we did:** web search on reference designators.
+- **Found:** a reference designator is usually one or two letters plus a number (R13, C1002)
+  ([Wikipedia: Reference designator](https://en.wikipedia.org/wiki/Reference_designator)).
+  IEEE 315 lists the class letters (R resistor, C capacitor, K relay; U inseparable assembly,
+  A separable assembly). ASME Y14.44-2008 covers reference designations and was reaffirmed in
+  2024 ([ASME page](https://asme.org/codes-standards/find-codes-standards/y14-44-reference-designations-electrical-electronics-parts-equipment)).
+  Letters vary between systems (one uses N/D for analog/digital chips).
+- **Not found:** any source on what engineers prefer *in a live video app*.
+- **Led to:** D8, `U1 · chip` style.
+
+### K-02 Which public datasets could train Ada?
+- **Why:** M3 needs training data (Step 11).
+- **What we did:** four web searches (general, ElectroCom61, Roboflow, Kaggle); opened the
+  most promising pages.
+- **Found (candidates):**
+  - ElectroCom61: 2,121 images, 61 classes ([paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11847280),
+    [Mendeley data](https://data.mendeley.com/datasets/6scy6h8sjz)).
+  - Sem2L1 "Electronic components" on Roboflow: 16 kit-like classes, CC BY 4.0, image count unclear
+    ([page](https://universe.roboflow.com/sem2l1/electronic-components-vfiqs-xreon)).
+  - Roboflow-100 "circuit-elements": 45 classes, CC BY 4.0, likely PCBs; class list has
+    duplicates like "Resistor" / "Resistort" / "Ressistor".
+  - PCB Component Detection (Dataset Ninja): 1,410 images, 9 classes, CC0, recycling PCBs.
+- **Led to:** D17 (check licenses and samples by hand; zip export only; `LabelMapper` for messy names).
+
+### K-03 What is ElectroCom61 like?
+- **What we did:** opened the Data in Brief article (2025, DOI 10.1016/j.dib.2025.111331).
+- **Found:** three smartphone cameras; wooden desk, ceramic floor, dark desk backgrounds;
+  several angles incl. close-ups; 6 to 12 components per photo; **no breadboards mentioned**.
+  Authors' limits: 640×640 resize may distort and lose detail; capacitors vs resistors
+  sometimes confused.
+- **Led to:** P-01 (domain shift to bench video).
+
+### K-04 What is ElectroCom61's license?
+- **Found:** article is CC BY (covers the article). Our fetch of the Mendeley page found no
+  dataset license. **Bank checked the page: MIT.** The download's `data.yaml` (Roboflow copy)
+  says **CC BY 4.0**.
+- **Led to:** D18: use it; credit the paper and both pages; note the difference in the repo.
+
+### K-05 Is the download safe? (2026-11-23)
+- **What we did:** moved `archive (2).zip` into `~/Downloads/untrusted/electrocom61/`, listed
+  contents before unzipping, then counted file types.
+- **Found:** 2121 `jpg`, 2123 `txt` (2121 labels + 2 READMEs), 1 `yaml`, 1 `csv`, 1 `zip`
+  (the original). No code, no pickles.
+- **Led to:** safe to read as plain text / images.
+
+### K-06 How many examples per class?
+- **What we did:** counted the first field of every label line (`awk`, no Python).
+- **Found:** 61 classes, **10,817 boxes** (all splits together), 79 to 306 per class, median 170.
+  Fewest: RFID-Scanner (79). Most: IC-Chip (306). Resistor 150, LED-Light 257, Arduino-Uno 153.
+- **Shows:** classes are fairly balanced; none is starved.
+- **Does not show:** per-split counts (train vs test), or box sizes.
+- **Led to:** D19 (train on all 61). The narrow range means the "data vs accuracy" plot
+  **[B]** won't show much from this dataset alone.
+
+### K-07 What's in the CSV?
+- **What we did:** read its first 5 lines.
+- **Found:** columns `IMAGE_NAME, TYPE_OF_OBJECTS, OBJECT_NAME, BACKGROUND, DEVICE_NAME, DATA_TYPE`.
+  The first four rows are **the same six parts photographed seconds apart**
+  (11:36:20, :26, :39, 11:37:19), all on Wooden background, REDMI phone, Train.
+- **Shows:** many images are near-duplicates of each other.
+- **Led to:** P-02 (possible leakage between train and test).
+
+### K-13 Our group split of ElectroCom61 (D31, M3 task 1, 2026-12-11)
+- **What we did:** `experiments/part3_detector/make_split.py` (seed 20261211) on the download; reads only
+  the CSV and file names. Twin rule as P-02; whole twin chains go to one split, aiming 70/20/10.
+- **Pass rule (set before running):** 0 valid/test images with a twin in train.
+- **Result: PASS.** 2,121 images → 1,774 placed in 716 groups (largest 25 photos). Train 1,503, valid 356,
+  test 176 (of the placed images: 70.0 / 20.1 / 9.9 %). Unplaceable: 189 without timestamp and 72 others
+  went to train; 86 were dropped for being within 60 s of a valid/test photo. 1,503 + 356 + 176 + 86 = 2,121.
+- **Shows:** by our twin rule, nothing in valid/test has a near-copy in train (the official split had 42%).
+- **Does not show:** the 189 photos without a timestamp could still be copies of test photos (can't be
+  checked, so they stay in train, as D31 says); twins the 60 s rule misses (e.g. same parts photographed
+  minutes apart) are not caught.
+- **Led to:** M3 task 2 (class mapping) and task 4 (training); P-04 compares this test split with the official one.
+
+### K-08 Can we download YouTube videos for testing? (2026-11-25)
+- **Why:** M2 needs test video files.
+- **What we did:** opened YouTube's Terms of Service ([link](https://www.youtube.com/static?template=terms)).
+- **Found:** "Permissions and Restrictions" forbids accessing, reproducing, downloading or
+  distributing content except as expressly authorized by the Service or with prior written
+  permission from YouTube and rights holders; also forbids access by automated means.
+- **Led to:** D25 (download-allowed sources or creator permission). Not legal advice.
+- Note: the earlier "K-08" (counting YouTube videos) was never run; the video-count check
+  now happens while collecting from download-allowed sources in M2.
+
+### K-09 Detector licenses and weight-loading safety (2026-11-25)
+- **Why:** choosing the detector (planning #4).
+- **Found:**
+  - Ultralytics YOLO: free license is AGPL-3.0; complying means publicly releasing the complete
+    source of the whole derivative work, including scripts, configs and, where applicable, model
+    weights; otherwise an Enterprise License is needed ([ultralytics.com/license](https://ultralytics.com/license)).
+  - RF-DETR: detection sizes Nano, Small, Medium, Large are Apache 2.0; Atto, Femto, Pico, XL, 2XL
+    use Roboflow's Platform Model License ([roboflow.com/model-licenses/rf-detr](https://roboflow.com/model-licenses/rf-detr)).
+  - torchvision detectors (e.g. Faster R-CNN MobileNetV3 320 FPN): detection module is Beta.
+    torchvision license believed BSD, not checked.
+  - PyTorch: `torch.load(weights_only=True)` restricts unpickling to plain tensor state dicts and
+    is the default since 2.6, but the docs still say never to load data from untrusted sources
+    ([PyTorch serialization notes](https://docs.pytorch.org/docs/stable/notes/serialization.md)).
+- **Led to:** D27 (Ultralytics YOLO, Ada under AGPL-3.0), D28.
+
+### K-10 What is the test clip? (2026-11-25)
+- **What we did:** read the clip's properties with OpenCV.
+- **Found:** `IMG_0338.MOV` is 59.98 fps, 261 frames (4.35 s), 1080 × 1920 (portrait).
+- **Shows:** drops in the first runs came from a 60 fps source, not a slow pipeline.
+- **Raised:** (1) the 33 ms target assumes 30 fps video; 60 fps sources will always drop frames
+  under live rules, which is correct behaviour, so scores should report processed fps, not drops
+  alone. (2) The Preprocessor limits width only, so a portrait clip stays 640 × 1138; limiting the
+  longer side may be better (decide in M5). (3) P-03 needs a 30 fps clip as written.
+
+### K-11 Where can test videos come from? (2026-11-25)
+- **Found:** MIT OpenCourseWare RES.3-002 (2017) lists 15 project videos, each with an MP4 download
+  hosted on archive.org; license CC BY-NC-SA 4.0
+  ([videos page](https://ocw.mit.edu/courses/res-3-002-collaborative-design-and-creative-expression-with-arduino-microcontrollers-january-iap-2017/resources/videos/)).
+  Leiden University's "This is Arduino" lectures: no download option or video license stated.
+  Arduino Starter Kit tutorials (2013, said to be CC): hosting not checked.
+- **Led to:** MIT videos as the first dev source; locked videos must come from other creators.
+
+### K-12 More video sources with license and download (2026-12-11)
+- **What we did:** searched archive.org's catalogue for Arduino/breadboard/soldering videos with a
+  Creative Commons license, skipping `youtube-*` items (third-party copies of YouTube videos), then
+  opened the metadata of three candidates.
+- **Found:**
+  - **Big Clive** (teardowns and repairs of cheap electronics): about 900+ items `bigclive_YYYYMMDD`,
+    e.g. "Inside Poundland's £2 bubble machine" (2019), CC BY-NC-ND 4.0, MP4 854×480 and WebM
+    1920×1080 downloads. Uploaded by the account "BigCliveArchive"; the page links to Big Clive's
+    site but does not say who runs the account (not confirmed to be him).
+  - **Falconphysics** (Divine Child High School, 2010): "Setting up Push Button" (Arduino), CC BY-NC-SA
+    3.0, MP4 1280×720, 6 min; also "Setting up Blink". Most of its 50 items are physics, not electronics.
+  - **scanlime** (Micah Elizabeth Scott): 8 items, e.g. "Boldport #2 - Superhero" (an electronics kit),
+    CC BY-ND 3.0, MOV 1920×1080, uploaded by her own address.
+  - Other identifiers to check: HamNation, The Ben Heck Show, `arduino_uno`, `intro-ardu-nano`,
+    `serial_buttons`, `diferencias-breadboards-grandes-800-puntos`.
+- **Notes:** "ND" (no derivatives) licenses are fine for private testing, but annotated clips of
+  those videos should not be published in the demo.
+- **Led to:** candidate list for D23 (Big Clive = repair type; Falconphysics = tutorial; scanlime = kit).
+
+## Predictions
+
+### P-01 Domain shift (open; scored at M3)
+- **Prediction:** a detector trained on ElectroCom61 scores clearly lower on our YouTube test
+  frames than on ElectroCom61's own test split (no breadboards, no video blur in training data).
+- **Pass rule:** "named right" on YouTube is at least 15 points below its own test split.
+- **Result (2026-12-11): HELD.** Drawn frames checked (mit_sp3 44.51 s, bigclive_20181108 178.89 s,
+  falcon_blink 22.31 s): key boxes sit on the parts, so the low score is not a coordinate bug. `scratch_n`, conf 0.25,
+  640 px. Named right: ElectroCom61 test (our split, 176 photos, 889 parts) **69.1%** (found 76.8%,
+  0.85 invented per photo); all 9 videos (170 frames, 557 parts) **2.2%** (found 2.3%, 0.38 invented per
+  frame). Gap 66.9 points. By type: kit 8.6%, tutorial 2.3%, repair 0.0%. Best videos: falcon_blink 13.5%,
+  scanlime_008 12.5%; 0% on both MIT videos and all three Big Clive videos. Per kind: breadboard 9.7%,
+  board/module 3.6%, every other kind 0%. (First run without falcon_blink: 1.0% on 152 frames.)
+- **Shows:** the detector learned ElectroCom61's photos, not parts in general. On video it draws few boxes,
+  and the ones it draws are large and loose (one box over most of the exit sign; a breadboard box that
+  covers only part of the breadboard); on mit_sp3 it draws none. Small parts are never boxed.
+- **Does not show:** why. Next checks: P-09 (confidence) and P-10 (image size).
+
+### P-02 Group leakage (open; checked before M3, no training needed)
+- **Prediction:** photo groups (same parts, taken within ~1 min) are split across Train and Test,
+  so ElectroCom61's official test split leaks.
+- **Pass rule:** > 20% of Test images have a photo from the same group in Train.
+- **If it holds:** make our own split by group (whole groups go to train **or** test).
+- **Method (fixed before running):** `experiments/p02_leakage.py`. Two photos are **twins** if
+  they have the same set of part types (counts ignored), same background, same phone, and were
+  taken ≤ 60 s apart (time from the file name). Splits read two ways: from the downloaded
+  train/valid/test folders (the split we'd train with) and from the CSV's `DATA_TYPE`.
+  Script tested on a made-up 6-row dataset first (got the expected 1 of 2).
+- **Result (2026-11-25): HELD.**
+
+  *Table P-02. Test images with a twin in Train (twin = same part types, background, phone, ≤ 60 s apart).*
+  | Split read from | Train | Valid | Test | Test with a twin in Train |
+  |---|---|---|---|---|
+  | Downloaded folders (the split we'd train with) | 1,237 | 412 | 185 | **78 / 185 = 42.2%** |
+  | CSV `DATA_TYPE` | 1,321 | 376 | 185 | **132 / 185 = 71.4%** |
+
+  Coverage: CSV has 2,071 rows (1,882 with a timestamp in the name, 189 without); 1,834 matched
+  one folder image, 48 matched images in more than one split ("ambiguous"), 0 not found.
+  The download has 2,121 images, so about 50 images have no CSV row.
+- **Shows:** ElectroCom61's test split leaks. In the split we'd train with, 42% of test images
+  have a near-duplicate in training, so its official test score will be too high.
+  The folder split and the CSV split differ (the Roboflow export was re-split).
+- **Does not show:** how much the score is inflated (needs training, P-04); whether the 60 s
+  rule is the right cut-off (not varied); anything about the 237 images left out (189 without
+  timestamp + 48 ambiguous). The 48 ambiguous ones (same second, different splits) look like
+  more duplicates but were not counted.
+- **Led to:** D31 (our own group split) and P-04.
+
+### P-03 Replay clock drops frames like live (open; scored at end of M1)
+- **Prediction:** with a 30 fps clip and a FakeDetector that waits 50 ms, Ada handles
+  ~20 frames/s (1 s ÷ 50 ms), so ~1/3 of frames are dropped.
+- **Pass rule:** dropped share between 25% and 40%, and no frame shown later than its
+  time + one frame.
+- **How "shown later" is measured (fixed before the Mac run):** for each frame, the clock time
+  at the moment Ada asks for the newest frame minus that frame's own time (scorer: "latest frame
+  lag"); it must stay under one frame (33.3 ms at 30 fps).
+- **Warning before the Mac run:** a workspace dry run (synthetic clip, same settings) dropped
+  55%. The prediction counted only the 50 ms detector delay and ignored the ~20 ms the other
+  stages take (P-05), so it will probably miss. It stays as written; see P-07.
+- **Result (2026-11-25, Mac, `clip30.avi` = every second frame of `IMG_0338.MOV`, 131 frames at
+  29.99 fps, `--headless --delay-ms 50`): MISSED.** Dropped **61.1%** (80 of 131), outside 25 to 40%.
+  Latest frame lag 32.8 ms max, under 33.3 ms, so the lag half of the rule held.
+
+  *Table P-03. Speed report.*
+  | processed fps | dropped | lag max | read | pre | detect | other | total |
+  |---|---|---|---|---|---|---|---|
+  | 11.5 | 61.1% | 32.8 ms | 14.59 | 15.03 | 55.04 | 2.92 | 87.60 |
+
+- **Why it missed:** the frame cost 87.6 ms, not 50. The prediction ignored every stage except
+  the fake delay. 1000 / 87.6 = 11.4 fps handled, matching the 11.5 measured, so the drop share
+  follows the per-frame cost exactly.
+- **Shows:** the replay clock behaves like live, which is what P-03 was really testing: Ada never
+  got a frame older than one frame (lag ≤ 32.8 ms), and slowness turned into dropped frames,
+  not into falling behind.
+- **Does not show:** behaviour with a real detector or a real camera.
+
+### P-07 Drops with the full cost per frame (open; scored with P-03)
+- **Prediction:** with the 30 fps clip and `--delay-ms 50`, each frame costs about
+  50 + 20.5 (other stages, P-05) = 70.5 ms, so Ada handles about 1000 / 70.5 = 14.2 fps of 30,
+  and about 53% of frames are dropped.
+- **Pass rule:** dropped share between 45% and 60%, and latest frame lag under 33.3 ms.
+- **Honesty note:** written after seeing the workspace dry run (55%), so it is not a blind
+  prediction; the arithmetic uses only the Mac numbers from P-05.
+- **Result (same run as P-03): MISSED.** Dropped 61.1%, just outside 45 to 60%; lag 32.8 ms held.
+- **Why it missed:** two costs I didn't expect:
+  - `read` was **14.6 ms** here vs 2.1 ms in P-05. The 30 fps copy is MJPG in .avi, which the Mac
+    decodes in software, and each read also grabs the skipped frames; the iPhone's HEVC file is
+    decoded by the Mac's video hardware. So the test clip's format changed the cost.
+  - `detect` was **55.0 ms** for a 50 ms sleep: the operating system wakes the program ~5 ms late.
+- **Raised:** (1) test clips should keep a hardware-decoded format (H.264/HEVC), or the read cost
+  will distort speed results; (2) a sleep is not an exact delay, so fake delays should be
+  reported as measured, not as set.
+
+### P-08 How good is YOLO11n from scratch on ElectroCom61? (open; scored after M3 task 4)
+- **Why:** D41 chose from scratch (no pretrained weights). We need to know if that is good enough.
+- **Prediction (a guess, not from a source):** after 150 epochs, mAP50 over the 61 classes on our
+  group-split **valid** set is at least 0.50.
+- **Pass rule:** mAP50 (valid, best epoch) ≥ 0.50 → HELD; below → MISSED. If MISSED, revisit D41
+  (pretrained weights) with this number as the reason.
+- **Result (2026-12-11): HELD.** `runs/scratch_n`, 150 epochs in 5.47 h on the M1. Best weights on valid
+  (356 images, 2,118 boxes): **mAP50 0.685**, mAP50-95 0.436, precision 0.635, recall 0.666.
+  Inference 1.7 ms per image (plus 15.3 ms postprocess).
+- **Shows:** from scratch is good enough on ElectroCom61-style photos to keep D41 for now.
+- **Does not show:** anything about bench video (that is P-01); valid also picked the best epoch, so it is
+  slightly optimistic (the 176-image test split is the honest number, not yet run). Classes with very few
+  valid boxes (ESP32 1, GSM 1, IC-Base-14 2, Trimmer-Pot 3, Motion 3) give unreliable scores.
+- **Raised:** the kinds our videos need most are among the weakest classes: Resistor 0.44, IC-Chip 0.57,
+  BJT 0.37, MOSFET 0.39, IGBT 0.49, Zener 0.15, Capacitor-10mf 0.34, Fuse 0.34 (precision 1, recall 0).
+  Some may be confusions between look-alike classes that map to the same kind (e.g. three transistor
+  classes), which our kind-level scoring would forgive. Also: P-04 as written needs a second model trained
+  on the official split, because our train list contains photos from the official test folder.
+
+### P-09 Does Ada see parts in video but with low confidence? (open)
+- **Prediction (a guess):** lowering the confidence cut-off from 0.25 to 0.05 raises "found" on the videos
+  from 1.2% to at least 10%.
+- **Pass rule:** found ≥ 10% at conf 0.05 → HELD (she sees parts but is unsure); below → MISSED.
+- **Result (2026-12-11): MISSED.** Found on videos 2.3% → **4.5%** (named right 3.1%), while invented boxes
+  rose from 0.38 to 3.58 per frame. ElectroCom61 test: found 76.8% → 94.4%.
+- **Shows:** low confidence is not the main reason; the extra low-confidence boxes on video are mostly wrong.
+
+### P-10 Are the parts too small at 640 px? (open)
+- **Prediction (a guess):** running at 1280 px (conf 0.25) raises "found" on the videos to at least 10%.
+- **Pass rule:** found ≥ 10% at 1280 px → HELD (size is a main cause); below → MISSED.
+- **Result (2026-12-11): MISSED.** Found on videos 2.3% → **1.1%**; ElectroCom61 test also fell
+  (named right 69.1% → 49.6%), as expected for a model trained at 640 px.
+- **Shows:** simply enlarging the picture does not help. **Does not show:** that size plays no part
+  (a model trained at a larger size, or on smaller parts, was not tried).
+
+### K-14 Is the official yolo11n.pt safe to convert? (2026-12-11, in Claude's workspace)
+- **What we did:** downloaded `yolo11n.pt` from Ultralytics' GitHub release v8.3.0 into a separate folder;
+  listed its pickle imports with `pickletools` (reads the file as data, runs nothing); loaded it with
+  `torch.load(weights_only=True)` allowing only those classes (torch 2.15.0, Ultralytics 8.4.234).
+- **Found:** SHA-256 `0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1`, 5,613,764 bytes.
+  29 imports, all torch layers or Ultralytics model blocks, plus OrderedDict and set; no os, subprocess,
+  eval, exec or getattr. Loads with weights_only=True: 499 tensors, 2,639,825 numbers. Into our 61-class
+  model, 493 of 499 tensors transfer (the 6 that differ are the class-naming head).
+- **Does not show:** that the numbers are what Ultralytics trained (only that the file cannot run code).
+- **Led to:** D42, `tools/safe_weights.py` (+ a test that a pickle asking for os.system is refused).
+
+### P-11 Do pretrained weights carry over to bench video? (open; overnight run `pre_n`)
+- **Why:** P-01 showed from scratch reaches only 2.2% named right on our videos.
+- **Prediction (a guess):** the same training (150 epochs, batch 8, 640 px, same split) started from
+  pretrained weights gets at least **20%** named right on our 9 videos (conf 0.25).
+- **Pass rule:** ≥ 20% → HELD; below → MISSED. Also reported: valid mAP50 and our ElectroCom61 test,
+  to compare with `scratch_n` (0.685, 69.1%).
+- **Training result (2026-12-12):** `pre_n`, 150 epochs in 5.06 h. Valid mAP50 **0.915** (scratch_n 0.685),
+  mAP50-95 0.602 (0.436), P 0.910, R 0.899. Resistor 0.44 → 0.89, IC-Chip 0.57 → 0.95, BJT 0.37 → 0.83,
+  MOSFET 0.39 → 0.89, Zener 0.15 → 0.74, Fuse 0.34 → 0.96.
+- **Result (2026-12-12): MISSED.** Named right on our 9 videos **5.0%** (scratch_n 2.2%), found 6.3%,
+  0.53 invented per frame. ElectroCom61 test 92.1% (69.1%). Best: falcon_blink 26.9%, scanlime_008 12.5%,
+  falcon_pushbutton 11.8%; still 0% on both MIT and all three Big Clive videos.
+- **Shows:** pretrained helps only the large things: breadboard 9.7% → 17.2%, board/module 3.6% → 14.3%.
+  Every small kind is still **0%** (LED 114, switch 98, capacitor 54, resistor 30, chip 30 parts).
+- **Raised:** parts may simply be much smaller in our frames than in ElectroCom61 photos (P-12).
+
+### P-12 Are parts much smaller in our videos than in ElectroCom61? (open; no training)
+- **Why:** P-11: pretrained finds big things on video (breadboard, boards) but 0% of every small kind.
+- **Prediction (a guess):** (a) the median part box in our 9 videos is at least **5x smaller** (area share
+  of the picture) than in our ElectroCom61 test photos; (b) with `pre_n`, named right on video parts that
+  are medium or large (>= 1% of the picture) is at least 15 points higher than on tiny/small ones.
+- **Pass rule:** both (a) and (b) → HELD; otherwise MISSED (say which part failed).
+- **Buckets:** tiny < 0.1%, small 0.1-1%, medium 1-10%, large >= 10% of the picture area.
+- **Result (2026-12-12): MISSED, on part (b).** (a) held: median part 3.43% of the picture in ElectroCom61,
+  0.46% in our videos, **7.5x larger**. (b) missed: on video, medium+large named right 28/213 = 13.1% vs
+  tiny+small 0/344 = 0%, a gap of 13.1 points (rule: 15).
+  | size | ElectroCom61 parts | named right | video parts | named right |
+  |---|---|---|---|---|
+  | tiny | 2 | 0.0% | 143 | 0.0% |
+  | small | 156 | 81.4% | 201 | 0.0% |
+  | medium | 597 | 94.8% | 139 | **0.0%** |
+  | large | 134 | 94.0% | 74 | 37.8% |
+- **Shows:** parts in our videos are much smaller, but size is not the whole story: at the **same size**
+  (medium, 1-10%) Ada gets 94.8% on ElectroCom61 and 0% on video. Only large things work on video.
+- **Does not show:** what else differs (picture quality, clutter, parts inside breadboards, angle); the kinds
+  in each bucket also differ between sources.
+
+### K-15 Looking at pre_n's mistakes on video (2026-12-12; 4 drawn frames, qualitative only)
+- **Frames:** bigclive_20181108 840.40, falcon_pushbutton 144.59, scanlime_008 1125.02, mit_sp3 30.63
+  (the last has only an `ignore` box, so nothing to learn from it).
+- **Seen:**
+  1. Ada boxes only big structures, and badly: the exit-sign PCB called "breadboard" (0.54) with a box
+     spilling over the paper; the Arduino split at the rubber band into a left box (0.72) and two
+     overlapping right boxes (0.46, 0.34). Small and medium parts get no box at all, even clear ones
+     (electrolytic capacitors, yellow transformer, battery pack, resistor in fingers).
+  2. Even the most ElectroCom-like scene (scanlime 1125: loose parts on a wooden desk) fails: the TO-92
+     transistor is called "capacitor" (0.42); the green and the clear 5 mm LED get no box.
+  3. Duplicate boxes on one object (likely two ElectroCom classes mapped to the same kind, e.g. two
+     Arduino classes, which class-wise NMS keeps both of): counts as invented.
+  4. A printed drawing of an exit sign is boxed as "other" (0.30): a picture taken for a part.
+- **Raised (not measured):** many parts in our videos are **varieties ElectroCom61 may not show**: a NiMH
+  pack (vs AA/9 V cells), a wound transformer (vs small inductors), DIP switches (vs push/rocker/tact),
+  SMD LEDs on strips, an Arduino Duemilanove. Next: look at ElectroCom61 training photos for our kinds.
+
+### K-16 What ElectroCom61 teaches, next to our videos (2026-12-12; 12 training photos, qualitative)
+- **Seen:** every photo is taken from straight above, in bright even light, on a plain surface (wood,
+  marble, grey); parts lie loose and apart; nothing is plugged in, soldered or held. Examples per class:
+  LED-Light = a single small white LED lying on the table; Push-Switch and Tact-Switch = small loose
+  black switches; Inductor = a small black coil with two legs; 1.5 V battery = AA cells; Breadboard =
+  an almost empty half-size breadboard. The same photo often appears for several classes (many parts each).
+- **Compared with our videos:** our parts are mostly **in use**: LEDs and buttons plugged into breadboards
+  (often in rows), parts soldered on boards, held in fingers, seen at an angle in mixed light. Several of
+  our kinds are varieties not shown here: DIP switches, a wound transformer, a NiMH pack, SMD LED strips,
+  full-size crowded breadboards.
+- **Suggests (not measured):** the main gap is *what the training photos show*, loose parts from above,
+  not picture size or quality alone. This fits K-15 (the loose transistor on a desk was the only
+  ElectroCom-like scene, and still lost, so quality may also play a part).
+
+### K-17 Search for bench-like training data (2026-12-12; licenses as stated on the pages, not checked further)
+- **AI Breadboard** (Roboflow, lsa-vtrbd/ai-breadboard-nwdst): CC BY 4.0, 266 images; resistor, capacitor,
+  diode, Breadboard, IC, led (+ Line_area); breadboards with parts plugged in.
+- **Resistor Detection** (Roboflow, circuits-project/resistor-detection-5azes): CC BY 4.0, 756 images;
+  resistor, wire, breadboard; made for photos of real breadboard circuits.
+- **PCB Object Detection** (Hugging Face, Arshia82sbn): MIT, 1,788 train + 173 valid, 21 classes incl.
+  transformer, battery, buzzer, switch, relay, fuse; **origin of the photos not stated** (points to a
+  Roboflow project), so the license chain is unclear.
+- Many others are tiny, have no license shown, or are empty (e.g. lsa-vtrbd/breadboard-unified: 0 images).
+- **Looked (2026-12-12):** AI Breadboard: a real lab breadboard from above, parts plugged in, labels are
+  polygons, extra class Line_area (wires). Resistor Detection: mostly one long breadboard from an angle with
+  a few resistors and jumper wires plugged in (`rgb_*.png`), plus some phone-video frames of loose
+  resistors; "wire" = jumpers and resistor legs. Both in context, both repetitive (few boards).
+
+### P-13 Do in-circuit training photos help on bench video? (open; overnight run `kinds_mix`)
+- **Setup:** pretrained (D42), trained on our kinds (D44) with ElectroCom61 (our split) + AI Breadboard (266,
+  CC BY 4.0) + Resistor Detection (756, CC BY 4.0), both forked to Bank's Roboflow workspace and exported
+  as YOLOv8 v1 on 2026-12-12. Same settings as pre_n (150 epochs, batch 8, 640 px, seed 0).
+- **Prediction (a guess):** named right on our 9 videos (conf 0.25) at least **10%** (pre_n 5.0%), and
+  resistors on video at least **20%** of 30 (pre_n 0%).
+- **Pass rule:** both → HELD; otherwise MISSED (say which).
+- **Data check (2026-12-12):** first build silently dropped polygon labels (AI Breadboard 748, Resistor
+  Detection 713). Fixed: polygons become their enclosing box; dropped-by-class and unreadable now counted apart.
+- **Caution:** this run changes two things at once (kinds instead of 61 classes, and more data). If it helps,
+  a second run on ElectroCom61 alone, trained on kinds, separates the two.
+- **Training (2026-12-12):** `kinds_mix` stopped at **141 of 150 epochs** ("141 epochs completed in 9.145 h",
+  including a lid-closed pause; why it stopped early is not known yet). Valid (ElectroCom61, 17 kinds) mAP50
+  **0.931**, mAP50-95 0.577; resistor 0.871, chip 0.906, switch 0.872, buzzer 0.811 (recall 0.447).
+  Not comparable to pre_n's 0.915 (61 classes, stricter).
+- **Result (2026-12-12): MISSED on both parts.** Named right on our 9 videos **7.7%** (rule 10%; pre_n 5.0%,
+  scratch_n 2.2%); resistors **16.7%** (5 of 30; rule 20%; pre_n 0%). Found 9.0%; invented rose to 1.02 per
+  frame (pre_n 0.53), 44 of them resistors. ElectroCom61 test 90.6% (pre_n 92.1%).
+  By video: falcon_blink 32.7%, scanlime_008 25.0%, falcon_pushbutton 20.4%; MIT and Big Clive still 0%.
+  By kind: breadboard 21.5%, board/module 21.4%, resistor 16.7%; LED, switch, capacitor, chip still 0%.
+  By size: small parts 2.5% (was 0%), large 51.4% (was 37.8%), medium still 0%.
+- **Shows:** in-circuit photos help a little, mostly for the kinds they contain (resistor, breadboard), and
+  the first small parts are now found. Not enough: most kinds and the wide MIT/Big Clive shots stay at 0%.
+- **Does not show:** whether kinds-training or the extra data caused the gain (both changed).
+
+### P-14 Does a larger inference size help the kinds_mix model? (open; no training)
+- **Why:** P-10 (1280 px) hurt the from-scratch model, but kinds_mix now finds some small parts, and parts in
+  our videos are 7.5x smaller than in ElectroCom61 (P-12).
+- **Prediction (a guess):** scoring kinds_mix at 1280 px raises named right on our 9 videos from 7.7% to at
+  least **10%**.
+- **Pass rule:** ≥ 10% → HELD; below → MISSED.
+- **Result (2026-12-12): MISSED.** At 1280 px named right on videos fell to **4.5%** (640 px: 7.7%), invented
+  rose to 1.26 per frame; ElectroCom61 test fell to 81.9% (90.6%). Medium video parts 0% → 3.6%, large 51.4%
+  → 21.6%. **Shows:** a model trained at 640 px is not helped by a bigger input; size has to be learned, not
+  zoomed.
+
+### K-18 First live run with the real detector (2026-12-12, falcon_blink, kinds_mix, M1 MPS)
+- **Speed report:** video 14.90 fps (67.1 ms per frame); processed 296 frames in 21.19 s = 14.0 fps; dropped
+  20 (6.3%); latest frame lag 66.3 ms max (limit 67.1). Median ms: read 1.26, pre 10.19 (resize 9.03,
+  steady 0.11, sharp 0.99), **detect 42.86**, track 0.01, draw 0.14, encode 0.75, send 0.03, **total 55.27**.
+- **Shows:** Ada keeps up with this 15 fps video, but at 55 ms per frame she could not keep up with a 30 fps
+  video (33.4 ms budget). Detection is 78% of the time; resize (9 ms) is the next largest.
+- **Seen:** on the opening browser screen she boxed the web page text as "breadboard" (75%, 55%).
+- **Correction:** in chat Claude first said this video was 30 fps; it is 14.9 fps.
+- **Raised (M5):** where do the 43 ms of `detect` go (Ultralytics pre/post-processing vs the network)?
+
+### P-15 Where do the 43 ms of detection go? (2026-12-12; MISSED)
+- **Prediction:** the network ("inference") under 10 ms; most of the rest is pre/post-processing.
+- **Result: MISSED.** kinds_mix, MPS, 60 frames of falcon_blink (from 120 s, resized to 640 wide; first 5
+  skipped): median preprocess 0.8 ms, **inference 39.9 ms**, postprocess 0.3 ms, whole call 41.3 ms.
+- **Shows:** the network itself is the cost. The 2.4-2.8 ms "inference" in training reports was per image in
+  batches during validation, not one frame at a time.
+- **Caution:** MPS is asynchronous; the split between steps may not be exact (the whole-call time is).
+- **Raised (M5):** CPU vs MPS for single frames; Core ML export (Apple Neural Engine); smaller input size.
+
+### P-16 Is the CPU faster than the M1 GPU for one frame? (2026-12-12; MISSED, and P-15 corrected)
+- **Prediction:** CPU under 40 ms, faster than the GPU for single frames.
+- **Result: MISSED.** Same 60 frames: CPU 41.9 ms, **MPS 12.6 ms** (whole predict call, median).
+- **Found:** Ultralytics' `select_device` uses MPS only when asked by name and otherwise the CPU (checked in
+  its code, 8.4.234). So **P-15 measured the CPU**, and so did Ada in K-18 (YoloDetector passed no device).
+- **Fix:** YoloDetector now defaults to MPS when available; `ada.run --device` to choose; device logged.
+- **Caution:** MPS is asynchronous; part of the cost may appear when boxes are read. Ada's own speed report
+  is the real check.
+
+### K-19 Ada on the M1 GPU (2026-12-12, falcon_blink full video, headless, kinds_mix, device mps)
+- **Speed report:** processed 3,471 frames in 236.03 s = 14.7 fps; dropped 47 (1.3%); latest frame lag 34.1 ms
+  max. Median ms: read 1.29, pre 13.67 (**resize 12.40**, steady 0.13, sharp 1.10), **detect 20.76**, track
+  0.01, draw 0.15, encode 0.87, send 0.01, **total 36.65**.
+- **Compared with K-18 (CPU):** detect 42.86 → 20.76 ms, total 55.27 → 36.65 ms, dropped 6.3% → 1.3%, max lag
+  66.3 → 34.1 ms. (K-18 covered only the first 21 s with the browser page; this run is the whole video,
+  headless, so the comparison is approximate.)
+- **Shows:** the GPU halves detection inside Ada, but less than the 12.6 ms predict-only test (the boxes still
+  have to be read back from the GPU). Total is still above the 33.4 ms budget of a 30 fps video.
+- **Raised (M5):** resize is now a third of the time (12.4 ms for one 1024x768 frame is unexpectedly slow).
+
+### P-17 Did kinds-training or the extra photos cause the P-13 gain? (open; overnight run `kinds_ec`)
+- **Setup:** as kinds_mix (pretrained, 17 kinds, 150 epochs, batch 8, 640 px, seed 0), but ElectroCom61 only
+  (`data/kinds_ec`).
+- **Prediction (a guess):** most of the gain came from the extra photos: kinds_ec names at most **6.0%** right on
+  our 9 videos (pre_n 5.0%, kinds_mix 7.7%) and at most **1 of 30** resistors (kinds_mix 5).
+- **Pass rule:** both → HELD; otherwise MISSED (say which).
+- **Status (2026-12-13): optional overnight filler.** First attempt crashed (disk full). Bank: not needed now;
+  run it only when the Mac would otherwise be idle.
+- **Caution:** one seed per run; 2.7 points on 557 parts is about 15 parts, so small differences may be noise.
+- **Result (2026-12-15):** invented per frame 1.05 → **0.67** (down 36%, rule needed 40%); named right 8.0% →
+  **6.5%** (rule needed ≥ 7.0%). **MISSED on both.** Training stopped early at epoch 144, best at epoch 44;
+  ElectroCom61 valid mAP50 0.924 (kinds_mix 0.931); our ElectroCom61 test 92.2%. falcon_pushbutton invented
+  2.17 per frame, still the worst video. Per-video and per-kind comparison: `tools/compare_scores.py`.
+- **Per kind (compare_scores):** invented "resistors" 44 → **1**, "other" 15 → 3; breadboard 51 → 42 and
+  board/module 39 → 46 barely moved (90 → 88). Named right fell mainly in falcon_pushbutton (20.4% → 10.8%,
+  about 9 of 93 parts) and scanlime_008 (25.0% → 12.5%, 3 of 24); it rose in all three bigclive videos.
+- **What it shows:** fewer invented boxes, but less than predicted, and named right fell. One seed per model, so
+  a 1.5 point change in named right (8 of 538 parts) may be noise.
+
+### P-18 Why does resizing take 12 ms inside Ada? (2026-12-13)
+- **Prediction:** (a) alone, INTER_AREA 1024x768 → 640x480 takes ≤ 3 ms on the M1; (b) interleaved with the
+  detector it is clearly slower (≥ 9 ms). Suspected cause: OpenCV and PyTorch threads competing.
+- **Result:** (a) **HELD** (2.9 ms; INTER_LINEAR 0.2 ms). (b) **HELD** (14.5 ms; INTER_LINEAR still 0.2 ms).
+  **Suspected cause wrong:** with 1 OpenCV thread, INTER_AREA still 14.4 ms. Why AREA slows next to the model:
+  not known.
+- **Fix:** Preprocessor resizes with INTER_LINEAR, which Ultralytics itself uses when loading training images
+  (`data/base.py`) and in prediction (`LetterBox`, `data/augment.py`), checked in 8.4.234.
+- **Ada's speed report after the fix (falcon_blink, headless, mps):** 3,465 frames, 14.7 fps, dropped 53 (1.5%),
+  max lag 36.6 ms. Median ms: read 1.47, pre 4.37 (**resize 0.56**, steady 0.28, **sharp 3.09**), detect 22.12,
+  track 0.01, draw 0.24, encode 1.62, send 0.02, **total 29.81** (K-19: 36.65; 30 fps budget 33.4).
+- **Noticed:** sharpness rose 1.10 → 3.09 ms and encode 0.87 → 1.62 ms. Possibly the same unexplained slowdown
+  now hitting the next CPU step after detection; not measured. Headroom under 33.4 ms is only ~3.6 ms, and this
+  was a 15 fps video: a 30 fps video is the real test.
+
+### P-19 Does the real tracker make tags steady? (open; M4)
+- **Measure:** `tools/track_stats.py` on Ada's run log: jumps (tag's box moves to IoU < 0.3 between consecutive
+  frames), blinks (tag gone and back within 1 s), new tags; per minute of video.
+- **Before:** FakeTracker, falcon_blink, kinds_mix, `run_20261213_084415.jsonl` (to be measured).
+- **Prediction (a guess):** the D45 tracker cuts **jumps and blinks per minute by at least 80% each** on the
+  same video and model.
+- **Pass rule:** both cuts ≥ 80% → HELD; otherwise MISSED (say which).
+- **Caution:** held parts (D45) are drawn at their last place, so they cannot blink by construction; blinks after
+  the 1 s hold still count. New tags per minute will be reported: with the never-reuse rule it can rise.
+- **Result (2026-12-13): HELD on paper, but the test was weak.** Same video and model, IouTracker: jumps
+  239 → **0**, blinks 360 → **0** (both cut 100%). **New tags 13 → 208** (3.3 → 52.9 per min).
+- **Why weak (mistake, logged):** the D45 tracker cannot fail either measure. A tag only continues on a box with
+  IoU ≥ 0.3, so it can never "jump" to IoU < 0.3; a missed tag is held for 1 s and never comes back after
+  that, so it can never "blink". The flicker did not go away: it moved into **new tags** (a part lost for more
+  than 1 s, or seen as another kind, comes back under a new number). The prediction should have been about a
+  measure the tracker could fail.
+- **Speed in this run:** total 34.43 ms (detect 25.74), dropped 3.3%, max lag 66.9 ms; the morning run had 29.81
+  (detect 22.12). The tracker itself costs 0.05 ms, so the difference is run-to-run variation in detection.
+- **Where the 208 tags came from (same log):** lifetime median 1.24 s; 118 lived 0.5-1.5 s (seen once or twice,
+  then the 1 s hold), 59 lived 1.5-5 s, 28 lived 5-30 s, 2 over 30 s. By kind: breadboard 78, board/module 62,
+  resistor 31, other 17, motor 9, capacitor 9, battery 2. Longest: X73 breadboard 41.9 s, X2 breadboard 30.5 s.
+  Led to D47.
+
+### P-20 Do confirming and merging (D47) cut new tags without hiding parts? (open)
+- **Before:** P-19 run (`run_20261213_090008.jsonl`): 52.9 new tags per min; parts shown per frame: to be measured
+  with the updated `track_stats` on that log.
+- **Prediction (a guess):** with D47, new tags per minute **≤ 10**, and parts shown per frame **at least half**
+  of before.
+- **Pass rule:** both → HELD; otherwise MISSED (say which). Either can fail: the tracker cannot make tags steady
+  and keep everything on screen at the same time by construction.
+- **Result (2026-12-13): MISSED on the first part.** New tags 208 → **89** (52.9 → **22.6 per min**; rule ≤ 10).
+  Shown per frame 3.01 → **2.09** (69% of before; rule ≥ 50%: held). Log `run_20261213_090940.jsonl`.
+- **Shows:** D47 removes more than half the extra tags while keeping most parts on screen, but tags still
+  change about every 3 seconds.
+
+### K-20 What the new tags really are (2026-12-13; `tools/tag_births.py` on run_20261213_090940, 40 births looked at)
+- **Small kinds (16 births: resistor, other, capacitor, motor):** about **13 are not parts at all**: a **thumb or
+  fingertip called "capacitor" 4 times** (78.1, 84.4, 95.8, 176.5 s); breadboard holes called "motor" (22.0 s) or
+  "resistor" (35.2 s); jumper wires called "other" (48.2 s); a web page called "resistor" (8.1 s); pieces of the
+  Arduino called "other"/"motor" (66.4, 131.2, 161.3, 165.2, 165.7 s). **Real:** R4, a resistor being plugged in
+  (187.9 s); R5 (188.4 s) is a second, larger box round the same resistor.
+- **Big kinds (24 births):** the Arduino and breadboard are boxed **in pieces** that change from frame to frame
+  (left part, right part, a thin strip, the whole board), partly because the board is larger than the frame and
+  held in the hands. Pieces overlap each other side by side, so D47's "70% inside" merge rarely applies. Pieces of
+  the Arduino are also called "breadboard" (75.3, 77.2, 80.7 s).
+- **Not seen:** a steady box simply flipping kind (Claude's guess for D48). The guess was wrong.
+- **Shows:** most remaining tag churn is the detector (false parts that last 3+ frames, fragmented big boxes),
+  not the tracker's rules. Hands are a new false-alarm source: ElectroCom61 photos have few hands.
+
+### P-21 Are the false parts mostly low-confidence? (2026-12-13; MISSED)
+- **Prediction:** at conf 0.5 (vs 0.25), invented per frame on our videos falls by ≥ 50% and named right by ≤ 2 points.
+- **Result (kinds_mix):**
+  | conf | EC61 named right | EC61 invented/frame | videos named right | videos found | videos invented/frame | resistors (invented) |
+  |---|---|---|---|---|---|---|
+  | 0.25 | 90.6% | 0.45 | 8.0% | 9.3% | 1.05 | 16.7% (44) |
+  | 0.4 | 84.8% | 0.23 | 7.8% | 8.6% | 0.76 | 16.7% (39) |
+  | 0.5 | 77.8% | 0.12 | 6.9% | 7.8% | 0.59 | 10.0% (36) |
+  | 0.6 | 66.8% | 0.09 | 6.1% | 6.5% | 0.42 | 6.7% (31) |
+  At 0.5 invented fell **44%** (rule 50%: missed); named right fell 1.1 points (rule ≤ 2: held). **MISSED.**
+- **Shows:** on ElectroCom61 photos the false boxes are low-confidence (0.25 → 0.5 removes 73% of them); on video
+  they are not (44%): Ada is **confidently wrong** on bench video, another sign of the gap between the two.
+- **Raised:** 0.4 costs almost nothing on video (named right 8.0 → 7.8%) and removes 28% of false boxes.
+
+### P-22 Does absorbing pieces (D50) cut new tags? (open)
+- **Setup:** falcon_blink, kinds_mix, **conf 0.25** (as in P-20, so only D50 changes). Before: P-20, 22.6 new tags
+  per min, 2.09 shown per frame. Also run falcon_pushbutton (not tuned on) and report.
+- **Prediction (a guess):** on falcon_blink new tags **≤ 10 per min** and shown **≥ 1.5 per frame**.
+- **Pass rule:** both → HELD; otherwise MISSED.
+- **Result (2026-12-13): MISSED.** falcon_blink (`run_20261213_154544`): new tags 22.6 → **18.1 per min** (rule ≤ 10),
+  shown **1.99** per frame (rule ≥ 1.5: held). Jumps 0 → 12.5 per min: D50 lets a part continue on a nested box
+  of a different size, so a size change now counts as a "jump" (by design, not a wrong part). Processed 3,138
+  frames (P-20: 3,463), so more frames were dropped. Speed report: detect **37.53 ms** (usually ~22), total 50.79,
+  dropped 10.8%. Likely cause: Mac on battery (checked 2026-12-14: on battery; not confirmed for that run). Tag
+  counts are not affected by speed, but fewer processed frames can change them a little.
+  **Rule from now on: speed runs only on AC power** (battery can slow the GPU).
+  falcon_pushbutton (`run_20261213_154952`, not tuned on, no earlier baseline): 34.4 new tags per min, 6.17 shown
+  per frame, jumps 2.0 per min.
+- **Shows:** tracker rules have reached diminishing returns (52.9 → 22.6 → 18.1 per min on falcon_blink); K-20
+  shows the rest is the detector (false parts lasting 3+ frames, boxes in pieces). Crowded scenes
+  (pushbutton) churn more.
+
+### P-23 Does the grouped display (D46) clear the clutter? (open)
+- **Measure:** `tools/overlay_compare.py` redraws every frame of a run log with both overlays (only the display
+  differs): labels per frame, share of the picture covered by label backgrounds, overlapping label pairs per frame.
+- **Data:** falcon_pushbutton log `run_20261213_154952.jsonl` (6.17 parts shown per frame; not tuned on).
+- **Prediction (a guess):** grouped vs full: covered share **at least 50% lower**, overlapping pairs **at least
+  80% lower**.
+- **Pass rule:** both → HELD; otherwise MISSED.
+- **Result (2026-12-14): HELD.** 4,169 frames, 640x360. Full: 6.17 labels, **3.82%** covered, **2.45** overlapping
+  pairs per frame. Grouped: 3.28 labels, **1.26%** covered (−67%), **0.11** overlapping pairs (−96%).
+- **Does not show:** that the display reads better on a crowded *bench*. The 6 busiest frames picked by
+  `overlay_compare` (207-334 s) are all the **code screen** at the end of falcon_pushbutton, where Ada sees 16-25
+  "resistors" in highlighted words of Arduino code. Grouping shortens those to "R x9", "R x3", but the frames
+  should have no parts at all. Picture opened in Chrome (Preview gave NSFileProviderInternalErrorDomain error 12,
+  probably iCloud-synced Desktop with full iCloud storage).
+
+### K-21 Screens full of text are Ada's biggest false-alarm source (2026-12-14; from the P-23 picture)
+- On falcon_pushbutton's code screen recording (from ~215 s), Ada shows 16-25 parts per frame, almost all
+  "resistor" boxes on highlighted words, plus "breadboard" boxes on the editor. This is why that run averaged 6.17
+  parts per frame, and fits the web page called "breadboard" in falcon_blink (K-18) and the 3.28 invented per frame
+  on falcon_pushbutton (P-13).
+- **Raised:** training needs negative examples (screens, text, hands) with no parts, alongside the labeling plan.
+  `overlay_compare` should pick its busiest frames inside bench stretches only.
+
+### K-22 Sources for extra training frames (2026-12-14; archive.org pages, licenses as stated)
+- archive.org lists 179 Falconphysics items; electronics among them: **Electronics 1, Resistor Color Codes** and
+  **Electronics 2, Variable Resistors** (both **CC BY-NC-ND 2.0**), **Ohm's Law** (CC BY-NC-ND 3.0; a PhET simulator
+  on screen, 11:27), **Processing Interface** (**CC BY-NC-SA 3.0**; a code editor on screen, 4:45). The rest are
+  physics demos, school web tools and lectures.
+- **Open question:** whether training a model on "no derivatives" (ND) videos is allowed is a legal question we
+  cannot settle; so far ND videos are used for private testing only.
+- **Not yet checked:** other archive.org leads from K-12 (arduino_uno, intro-ardu-nano, serial_buttons, HamNation,
+  Ben Heck).
+
+### P-33 Do 37 labeled Commons photos (many authors) help? (open; Kaggle run `commons_s`)
+- **Setup:** as pilot_all (YOLO11s, kinds_paste data, 25 epochs, seed 0, 2x T4) plus the Commons TRAIN pictures
+  checked so far (fixes_01 + fixes_02: 37 pictures, about 30 authors, CC BY / BY-SA / CC0), `--repeat commons=5`.
+  Drafts by pilot_all epoch 10, every box redrawn by Claude, spot-checked by Bank. 3 dense pictures dropped.
+- **Prediction (a guess):** best video checkpoint named right **≥ 12.5%** (pilot_all best 11.0%). K-26 noise is
+  about ±3 points, so a smaller gain will not count.
+- **Pass rule:** ≥ 12.5% at any checkpoint → HELD.
+- **Result:** not run yet
+
+### K-27 Handoff state (2026-12-16 evening)
+- Commons: 176 files fetched (`tools/commons_search.py`), split by author (`tools/commons_prep.py`, test locked,
+  never trained on). Train pictures drafted (`tools/prelabel.py draft`); 37 checked via fixes_01/02, the rest
+  unchecked. Continue: send review pictures 20 at a time, write fixes_NN.txt, apply with `prelabel.py fix`.
+- Test split of Commons still unlabeled; label it once, then score only at milestones.
+
+### P-32 Pilot: does "everything" beat the baseline? (MISSED on (a); (b) held)
+- **Setup:** two 25-epoch runs on a Kaggle T4, seed 0, checkpoints every 5 epochs, all scored on our 9 videos
+  with `--crop-bars`. **pilot_base:** YOLO11n, kinds_bench2 data (bench 5x, Zarina 5x, screens). **pilot_all:**
+  YOLO11s (official weights through the D42 conversion), kinds_paste data (same plus 2000 paste pictures).
+  Two things change at once (model size and paste), on purpose: the goal is the best model (Bank).
+- **Prediction (a guess):** at its best checkpoint, pilot_all named right **≥ pilot_base + 2 points**, and
+  invented per frame **≤ pilot_base**.
+- **Pass rule:** both → HELD → full run of the "everything" setup. Otherwise rethink before spending GPU hours.
+- **Result (2026-12-16, Kaggle version 1, 1 h 56 min on 2x T4):** score_checkpoints, `--crop-bars`, conf 0.25:
+
+  | checkpoint | base named right | base invented/frame | base precision | all named right | all invented/frame | all precision |
+  |---|---|---|---|---|---|---|
+  | epoch0 | 8.6% | 1.17 | 18.3% | 7.8% | 0.37 | 33.6% |
+  | epoch5 | 7.8% | 1.67 | 13.6% | 9.3% | 0.58 | 32.7% |
+  | epoch10 | 9.5% | 0.72 | 30.2% | **11.0%** | 0.45 | 44.0% |
+  | epoch15 | **9.7%** | 0.67 | 31.7% | 9.5% | 0.56 | 35.4% |
+  | epoch20 | 6.7% | 0.50 | 30.0% | 8.6% | 0.37 | 43.8% |
+  | best.pt | 8.4% | 0.44 | 38.8% | 8.6% | 0.61 | 31.9% |
+
+  Best video checkpoint: all 11.0% vs base 9.7% = **+1.3 points** (rule +2: MISSED); invented 0.45 vs 0.67
+  (held). best.pt (picked on ElectroCom61 valid): 8.6% vs 8.4%.
+- **What it shows (K-26):** named right moves 1.5 to 3 points between checkpoints of the SAME run (base 9.7% →
+  6.7% from epoch 15 to 20), so differences under about 3 points are noise on these 538 parts. Every model so
+  far sits at about 7 to 11%. best.pt is chosen on ElectroCom61, which does not track video. Bigger model +
+  paste + more bench data did not lift the ceiling. Training speed on a T4: YOLO11n 35 min, YOLO11s 1 h 55 min
+  for 25 epochs. Inference on a T4: 5.0 ms (n) vs 12.6 ms (s) per image.
+- (kinds_bench2 on the Mac was stopped; P-28 and P-31 were folded into this pilot.)
+
+### P-31 Do copy-paste pictures close the gap? (open; run `kinds_paste`, after kinds_bench2)
+- **Where it came from:** P-30: same model 95 to 99% precise on dataset photos, 48 to 70% on video; real bench
+  pictures are the only thing that clearly helped (P-26), and labeled ones are scarce (K-25).
+- **Change:** `tools/make_paste.py` cuts parts from the ElectroCom61 TRAIN split (never test), shrinks them to
+  0.08 to 1.2% of the frame (boards 1 to 6%), softens them (blur, brightness, feathered edges, downscale, JPEG
+  quality 35 to 85) and pastes 3 to 8 per picture onto bench_ready and zarina_fixed backgrounds that have at least one box
+  (84 real bench scenes), never over their own boxes. (First version also used screens as backgrounds and
+  larger sizes; the check sheet showed parts pasted onto code and web pages, undoing P-24, so changed.) 2000 pictures, seed 0, added to the kinds_bench2 data. Everything else the same.
+- **Prediction (a guess), vs kinds_bench2, `--crop-bars`:** named right **+3 points or more** (all videos), and
+  envelope precision at conf 0.25 **+10 points or more** (P-30 setup).
+- **Pass rule:** both → HELD. One seed. Risk: the model learns "pasted patch" cues instead of parts.
+- **Result:** not run yet
+
+### P-30 How accurate is Ada inside a stated operating envelope? (MISSED on (a); (b) held)
+- **Where it came from:** Bank's target of 90 to 98%. The headline score counts every part, including 8 to
+  12 px LEDs nobody can judge. Real products (surgical ones too) are validated inside a stated envelope.
+- **Envelope (fixed before scoring):** key parts at least **20 px** on their short side; kinds **board/module,
+  breadboard, resistor, LED, switch, chip**; everything else becomes "ignore". New measure: **precision** =
+  named right / boxes Ada shows (outside ignore areas). Scorer `--min-px 20 --kinds ...`; confidence swept
+  0.25, 0.4, 0.6, 0.8 to trade coverage for precision.
+- **Prediction (a guess), kinds_bench, `--crop-bars`:** at conf 0.25, precision **≤ 40%**; no confidence
+  reaches **90%** precision with named right (coverage) above 10%.
+- **Pass rule:** both → HELD.
+- **Result (2026-12-16), 9 videos, 332 parts in the envelope:**
+
+  | conf | named right (coverage) | precision | invented/frame | ElectroCom61 precision |
+  |---|---|---|---|---|
+  | 0.25 | 10.8% | 48.0% | 0.25 | 94.9% |
+  | 0.4 | 9.9% | 54.1% | 0.18 | 97.2% |
+  | 0.6 | 7.5% | 59.5% | 0.10 | 98.5% |
+  | 0.8 | 2.1% | 70.0% | 0.02 | 98.6% |
+
+  (a) precision at 0.25 is 48.0%, above my ≤ 40% guess: MISSED. (b) no threshold reaches 90% with coverage
+  above 10%: HELD (best 70.0% at 2.1% coverage, 7 of 332 parts).
+- **What it shows:** removing tiny parts and rare kinds lifts named right only 7.1% → 10.8%; the gap is not
+  mainly tiny parts. On ElectroCom61 the same model is 95 to 99% precise. Raising confidence buys precision on
+  video only slowly. Bank: no cloud model API; the goal is to learn, so the path is better training data and
+  methods (2026-12-16).
+
+### K-25 Public breadboard datasets: scene style is rare, and labels often incomplete (2026-12-16)
+- Checked with `tools/label_sheet.py` (each dataset's own boxes drawn on 16 random pictures), all CC BY 4.0:
+  - **LAST** (ENSAM, 1139 incl. augmented copies): only wires are boxed; breadboards (boxed in 1 of 16) and
+    resistors (visible in most) are unboxed. Training would teach "breadboard and resistor = background". Rejected.
+  - **Trainable IoT** (FA23AI02, 3046): mostly single parts and web photos with heavy noise and grayscale
+    augmentation; some labels wrong (a row of resistors boxed as Ultrasonic_Sensor, an ultrasonic sensor as
+    Potentiometer, a UNO_R3 box over empty table). Out of domain and noisy. Rejected.
+  - **breadboard** (Zarina, 57): real desk photos at an angle, blur, hands, keyboard and mouse; small LEDs,
+    push buttons and capacitors boxed well. But breadboard boxes cover only part of the breadboard. Usable after
+    redrawing the breadboard boxes.
+  - Electronic Parts, Detector de Componentes, deteccion de componentes: single parts on plain backgrounds
+    (screenshots), not downloaded.
+- **What it shows:** most public data is ElectroCom61-like; bench-scene data with complete labels is rare.
+
+### P-28 Does more bench-style data help further? (open; run `kinds_bench2`)
+- **Setup:** as kinds_bench, but the bench folder now has **65 frames** (Ben Heck Show 55: 27, 61: 23, 74: 15;
+  all CC BY-NC-SA 3.0, one creator), still `--repeat bench=5`. Episodes 61 and 74 add breadboard LED and
+  push-button circuits and Arduino-class boards, plus 24 real-screen, whiteboard, scope and schematic negatives.
+  Labeling rule refined: on-board parts boxed when clearly visible and not tiny; a joystick is "other".
+  **Also added: Zarina breadboard set** (CC BY 4.0, 56 desk photos, breadboard boxes redrawn by Claude, K-25),
+  `--repeat zarina=5`. Bench frames and Zarina are added together, so their effects cannot be separated.
+- **Prediction (a guess):** against kinds_bench (scored with `--crop-bars`): named right 7.1% → **≥ 8.0%**,
+  invented per frame **≤ 0.39**, and at least **3 of the 16 falcon_pushbutton switches** named right (now 0).
+- **Pass rule:** all three → HELD. One seed; same creator as before, so a gain may partly be "Ben's bench".
+- **Result:** not run yet
+
+### P-27 Do tiles make small parts findable? (MISSED on (a); (b) held)
+- **Where it came from:** P-12: video parts have a median size of 0.40% of the frame against 3.43% in
+  ElectroCom61; tiny and small parts get 0 to 2% named right. P-14 (1280 px input) made things worse, but
+  that changed the input size the model sees; tiles keep 640 px per tile and enlarge the parts instead.
+- **Change:** no training. kinds_screens weights, conf 0.25, `--crop-bars`, plus `--tiles N`: the whole frame
+  and N x N tiles overlapping by 20%; tile boxes touching an inner tile edge dropped; same-kind duplicates
+  (IoU >= 0.5) merged (`ada/tiles.py`). N = 3 makes parts about 2.6x wider (median about 2.7% of a tile).
+  Sanity check first: `--tiles 1` must equal the bars4 run.
+- **Prediction (a guess), N = 3:** named right 6.5% → **≥ 10%**, and invented per frame **≤ 1.0** (from 0.48;
+  more looks means more chances to invent). N = 2 reported too, no prediction.
+- **Pass rule:** both → HELD. Speed not tested here: 10 detector calls per frame is far too slow for live use
+  as is.
+- **Result (2026-12-15):** sanity check `--tiles 1` = bars4 on every line. N = 3: named right 6.5% → **7.2%**
+  (rule ≥ 10%: MISSED); invented per frame 0.48 → **0.91** (rule ≤ 1.0: held). N = 2: 7.2%, 0.88.
+  By size, N = 3: small 2.0% → 3.0%, medium 0.8% → 2.5%, tiny 0% → 0%. Invented board/module 45 → 77,
+  capacitor 3 → 15. ElectroCom61 test 92.2% → 90.8%.
+- **What it shows (K-23):** making parts 2.6x bigger barely helps. Together with P-12(b) (medium-sized video
+  parts 0.8% against 94% in ElectroCom61), size is not the main reason: video parts look different (angle,
+  light, compression, in circuit). Not adopted: twice the false boxes and 10 detector calls per frame for 0.7
+  points. LED (114 parts) and switch (98) are 0% named right with 0 invented: 40% of all video parts.
+- **Where those are (K-24, answer key counts):** LEDs: 95 of 114 in the two MIT videos (68 in mit_sp2, 27 in
+  mit_sp3), many about 8 to 12 px across in 640x360 video, near the detector's 8 px finest grid. Switches: 95 of
+  98 in mit_sp3 (50), bigclive_20181108 (29) and falcon_pushbutton (16). The falcon pushbuttons are ordinary
+  tactile buttons at a normal size, so they are a fair target; the MIT LEDs mostly are not. Also seen: the whole
+  laptop in mit_sp3 boxed as board/module (0.56, 0.39), a false alarm our flat screens do not cover.
+
+### P-26 Do 27 labeled bench frames cut false board boxes? (HELD)
+- **Setup:** as kinds_screens (pretrained, 17 kinds, 150 epochs, seed 0, same data, 300 screens) **plus 27
+  Ben Heck Show 55 frames** (CC BY-NC-SA 3.0; 21 with parts, 6 "nothing here"), drafted by Claude, checked by
+  Bank. Labeling rule: whole boards and large chips boxed; tiny parts soldered on boards not boxed (as in
+  ElectroCom61 modules); unclear loose parts = "other". Scored with `--crop-bars`.
+- **Prediction (a guess):** invented board/module boxes 45 → **≤ 30**, and named right **≥ 6.5%** (no drop).
+- **Pass rule:** both → HELD. 27 frames against about 2,500 training images is small, so a null result is
+  plausible; one seed. Run used `--repeat bench=5` (135 training images, 640 boxes).
+- **Result (2026-12-15):** invented board/module **45 → 26** (held), named right **6.5% → 7.1%** (held), invented
+  per frame 0.48 → 0.39. ElectroCom61 test 93.9%, valid mAP50 0.929; valid switch recall 0.59 → 0.75, but
+  switches on video still 0%. The three bigclive (repair) videos fell: 4.3% → 1.4% named right, which is 4 of
+  139 parts (bigclive_20190203 has only 1 part). Tutorials rose 7.1% → 8.5%. One seed each.
+- **What it shows:** 27 real bench frames (5x) cut false board boxes by 42% with no loss overall. The
+  gains are in bench videos like the training frames; the teardown videos did not benefit.
+
+### P-25 Are the black side bars the "breadboards"? (MISSED narrowly on (a); (b) held)
+- **Where it came from:** in all 4 drawn falcon_pushbutton frames (kinds_screens), the black bars left and
+  right of the 4:3 picture were boxed as "breadboard" (conf 0.28 to 0.45), one or two per frame.
+- **Change:** detect only inside the black bars (`ada/bars.py`, scorer `--crop-bars`); same weights
+  (kinds_screens), same conf 0.25. No training.
+- **Prediction (a guess):** invented per frame 0.67 → **≤ 0.45**, and named right stays within 1 point of 6.5%.
+- **Pass rule:** both → HELD. Also report invented breadboards (42) and which videos changed.
+- **Result (2026-12-15):** invented per frame 0.67 → **0.48** (rule ≤ 0.45: MISSED by 0.03); named right
+  6.5% → 6.5% (held). Only falcon_pushbutton changed: 2.17 → 0.56 invented per frame; invented breadboards
+  42 → 12. No other video has bars, so nothing else moved. Compared with kinds_mix: 1.05 → 0.48 (down 54%).
+- **What it shows:** the bars were the single biggest false-box source in falcon_pushbutton. My guess that
+  other videos also had bars was wrong. Kept (D52): Ada crops bars by default; `content_box` samples every
+  4th pixel (33 ms → 3.6 ms per 1280x720 frame, measured here, not yet on the Mac).
+
+### P-24 Do "nothing here" screens cut false boxes? (MISSED, both parts)
+- **Setup:** as kinds_mix (pretrained, 17 kinds, 150 epochs, batch 8, 640 px, seed 0, same data) **plus 300
+  generated screens** (`tools/make_screens.py`, seed 0) with empty labels. Only the screens change.
+- **Prediction (a guess):** on our 9 videos (scorer, conf 0.25): invented per frame falls by **at least 40%**
+  (kinds_mix 1.05 → ≤ 0.63), and named right stays **≥ 7.0%** (kinds_mix 8.0%).
+- **Pass rule:** both → HELD; otherwise MISSED (say which). Also report falcon_pushbutton invented per frame.
+- **Result:** not run yet
+
+### P-04 How much does leakage inflate the score? (open; scored at M3)
+- **Prediction:** the same trained detector scores higher on ElectroCom61's official test split
+  than on our group-split test set.
+- **Pass rule:** "named right" on the official test split is at least 5 points higher.
+- **Result:** not run yet
+
+### P-05 Where does the time per frame go? (open; scored in M1 task 8)
+- **Prediction:** on the Mac, with `IMG_0338.MOV` (1080 × 1920, 60 fps) and the fake detector,
+  reading (decode) plus preprocessing (resize, steadiness, sharpness) take most of each frame.
+- **Pass rule:** median `read` + median `pre` ≥ 50% of median `total`.
+- **Where the idea came from:** a workspace run on a made-up 1080 × 1920, 60 fps clip gave
+  read 4.9 + pre 10.0 of 16.7 ms total (89%). Different machine and a simple synthetic picture,
+  so it is only a hint.
+- **Result (2026-11-25, Mac, `IMG_0338.MOV`, 202 frames): HELD.**
+
+  *Table P-05. Median milliseconds per stage, fake detector.*
+  | read | pre | detect | track | draw | encode | send | total |
+  |---|---|---|---|---|---|---|---|
+  | 2.12 | **15.39** | 0.00 | 0.02 | 0.36 | 2.60 | 0.03 | 20.62 |
+
+  read + pre = 17.51 of 20.62 ms = **85%** (rule: ≥ 50%).
+- **Shows:** preprocessing alone is **75%** of the frame. Reading (decoding) is cheap on the Mac
+  (2.1 ms, vs 4.9 in the workspace), so the prediction held for a different reason than the hint
+  suggested. 20.6 ms per frame ≈ 48 fps capacity, close to the 46 fps actually delivered
+  (202 frames in 4.35 s).
+- **Does not show:** which part of preprocessing costs the time (resize, steadiness or the
+  sharpness filter); one clip, one run.
+- **Raised:** split `pre` into its three parts in the log (cheap to add) before deciding anything;
+  speed-ups wait for M5, where the detector's real cost will dominate.
+
+### P-06 Which part of preprocessing is slow? (open; scored in M1 task 9)
+- **Prediction:** on the Mac with `IMG_0338.MOV`, `resize` (shrinking 1080 × 1920 to 640 wide)
+  is the largest of the three preprocessing parts.
+- **Pass rule:** median `resize` > median `steady` and > median `sharp`.
+- **Where the idea came from:** workspace run on a synthetic clip of the same size: resize 6.5,
+  steady 0.9, sharp 3.7 ms. Different machine and a plain picture, so only a hint.
+- **Result (2026-11-25, Mac, `IMG_0338.MOV`, 204 frames processed, 57 of 261 dropped): HELD.**
+
+  *Table P-06. Median ms per preprocessing part.*
+  | resize | steady | sharp | pre total |
+  |---|---|---|---|
+  | **7.78** | 4.34 | 3.23 | 15.47 |
+
+- **Shows:** resize is the largest part (half of preprocessing). Surprise: `steady` takes 4.3 ms
+  on the Mac vs 0.9 in the workspace, so the hint got the order right but not the sizes.
+- **Does not show:** why `steady` is slower on the Mac (it shrinks the frame again to 64 × 48 and
+  compares; the second shrink from an already-resized frame may be the cost). One run.
+- **Raised (for M5):** shrink once and reuse the small copy; compute sharpness on a smaller image.
+  Not now: the real detector will change the budget.
+
+## Mistakes
+
+- 2026-12-13: P-19 measured steadiness with two counts the new tracker satisfies by construction (jumps,
+  blinks), so HELD said nothing. Lesson: before a run, ask "could this method fail this test?". and corrections
+- 2026-11-23: I drafted the P-02 script before planning was finished, although Bank asked
+  for design before any code. The script is kept but not run until planning is done.
+- 2026-11-23: my first unzip commands used a `<zip-name>` placeholder and `#` comment lines;
+  zsh doesn't treat pasted `#` lines as comments, so they failed. Fixed with placeholder-free
+  commands. Rule from now on: no placeholders or comments inside commands to paste.
+
+## Next steps
+Next session:
+1. Big Clive videos: paste `skim_videos` table, set bench stretches, add rows to `videos.csv`
+   (repair, locked), pick frames, Bank labels (no drafts, D35/D39). Add exit sign when downloaded.
+3. Later: D34 self-check on 3 `mit_sp3` frames.
+
+Anytime: paste notes on L-01 / L-02 (data splits, leakage) for LEARNING.md.

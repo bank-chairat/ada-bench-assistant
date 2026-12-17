@@ -1,0 +1,1096 @@
+{
+ "video": "mit_sp2",
+ "drafted_by": "Claude (general AI), from the frame images; must be checked by Bank; individual LEDs added on request",
+ "frames": {
+  "19.73": [
+   {
+    "kind": "breadboard",
+    "box": [
+     205,
+     140,
+     130,
+     75
+    ],
+    "value": null,
+    "note": "small breadboard on the laptop"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     210,
+     140,
+     120,
+     55
+    ],
+    "value": null,
+    "note": "LEDs and buttons on the small breadboard, too small to separate"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     360,
+     145,
+     105,
+     95
+    ],
+    "value": null,
+    "note": "Arduino board, model not readable"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     445,
+     195,
+     120,
+     95
+    ],
+    "value": null,
+    "note": "breadboard with red/green/blue LEDs"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     450,
+     222,
+     9,
+     14
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     461,
+     215,
+     9,
+     13
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     470,
+     207,
+     9,
+     12
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     486,
+     198,
+     8,
+     10
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     502,
+     186,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     547,
+     197,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     534,
+     207,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     518,
+     220,
+     9,
+     12
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     499,
+     238,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     544,
+     215,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     526,
+     232,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     512,
+     240,
+     9,
+     12
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     502,
+     250,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     488,
+     236,
+     42,
+     30
+    ],
+    "value": null,
+    "note": "lowest LED rows, too blurry to separate"
+   }
+  ],
+  "103.62": [
+   {
+    "kind": "breadboard",
+    "box": [
+     305,
+     250,
+     105,
+     75
+    ],
+    "value": null,
+    "note": "small breadboard on the laptop"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     310,
+     250,
+     95,
+     50
+    ],
+    "value": null,
+    "note": "LEDs and buttons on the small breadboard, too small to separate"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     430,
+     265,
+     90,
+     70
+    ],
+    "value": null,
+    "note": "Arduino board, model not readable"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     490,
+     265,
+     115,
+     85
+    ],
+    "value": null,
+    "note": "breadboard with red/green/blue LEDs"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     493,
+     312,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     505,
+     306,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     514,
+     300,
+     8,
+     11
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     538,
+     283,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     568,
+     295,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     556,
+     304,
+     8,
+     11
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     548,
+     312,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     575,
+     298,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     562,
+     312,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     550,
+     322,
+     9,
+     12
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     528,
+     315,
+     42,
+     30
+    ],
+    "value": null,
+    "note": "lowest LED rows, too blurry to separate"
+   }
+  ],
+  "110.69": [
+   {
+    "kind": "breadboard",
+    "box": [
+     300,
+     225,
+     120,
+     85
+    ],
+    "value": null,
+    "note": "small breadboard on the laptop"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     305,
+     225,
+     110,
+     55
+    ],
+    "value": null,
+    "note": "LEDs and buttons on the small breadboard, too small to separate"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     430,
+     240,
+     90,
+     85
+    ],
+    "value": null,
+    "note": "Arduino board, model not readable"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     510,
+     255,
+     115,
+     95
+    ],
+    "value": null,
+    "note": "breadboard with red/green/blue LEDs"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     515,
+     297,
+     9,
+     12
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     528,
+     290,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     538,
+     283,
+     8,
+     11
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     567,
+     264,
+     9,
+     11
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     608,
+     273,
+     8,
+     11
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     592,
+     285,
+     9,
+     12
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     580,
+     293,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     568,
+     307,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     600,
+     282,
+     9,
+     13
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     588,
+     302,
+     9,
+     12
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     574,
+     310,
+     9,
+     12
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     564,
+     320,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     548,
+     312,
+     42,
+     30
+    ],
+    "value": null,
+    "note": "lowest LED rows, too blurry to separate"
+   }
+  ],
+  "114.75": [
+   {
+    "kind": "breadboard",
+    "box": [
+     310,
+     240,
+     115,
+     75
+    ],
+    "value": null,
+    "note": "small breadboard on the laptop"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     315,
+     240,
+     105,
+     50
+    ],
+    "value": null,
+    "note": "LEDs and buttons on the small breadboard, too small to separate"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     440,
+     245,
+     90,
+     90
+    ],
+    "value": null,
+    "note": "Arduino board, model not readable"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     515,
+     255,
+     115,
+     85
+    ],
+    "value": null,
+    "note": "breadboard with red/green/blue LEDs"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     520,
+     295,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     533,
+     290,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     540,
+     283,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     570,
+     263,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     608,
+     272,
+     9,
+     12
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     581,
+     292,
+     9,
+     11
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     569,
+     302,
+     9,
+     13
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     602,
+     283,
+     10,
+     13
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     588,
+     301,
+     9,
+     12
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     577,
+     310,
+     9,
+     12
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     570,
+     318,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     553,
+     308,
+     38,
+     30
+    ],
+    "value": null,
+    "note": "lowest LED rows, too blurry to separate"
+   }
+  ],
+  "123.14": [
+   {
+    "kind": "breadboard",
+    "box": [
+     320,
+     255,
+     120,
+     85
+    ],
+    "value": null,
+    "note": "small breadboard on the laptop"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     325,
+     255,
+     110,
+     55
+    ],
+    "value": null,
+    "note": "LEDs and buttons on the small breadboard, too small to separate"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     465,
+     250,
+     90,
+     105
+    ],
+    "value": null,
+    "note": "Arduino board, model not readable"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     540,
+     265,
+     100,
+     95
+    ],
+    "value": null,
+    "note": "breadboard with red/green/blue LEDs"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     530,
+     322,
+     9,
+     13
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     543,
+     315,
+     9,
+     12
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     553,
+     308,
+     8,
+     11
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     565,
+     301,
+     7,
+     11
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     578,
+     290,
+     8,
+     11
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     618,
+     300,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     605,
+     308,
+     8,
+     11
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     590,
+     320,
+     9,
+     12
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     583,
+     333,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     612,
+     315,
+     9,
+     12
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     598,
+     328,
+     9,
+     12
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     588,
+     336,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     563,
+     332,
+     42,
+     25
+    ],
+    "value": null,
+    "note": "lowest LED rows, too blurry to separate"
+   }
+  ],
+  "137.06": [
+   {
+    "kind": "breadboard",
+    "box": [
+     350,
+     240,
+     120,
+     75
+    ],
+    "value": null,
+    "note": "small breadboard on the laptop"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     355,
+     240,
+     110,
+     50
+    ],
+    "value": null,
+    "note": "LEDs and buttons on the small breadboard, too small to separate"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     470,
+     250,
+     95,
+     90
+    ],
+    "value": null,
+    "note": "Arduino board, model not readable"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     540,
+     265,
+     100,
+     95
+    ],
+    "value": null,
+    "note": "breadboard with red/green/blue LEDs"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     546,
+     312,
+     9,
+     13
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     559,
+     306,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     568,
+     302,
+     8,
+     11
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     592,
+     285,
+     9,
+     12
+    ],
+    "value": null,
+    "note": "red LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     616,
+     300,
+     9,
+     11
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     604,
+     307,
+     8,
+     11
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     595,
+     316,
+     9,
+     12
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     627,
+     303,
+     8,
+     12
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     617,
+     315,
+     9,
+     12
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     602,
+     327,
+     9,
+     12
+    ],
+    "value": null,
+    "note": "blue LED"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     578,
+     326,
+     42,
+     30
+    ],
+    "value": null,
+    "note": "lowest LED rows, too blurry to separate"
+   }
+  ]
+ }
+}

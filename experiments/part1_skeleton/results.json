@@ -1,0 +1,52 @@
+{
+  "normal": {
+    "log": "run_20261125_102632.jsonl",
+    "video_fps": 59.977020298736115,
+    "processed": 204,
+    "dropped": 57,
+    "dropped_share": 0.21839080459770116,
+    "playing_s": 4.2907,
+    "processed_fps": 47.54468967767497,
+    "late_ms_max": NaN,
+    "stage_median_ms": {
+      "read": 2.091,
+      "pre": 15.473,
+      "detect": 0.002,
+      "track": 0.015,
+      "draw": 0.311,
+      "encode": 2.457,
+      "send": 0.028
+    },
+    "pre_median_ms": {
+      "resize": 7.776,
+      "steady": 4.344,
+      "sharp": 3.226
+    },
+    "total_median_ms": 20.473
+  },
+  "slow": {
+    "log": "run_20261125_103309.jsonl",
+    "video_fps": 29.989,
+    "processed": 51,
+    "dropped": 80,
+    "dropped_share": 0.6106870229007634,
+    "playing_s": 4.4537,
+    "processed_fps": 11.451152973931785,
+    "late_ms_max": 32.8,
+    "stage_median_ms": {
+      "read": 14.587,
+      "pre": 15.032,
+      "detect": 55.036,
+      "track": 0.036,
+      "draw": 0.364,
+      "encode": 2.511,
+      "send": 0.01
+    },
+    "pre_median_ms": {
+      "resize": 7.275,
+      "steady": 4.368,
+      "sharp": 3.236
+    },
+    "total_median_ms": 87.596
+  }
+}

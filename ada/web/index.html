@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ada</title>
+<style>
+  body { margin: 0; font-family: -apple-system, system-ui, sans-serif; background: #f4f3ef; color: #222; }
+  header { display: flex; gap: 12px; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid #ddd; }
+  header h1 { font-size: 18px; margin: 0 12px 0 0; font-weight: 600; }
+  button, select { font-size: 14px; padding: 6px 12px; }
+  #status { margin-left: auto; font-size: 13px; color: #666; font-variant-numeric: tabular-nums; }
+  main { display: flex; gap: 16px; padding: 16px; }
+  #video { flex: 2; background: #111; border-radius: 8px; min-height: 360px; display: flex; align-items: center; justify-content: center; }
+  #video img { max-width: 100%; display: block; }
+  #video .waiting { color: #aaa; }
+  aside { flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 260px; }
+  section { background: #fff; border-radius: 8px; padding: 12px; border: 1px solid #ddd; }
+  section h2 { font-size: 14px; margin: 0 0 8px; }
+  #scene { list-style: none; margin: 0; padding: 0; font-size: 14px; max-height: 300px; overflow-y: auto; }
+  #scene li { padding: 3px 0; border-bottom: 1px solid #eee; }
+  .later { color: #888; font-size: 14px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #c33; margin-right: 6px; }
+  .dot.on { background: #2a2; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ada</h1>
+  <button id="play">Pause</button>
+  <select id="mode">
+    <option value="manual">Manual</option>
+    <option value="scripted">Scripted test</option>
+  </select>
+  <div id="status"><span class="dot" id="dot"></span><span id="stats">connecting…</span></div>
+</header>
+<main>
+  <div id="video"><span class="waiting">Waiting for video…</span></div>
+  <aside>
+    <section>
+      <h2>On screen now</h2>
+      <ul id="scene"></ul>
+    </section>
+    <section>
+      <h2>Questions</h2>
+      <div class="later">Coming later (question answering is parked).</div>
+    </section>
+  </aside>
+</main>
+<script>
+  const video = document.getElementById("video");
+  const stats = document.getElementById("stats");
+  const dot = document.getElementById("dot");
+  const scene = document.getElementById("scene");
+  const playBtn = document.getElementById("play");
+  const mode = document.getElementById("mode");
+  let img = null, lastUrl = null, paused = false;
+
+  let ws = null;
+  function connect() {
+    ws = new WebSocket(`ws://${location.host}/ws`);
+    ws.binaryType = "blob";
+    ws.onopen = () => { dot.classList.add("on"); stats.textContent = "connected"; };
+    ws.onclose = () => {
+      dot.classList.remove("on");
+      stats.textContent = "disconnected, retrying…";
+      setTimeout(connect, 1000);
+    };
+    ws.onmessage = onMessage;
+  }
+
+  function onMessage(ev) {
+    if (ev.data instanceof Blob) {
+      if (!img) { video.innerHTML = ""; img = document.createElement("img"); video.appendChild(img); }
+      const url = URL.createObjectURL(ev.data);
+      img.src = url;
+      if (lastUrl) URL.revokeObjectURL(lastUrl);
+      lastUrl = url;
+      return;
+    }
+    const msg = JSON.parse(ev.data);
+    if (msg.type === "status") {
+      stats.textContent = `t ${msg.t.toFixed(1)} s · ${msg.fps.toFixed(1)} fps · dropped ${msg.dropped}` +
+                          (msg.ended ? " · ended" : "");
+      paused = msg.paused;
+      playBtn.textContent = paused ? "Play" : "Pause";
+    } else if (msg.type === "scene") {
+      scene.innerHTML = "";
+      for (const tr of msg.tracks) {
+        const li = document.createElement("li");
+        li.textContent = `${tr.label}  (${Math.round(tr.conf * 100)}%)`;
+        scene.appendChild(li);
+      }
+    }
+  }
+  connect();
+
+  playBtn.onclick = () => ws.send(JSON.stringify({ cmd: paused ? "play" : "pause" }));
+  mode.onchange = () => ws.send(JSON.stringify({ cmd: "mode", value: mode.value }));
+</script>
+</body>
+</html>

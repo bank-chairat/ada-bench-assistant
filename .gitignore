@@ -1,0 +1,17 @@
+data/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.pkl
+*.sh
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/
+runs/
+*.pt
+*.zip
+.venv/
+__pycache__/

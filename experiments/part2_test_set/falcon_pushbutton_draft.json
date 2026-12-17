@@ -1,0 +1,1084 @@
+{
+ "video": "falcon_pushbutton",
+ "drafted_by": "Claude (general AI), from the frame images; must be checked by Bank",
+ "frames": {
+  "15.4": [
+   {
+    "kind": "breadboard",
+    "box": [
+     260,
+     95,
+     860,
+     430
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     395,
+     110,
+     640,
+     450
+    ],
+    "value": null,
+    "note": "Arduino Duemilanove"
+   },
+   {
+    "kind": "chip",
+    "box": [
+     655,
+     400,
+     330,
+     90
+    ],
+    "value": null,
+    "note": "ATmega chip (28-pin DIP), partly under rubber band"
+   },
+   {
+    "kind": "other",
+    "box": [
+     700,
+     320,
+     100,
+     45
+    ],
+    "value": null,
+    "note": "crystal (kind \"other\")"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     880,
+     320,
+     55,
+     55
+    ],
+    "value": null,
+    "note": "reset button S1"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     610,
+     480,
+     55,
+     50
+    ],
+    "value": null,
+    "note": "electrolytic capacitor, partly behind finger"
+   }
+  ],
+  "59.36": [
+   {
+    "kind": "ignore",
+    "box": [
+     440,
+     100,
+     680,
+     600
+    ],
+    "value": null,
+    "note": "scissors (tool not in list, D39)"
+   }
+  ],
+  "63.32": [
+   {
+    "kind": "ignore",
+    "box": [
+     560,
+     0,
+     560,
+     600
+    ],
+    "value": null,
+    "note": "scissors, blurred (D39)"
+   }
+  ],
+  "74.84": [
+   {
+    "kind": "board/module",
+    "box": [
+     160,
+     175,
+     550,
+     450
+    ],
+    "value": null,
+    "note": "Arduino Duemilanove"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     680,
+     200,
+     440,
+     420
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "chip",
+    "box": [
+     335,
+     425,
+     345,
+     85
+    ],
+    "value": null,
+    "note": "ATmega chip (28-pin DIP)"
+   },
+   {
+    "kind": "chip",
+    "box": [
+     220,
+     260,
+     85,
+     75
+    ],
+    "value": null,
+    "note": "USB chip (FTDI, surface mount)"
+   },
+   {
+    "kind": "other",
+    "box": [
+     390,
+     370,
+     95,
+     40
+    ],
+    "value": null,
+    "note": "crystal (kind \"other\")"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     560,
+     360,
+     60,
+     55
+    ],
+    "value": null,
+    "note": "reset button S1"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     220,
+     525,
+     60,
+     60
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     295,
+     525,
+     60,
+     60
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   }
+  ],
+  "94.12": [
+   {
+    "kind": "board/module",
+    "box": [
+     160,
+     200,
+     560,
+     400
+    ],
+    "value": null,
+    "note": "Arduino Duemilanove"
+   },
+   {
+    "kind": "chip",
+    "box": [
+     235,
+     285,
+     90,
+     75
+    ],
+    "value": null,
+    "note": "USB chip (FTDI, surface mount)"
+   },
+   {
+    "kind": "other",
+    "box": [
+     395,
+     410,
+     90,
+     40
+    ],
+    "value": null,
+    "note": "crystal (kind \"other\")"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     560,
+     415,
+     70,
+     60
+    ],
+    "value": null,
+    "note": "reset button S1"
+   },
+   {
+    "kind": "chip",
+    "box": [
+     335,
+     460,
+     330,
+     110
+    ],
+    "value": null,
+    "note": "ATmega chip (28-pin DIP), partly under fingers"
+   }
+  ],
+  "106.53": [
+   {
+    "kind": "board/module",
+    "box": [
+     160,
+     0,
+     500,
+     530
+    ],
+    "value": null,
+    "note": "Arduino Duemilanove, blurred"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     580,
+     0,
+     540,
+     610
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "chip",
+    "box": [
+     160,
+     280,
+     420,
+     140
+    ],
+    "value": null,
+    "note": "ATmega chip (28-pin DIP), blurred"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     430,
+     210,
+     80,
+     70
+    ],
+    "value": null,
+    "note": "reset button S1"
+   },
+   {
+    "kind": "other",
+    "box": [
+     235,
+     195,
+     100,
+     45
+    ],
+    "value": null,
+    "note": "crystal (kind \"other\")"
+   },
+   {
+    "kind": "resistor",
+    "box": [
+     880,
+     240,
+     140,
+     80
+    ],
+    "value": null,
+    "note": "resistor, blurred"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     775,
+     405,
+     80,
+     60
+    ],
+    "value": null,
+    "note": "red push button"
+   }
+  ],
+  "125.59": [
+   {
+    "kind": "board/module",
+    "box": [
+     160,
+     0,
+     400,
+     480
+    ],
+    "value": null,
+    "note": "Arduino Duemilanove, heavy motion blur"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     470,
+     60,
+     650,
+     580
+    ],
+    "value": null,
+    "note": "breadboard, motion blur"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     640,
+     410,
+     70,
+     60
+    ],
+    "value": null,
+    "note": "red push button, blurred"
+   }
+  ],
+  "130.15": [
+   {
+    "kind": "board/module",
+    "box": [
+     160,
+     110,
+     480,
+     500
+    ],
+    "value": null,
+    "note": "Arduino Duemilanove"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     560,
+     200,
+     560,
+     480
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "other",
+    "box": [
+     270,
+     340,
+     100,
+     45
+    ],
+    "value": null,
+    "note": "crystal (kind \"other\")"
+   },
+   {
+    "kind": "chip",
+    "box": [
+     220,
+     400,
+     340,
+     110
+    ],
+    "value": null,
+    "note": "ATmega chip (28-pin DIP)"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     430,
+     360,
+     80,
+     60
+    ],
+    "value": null,
+    "note": "reset button S1"
+   },
+   {
+    "kind": "chip",
+    "box": [
+     160,
+     190,
+     60,
+     75
+    ],
+    "value": null,
+    "note": "USB chip (FTDI, surface mount), partly off frame"
+   },
+   {
+    "kind": "resistor",
+    "box": [
+     640,
+     430,
+     60,
+     80
+    ],
+    "value": null,
+    "note": "resistor, partly behind finger"
+   }
+  ],
+  "144.59": [
+   {
+    "kind": "board/module",
+    "box": [
+     160,
+     160,
+     520,
+     480
+    ],
+    "value": null,
+    "note": "Arduino Duemilanove"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     660,
+     225,
+     460,
+     445
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "chip",
+    "box": [
+     240,
+     400,
+     400,
+     95
+    ],
+    "value": null,
+    "note": "ATmega chip (28-pin DIP)"
+   },
+   {
+    "kind": "chip",
+    "box": [
+     175,
+     420,
+     60,
+     50
+    ],
+    "value": null,
+    "note": "small 8-pin surface-mount chip"
+   },
+   {
+    "kind": "chip",
+    "box": [
+     160,
+     240,
+     75,
+     70
+    ],
+    "value": null,
+    "note": "USB chip (FTDI, surface mount)"
+   },
+   {
+    "kind": "other",
+    "box": [
+     310,
+     345,
+     110,
+     40
+    ],
+    "value": null,
+    "note": "crystal (kind \"other\")"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     515,
+     345,
+     60,
+     55
+    ],
+    "value": null,
+    "note": "reset button S1"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     170,
+     500,
+     75,
+     75
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "resistor",
+    "box": [
+     765,
+     330,
+     60,
+     100
+    ],
+    "value": null,
+    "note": "resistor"
+   }
+  ],
+  "152.11": [
+   {
+    "kind": "board/module",
+    "box": [
+     160,
+     150,
+     480,
+     190
+    ],
+    "value": null,
+    "note": "Arduino Duemilanove, lower part behind hand"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     620,
+     165,
+     500,
+     410
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "chip",
+    "box": [
+     160,
+     230,
+     80,
+     90
+    ],
+    "value": null,
+    "note": "USB chip (FTDI, surface mount)"
+   },
+   {
+    "kind": "resistor",
+    "box": [
+     700,
+     380,
+     140,
+     50
+    ],
+    "value": null,
+    "note": "resistor in fingers"
+   }
+  ],
+  "156.98": [
+   {
+    "kind": "board/module",
+    "box": [
+     160,
+     110,
+     560,
+     420
+    ],
+    "value": null,
+    "note": "Arduino Duemilanove"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     620,
+     150,
+     500,
+     420
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "chip",
+    "box": [
+     280,
+     330,
+     370,
+     90
+    ],
+    "value": null,
+    "note": "ATmega chip (28-pin DIP)"
+   },
+   {
+    "kind": "chip",
+    "box": [
+     160,
+     230,
+     75,
+     80
+    ],
+    "value": null,
+    "note": "USB chip (FTDI, surface mount)"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     160,
+     415,
+     65,
+     75
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     235,
+     410,
+     65,
+     70
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "resistor",
+    "box": [
+     740,
+     185,
+     40,
+     90
+    ],
+    "value": null,
+    "note": "resistor"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     810,
+     290,
+     75,
+     80
+    ],
+    "value": null,
+    "note": "red push button"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     515,
+     250,
+     60,
+     50
+    ],
+    "value": null,
+    "note": "reset button S1"
+   }
+  ],
+  "159.38": [
+   {
+    "kind": "board/module",
+    "box": [
+     160,
+     110,
+     560,
+     450
+    ],
+    "value": null,
+    "note": "Arduino Duemilanove"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     640,
+     160,
+     480,
+     420
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "chip",
+    "box": [
+     300,
+     320,
+     370,
+     90
+    ],
+    "value": null,
+    "note": "ATmega chip (28-pin DIP)"
+   },
+   {
+    "kind": "chip",
+    "box": [
+     160,
+     230,
+     80,
+     70
+    ],
+    "value": null,
+    "note": "USB chip (FTDI, surface mount)"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     165,
+     440,
+     70,
+     70
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     255,
+     440,
+     70,
+     70
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "resistor",
+    "box": [
+     760,
+     215,
+     40,
+     90
+    ],
+    "value": null,
+    "note": "resistor"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     530,
+     270,
+     60,
+     50
+    ],
+    "value": null,
+    "note": "reset button S1"
+   }
+  ],
+  "168.0": [
+   {
+    "kind": "board/module",
+    "box": [
+     160,
+     0,
+     480,
+     480
+    ],
+    "value": null,
+    "note": "Arduino Duemilanove"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     480,
+     0,
+     640,
+     420
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "chip",
+    "box": [
+     240,
+     250,
+     340,
+     110
+    ],
+    "value": null,
+    "note": "ATmega chip (28-pin DIP)"
+   },
+   {
+    "kind": "other",
+    "box": [
+     255,
+     215,
+     90,
+     40
+    ],
+    "value": null,
+    "note": "crystal (kind \"other\")"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     420,
+     175,
+     60,
+     50
+    ],
+    "value": null,
+    "note": "reset button S1"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     160,
+     400,
+     60,
+     70
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     225,
+     390,
+     65,
+     65
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "resistor",
+    "box": [
+     645,
+     100,
+     40,
+     85
+    ],
+    "value": null,
+    "note": "resistor"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     720,
+     175,
+     65,
+     55
+    ],
+    "value": null,
+    "note": "red push button"
+   },
+   {
+    "kind": "resistor",
+    "box": [
+     810,
+     190,
+     90,
+     45
+    ],
+    "value": null,
+    "note": "resistor, partly behind finger"
+   }
+  ],
+  "172.58": [
+   {
+    "kind": "board/module",
+    "box": [
+     160,
+     60,
+     250,
+     600
+    ],
+    "value": null,
+    "note": "Arduino Duemilanove, motion blur"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     400,
+     0,
+     720,
+     660
+    ],
+    "value": null,
+    "note": "breadboard, motion blur"
+   },
+   {
+    "kind": "resistor",
+    "box": [
+     370,
+     170,
+     70,
+     110
+    ],
+    "value": null,
+    "note": "resistor, blurred"
+   },
+   {
+    "kind": "resistor",
+    "box": [
+     415,
+     345,
+     55,
+     110
+    ],
+    "value": null,
+    "note": "resistor, blurred"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     545,
+     285,
+     110,
+     65
+    ],
+    "value": null,
+    "note": "red push button, blurred"
+   },
+   {
+    "kind": "chip",
+    "box": [
+     160,
+     330,
+     150,
+     140
+    ],
+    "value": null,
+    "note": "ATmega chip (28-pin DIP), blurred"
+   }
+  ],
+  "179.11": [
+   {
+    "kind": "board/module",
+    "box": [
+     160,
+     80,
+     560,
+     530
+    ],
+    "value": null,
+    "note": "Arduino Duemilanove"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     620,
+     70,
+     500,
+     510
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "chip",
+    "box": [
+     200,
+     330,
+     450,
+     120
+    ],
+    "value": null,
+    "note": "ATmega chip (28-pin DIP)"
+   },
+   {
+    "kind": "chip",
+    "box": [
+     160,
+     260,
+     60,
+     70
+    ],
+    "value": null,
+    "note": "USB chip (FTDI, surface mount)"
+   },
+   {
+    "kind": "other",
+    "box": [
+     310,
+     305,
+     100,
+     40
+    ],
+    "value": null,
+    "note": "crystal (kind \"other\")"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     495,
+     250,
+     75,
+     55
+    ],
+    "value": null,
+    "note": "reset button S1"
+   },
+   {
+    "kind": "resistor",
+    "box": [
+     725,
+     160,
+     50,
+     90
+    ],
+    "value": null,
+    "note": "resistor"
+   },
+   {
+    "kind": "resistor",
+    "box": [
+     770,
+     250,
+     50,
+     100
+    ],
+    "value": null,
+    "note": "resistor"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     840,
+     250,
+     80,
+     70
+    ],
+    "value": null,
+    "note": "red push button"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     160,
+     470,
+     50,
+     70
+    ],
+    "value": null,
+    "note": "electrolytic capacitor, partly off frame"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     205,
+     470,
+     60,
+     60
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   }
+  ],
+  "256.12": [],
+  "273.36": [],
+  "305.89": []
+ }
+}

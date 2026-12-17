@@ -1,0 +1,150 @@
+"""Assistant: owns all of Ada's parts and runs the fast loop (DESIGN.md, Classes; D5, D9).
+
+Composition: the Assistant HAS a source, preprocessor, detector, tracker, overlay, view and log.
+Each part can be the real one or a fake, so the Assistant can be tested without a browser,
+a camera or a model.
+
+step() handles at most one frame and is what the tests drive. run() repeats step() under
+real time until the video ends.
+"""
+from __future__ import annotations
+
+import time
+from collections import deque
+from typing import Optional
+
+import cv2
+
+from ada.clock import Clock
+from ada.detector import Detector
+from ada.event_log import EventLog, FakeEventLog, StageTimer
+from ada.overlay import Overlay
+from ada.preprocessor import Preprocessor
+from ada.records import Scene
+from ada.scene_state import SceneState
+from ada.tracker import Tracker
+from ada.video_source import VideoSource
+
+STATUS_EVERY_S = 0.5
+FPS_WINDOW = 30  # frames used for the fps shown on the page
+
+
+class Assistant:
+    def __init__(self, clock: Clock, source: VideoSource, preprocessor: Preprocessor,
+                 detector: Detector, tracker: Tracker, overlay: Overlay, view,
+                 log: EventLog | FakeEventLog, jpeg_quality: int = 80) -> None:
+        self.clock = clock
+        self.source = source
+        self.pre = preprocessor
+        self.detector = detector
+        self.tracker = tracker
+        self.overlay = overlay
+        self.view = view
+        self.log = log
+        self.scene = SceneState()
+        self.jpeg_quality = jpeg_quality
+        self.mode = "manual"
+        self.processed = 0
+        self._recent: deque[float] = deque(maxlen=FPS_WINDOW)
+        self._last_status = -1e9
+        self._last_tracks: tuple = ()
+
+    # ---- control -------------------------------------------------------------------------
+
+    def start(self) -> None:
+        self.source.start()
+        self.log.log("video_start", fps=getattr(self.source, "fps", None))
+
+    def handle_commands(self) -> None:
+        for cmd in self.view.commands():
+            name = cmd.get("cmd")
+            if name == "pause":
+                self.clock.pause()
+            elif name == "play":
+                self.clock.resume()
+            elif name == "mode" and cmd.get("value") in ("manual", "scripted"):
+                self.mode = cmd["value"]
+            else:
+                continue
+            self.log.log("command", t=round(self.clock.now(), 4), cmd=cmd)
+
+    @property
+    def fps(self) -> float:
+        """Frames per second over the last FPS_WINDOW processed frames (doesn't sink during pause)."""
+        if len(self._recent) < 2:
+            return 0.0
+        span = self._recent[-1] - self._recent[0]
+        return (len(self._recent) - 1) / span if span > 0 else 0.0
+
+    # ---- one frame -------------------------------------------------------------------------
+
+    def step(self) -> bool:
+        """Handle commands, then at most one frame. True if a new (not frozen) frame was processed."""
+        self.handle_commands()
+        timer = StageTimer()
+        clock_t = self.clock.now()  # the time at which Ada asks for the newest frame
+        with timer.stage("read"):
+            frame = self.source.newest()
+        if frame is None:
+            self._maybe_status(force=self.source.ended)
+            return False
+
+        with timer.stage("pre"):
+            frame = self.pre.process(frame)
+        if frame.frozen:
+            tracks = self._last_tracks
+        else:
+            with timer.stage("detect"):
+                detections = self.detector.detect(frame)
+            with timer.stage("track"):
+                tracks = self.tracker.update(detections, frame.t)
+            self._last_tracks = tracks
+            self.scene.set(Scene(t=frame.t, tracks=tracks))
+        with timer.stage("draw"):
+            image = self.overlay.draw(frame.image, tracks)
+        with timer.stage("encode"):
+            ok, jpeg = cv2.imencode(".jpg", image, [cv2.IMWRITE_JPEG_QUALITY, self.jpeg_quality])
+        with timer.stage("send"):
+            if ok:
+                self.view.publish_frame(jpeg.tobytes())
+
+        if frame.frozen:
+            self._maybe_status()
+            return False
+
+        self.processed += 1
+        self._recent.append(time.monotonic())
+        self.log.log("frame", t=round(frame.t, 4), clock_t=round(clock_t, 4), index=frame.index, ms=timer.ms,
+                     pre_ms=self.pre.last_ms, total_ms=timer.total,
+                     dropped_total=self.source.dropped, steadiness=frame.steadiness,
+                     quality=frame.quality, edited=frame.edited, overlay=self.overlay.last_stats)
+        self.log.log("tracks", t=round(frame.t, 4), parts=[
+            {"tag": tr.tag, "kind": tr.kind, "cls": tr.cls, "conf": tr.conf,
+             "box": [tr.box.x, tr.box.y, tr.box.w, tr.box.h], "held": tr.held} for tr in tracks])
+        self._maybe_status()
+        return True
+
+    def _maybe_status(self, force: bool = False) -> None:
+        now = time.monotonic()
+        if not force and now - self._last_status < STATUS_EVERY_S:
+            return
+        self._last_status = now
+        self.view.publish_json({"type": "status", "t": round(self.clock.now(), 3),
+                                "paused": self.clock.paused, "fps": round(self.fps, 1),
+                                "dropped": self.source.dropped, "ended": self.source.ended,
+                                "mode": self.mode})
+        self.view.publish_json({"type": "scene", "tracks": [
+            {"tag": tr.tag, "label": tr.label, "conf": tr.conf} for tr in self._last_tracks]})
+
+    # ---- whole run ----------------------------------------------------------------------------
+
+    def run(self, idle_sleep_s: float = 0.002, paused_sleep_s: float = 0.03) -> None:
+        """Process frames until the source ends."""
+        self.start()
+        while not self.source.ended:
+            got_new = self.step()
+            if not got_new:
+                time.sleep(paused_sleep_s if self.clock.paused else idle_sleep_s)
+        self._maybe_status(force=True)
+        self.log.log("run_end", processed=self.processed, delivered=self.source.delivered,
+                     dropped=self.source.dropped)
