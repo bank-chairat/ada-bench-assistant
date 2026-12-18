@@ -858,6 +858,20 @@ predictions-first style from the XOR / carry-chain projects.
 - **Not yet checked:** other archive.org leads from K-12 (arduino_uno, intro-ardu-nano, serial_buttons, HamNation,
   Ben Heck).
 
+### P-35 Does a zero-shot open-vocabulary model (YOLOE-26s) beat our trained models? (open; D56)
+- **Where it came from:** P-33 missed (best 11.2%); every closed-set model so far sits at 7 to 11% on our 9 videos.
+  YOLOE learned from far broader image and text data and names classes from words, with no training on ours.
+- **Setup:** official YOLOE-26s weights through the D42/D56 conversion; `tools/yoloe_zero.py` sets our 15 component
+  kinds with the fixed prompts in that file (for example chip = "integrated circuit chip", board/module = "circuit
+  board"); no training at all. Scored with `tools/score_detections.py --crop-bars` on the 9 videos, conf 0.25
+  (headline) and conf 0.10 (also reported, since open-vocabulary scores run lower). Commons test not used (milestones only).
+- **Prediction (a guess, written 2026-12-18 before any run):** named right **≤ 11.0%** at conf 0.25: broad
+  pretraining knows "breadboard" and "circuit board" but is weak on small, specific parts at video distance.
+- **Pass rule:** ≤ 11.0% → HELD. Also report invented per frame, precision and named right per kind.
+- **What follows either way:** fine-tuning YOLOE-26s on the P-34 data is the real test of broad pretraining (P-36,
+  written after P-34 and P-35 are scored).
+- **Result:** not run yet
+
 ### K-28 Commons test answer key locked (2026-12-18)
 - 63 Commons TEST pictures (authors not in train, D55). 32 dropped (near-duplicate video frames, clutter, dark or
   blurry, a printed diagram); **31 kept, 185 boxes**, drawn by Claude on full-size pictures with no model drafts

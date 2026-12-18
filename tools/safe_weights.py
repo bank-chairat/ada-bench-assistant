@@ -17,7 +17,8 @@ import pickletools
 import sys
 import zipfile
 
-ALLOWED_PREFIXES = ("torch.nn.modules.", "ultralytics.nn.modules.", "ultralytics.nn.tasks.DetectionModel")
+ALLOWED_PREFIXES = ("torch.nn.modules.", "ultralytics.nn.modules.", "ultralytics.nn.tasks.DetectionModel",
+                    "ultralytics.nn.tasks.YOLOESegModel")  # YOLOE added by D56
 ALLOWED_EXACT = {"__builtin__.set", "builtins.set", "collections.OrderedDict", "torch.FloatStorage",
                  "torch.HalfStorage", "torch.LongStorage", "torch.Size", "torch._utils._rebuild_parameter",
                  "torch._utils._rebuild_tensor_v2"}

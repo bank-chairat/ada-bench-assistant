@@ -26,6 +26,12 @@ class TestSafeWeights(unittest.TestCase):
             self.assertEqual(pickle_imports(p), {"collections.OrderedDict"})
             self.assertEqual(check(p), [])
 
+    def test_accepts_yoloe_model_class(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "yoloe.pt")
+            _fake_pt(p, b"\x80\x02cultralytics.nn.tasks\nYOLOESegModel\n)R.")
+            self.assertEqual(check(p), [])
+
 
 if __name__ == "__main__":
     unittest.main()
