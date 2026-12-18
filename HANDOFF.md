@@ -19,11 +19,11 @@ PLAN.md. Work style: research-project-style (prediction + pass rule before every
    --ready commons=data/commons/train --repeat commons=5, repack, upload, run with --name commons_s2.
 3. Commons test key is locked (K-28, 31 pictures). Score the best checkpoint of P-33 and P-34 once with
    python -m tools.score_detections WEIGHTS --crop-bars --commons-test data/commons/test
-4. Move the repo off the iCloud Desktop (Preview fails with NSFileProviderInternalErrorDomain error 12 on new files).
+4. Repo now lives at ~/ada (D26). The old ~/Desktop/ada-bench-assistant copy can be deleted once P-33 is scored from ~/ada.
 5. Parked: question answering (RAG) half of Ada; live-speed check with bar cropping.
 
 Tools added 2026-12-18: build_train_set.py --base (start from an earlier set) and checked.txt filtering;
-prelabel.py fix accepts addf (boxes as fractions). Run Python inside .venv (source .venv/bin/activate).
+prelabel.py fix accepts addf (boxes as fractions). Work in ~/ada; run Python inside .venv (cd ~/ada && source .venv/bin/activate).
 
 ## Rules (from Bank)
 No claims without a measurement or a cited source. Bank runs commands and pushes himself. Downloads are

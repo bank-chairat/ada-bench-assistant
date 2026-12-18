@@ -211,7 +211,8 @@ def kinds_labels(image_path, kinds, w, h):
 
 def checked_images(folder):
     """Pictures of a Commons split that passed review (checked.txt), as image paths."""
-    names = open(os.path.join(folder, "checked.txt"), encoding="utf-8").read().split()
+    with open(os.path.join(folder, "checked.txt"), encoding="utf-8") as fh:
+        names = fh.read().split()
     return [os.path.join(folder, "images", n) for n in sorted(names)]
 
 

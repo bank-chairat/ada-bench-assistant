@@ -36,7 +36,7 @@ Built so a later **study** (Ada vs a general AI model) can use the same tests.
 |---|---|---|
 | 1 | Test videos (types, count, dev/locked) | ✅ D22, D23 |
 | 2 | M1 tasks | ✅ draft; display = browser page with WebSocket (D24) |
-| 3 | Repo layout | ✅ D26 (`~/Desktop/ada-bench-assistant`) |
+| 3 | Repo layout | ✅ D26 (`~/ada`, moved off the Desktop 2026-12-18) |
 | 4 | Detector | ✅ Ultralytics YOLO, Ada under AGPL-3.0 (D27); train on Mac, Colab fallback (D28) |
 | 5 | README structure | ✅ skeleton README.md: 8 Parts, planned tables and figures (D29) |
 | 6 | Timeline | ✅ no deadline; session-sized tasks and showable checkpoints (D30) |
@@ -89,4 +89,4 @@ Rough size, in sessions (a guess, to be corrected as we go): M1 about 8 to 10, M
    here" negatives (code screens, web pages, hands) for the false alarms found in K-20 and K-21.
 2. M5: speed test on a 30 fps video, plugged in.
 3. Optional overnight: P-17 (kinds-only run) when the Mac is idle.
-4. Consider moving the repo off the iCloud-synced Desktop (iCloud storage is full).
+4. Done 2026-12-18: repo moved to `~/ada` (D26).
