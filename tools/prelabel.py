@@ -8,6 +8,7 @@
      c0003.jpg del 2              delete draft box 2
      c0003.jpg kind 4 LED         rename box 4
      c0003.jpg add resistor 120 340 180 365   add a box (x1 y1 x2 y2 in pixels)
+     c0003.jpg addf resistor 0.12 0.34 0.18 0.37   add a box (x1 y1 x2 y2 as fractions of width and height)
      c0003.jpg clear              delete all draft boxes (then add the right ones)
      c0003.jpg ok                 checked, nothing to change
      c0003.jpg drop               leave this picture out
@@ -110,6 +111,9 @@ def fix(args):
                 boxes[int(op[1])][0] = KINDS.index(op[2])
             elif op[0] == "add":
                 boxes.append([KINDS.index(op[1]), *map(float, op[2:6])])
+            elif op[0] == "addf":
+                x1, y1, x2, y2 = map(float, op[2:6])
+                boxes.append([KINDS.index(op[1]), x1 * w, y1 * h, x2 * w, y2 * h])
             elif op[0] == "drop":
                 dropped.add(pic)
             elif op[0] != "ok":
