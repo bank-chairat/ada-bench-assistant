@@ -193,6 +193,11 @@ def yolo_labels(image_path, mapper, w, h):
     return parts
 
 
+def is_bench_frame(parts):
+    """D57 interim rule: a frame shows bench work if its answer key has a breadboard in it."""
+    return any(p.get("kind") == "breadboard" for p in parts)
+
+
 def kinds_labels(image_path, kinds, w, h):
     """YOLO label file in our kind numbers -> key parts; `hidden` becomes an `ignore` box."""
     lab = os.path.splitext(image_path.replace(os.sep + "images" + os.sep, os.sep + "labels" + os.sep))[0] + ".txt"
@@ -248,6 +253,8 @@ def main():
     ap.add_argument("--kinds", default="", help="P-30 envelope: comma list of kinds to score; others ignored")
     ap.add_argument("--tiles", type=int, default=1, help="n x n overlapping tiles plus the whole frame (P-27)")
     ap.add_argument("--crop-bars", action="store_true", help="detect only inside black bars (P-25, ada/bars.py)")
+    ap.add_argument("--bench-frames", action="store_true",
+                    help="D57 interim: score only key frames that contain a breadboard (bench work)")
     ap.add_argument("--commons-test", default="", help="locked Commons test folder (D55); milestones only")
     args = ap.parse_args()
     if not os.path.abspath(args.weights).startswith(os.path.abspath("runs") + os.sep):
@@ -309,6 +316,8 @@ def main():
         for f in key["frames"]:
             if f.get("parts") is None or f.get("draft") or not f.get("image"):
                 continue
+            if args.bench_frames and not is_bench_frame(f["parts"]):
+                continue
             parts_e, preds = envelope(f["parts"], predict(f["image"]), args.min_px, kinds)
             im = cv2.imread(f["image"])
             area = im.shape[0] * im.shape[1] if im is not None else None
@@ -368,7 +377,7 @@ def main():
                 f"   found {r['found']:6.1%}   invented/frame {inv}   precision {prec}")
 
     print(line("ElectroCom61 test (ours)", ec))
-    print(line("All 9 videos", results["videos_all"]))
+    print(line("All 9 videos" + (" (bench frames only, D57)" if args.bench_frames else ""), results["videos_all"]))
     if args.commons_test:
         print(line("Commons test (locked)", cm))
     for tname, t in sorted(results["by_type"].items()):

@@ -858,6 +858,13 @@ predictions-first style from the XOR / carry-chain projects.
 - **Not yet checked:** other archive.org leads from K-12 (arduino_uno, intro-ardu-nano, serial_buttons, HamNation,
   Ben Heck).
 
+### K-29 Interim bench-frame score (D57; open)
+- **Rule (written 2026-12-18 before scoring):** only key frames of the 9 videos whose parts include a breadboard.
+  Score once each: YOLOE epoch 0 (P-36 best), commons_s epoch 15 (P-33 best), pilot_all epoch 10 (reference).
+- **Guess:** named right on bench frames within ±3 points of each model's all-frame score (the bench frames are
+  still the same few creators, low resolution, hands).
+- **Result:** not run yet
+
 ### P-36 Does fine-tuned YOLOE-26s beat YOLO11s on our videos? (MISSED; Kaggle run `yoloe_s`; D56)
 - **Where it came from:** P-35: zero-shot YOLOE finds parts (58 to 74% found on ElectroCom61) but does not know
   our names. Fine-tuning keeps its broad pretraining and teaches the names from our labels.

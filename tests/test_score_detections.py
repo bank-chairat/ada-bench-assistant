@@ -108,3 +108,11 @@ class TestCommonsTest(unittest.TestCase):
             self.assertEqual(parts[0]["kind"], "chip")
             self.assertEqual([round(v, 6) for v in parts[0]["box"]], [40.0, 15.0, 20.0, 20.0])
             self.assertEqual(parts[1]["kind"], "ignore")
+
+
+class TestBenchFrames(unittest.TestCase):
+    def test_rule(self):
+        from tools.score_detections import is_bench_frame
+        self.assertTrue(is_bench_frame([{"kind": "LED"}, {"kind": "breadboard"}]))
+        self.assertFalse(is_bench_frame([{"kind": "board/module"}]))
+        self.assertFalse(is_bench_frame([]))
