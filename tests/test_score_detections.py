@@ -1,5 +1,6 @@
 """Tests for tools/score_detections.py (scoring rules only). Run:  python -m unittest -v"""
 import unittest
+import os
 
 from tools.score_detections import key_files, add, iou, median, merge, rates, score_frame, share_inside, size_bucket
 
@@ -88,3 +89,22 @@ class TestEnvelope(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestCommonsTest(unittest.TestCase):
+    def test_kinds_labels_and_checked_only(self):
+        import tempfile
+        from tools.score_detections import checked_images, kinds_labels
+        kinds = ["resistor", "chip", "hidden"]
+        with tempfile.TemporaryDirectory() as d:
+            for sub in ("images", "labels"):
+                os.makedirs(os.path.join(d, sub))
+            with open(os.path.join(d, "labels", "c1.txt"), "w") as fh:
+                fh.write("1 0.5 0.5 0.2 0.4\n2 0.1 0.1 0.1 0.1\n")
+            with open(os.path.join(d, "checked.txt"), "w") as fh:
+                fh.write("c1.jpg\n")
+            self.assertEqual(checked_images(d), [os.path.join(d, "images", "c1.jpg")])
+            parts = kinds_labels(os.path.join(d, "images", "c1.jpg"), kinds, 100, 50)
+            self.assertEqual(parts[0]["kind"], "chip")
+            self.assertEqual([round(v, 6) for v in parts[0]["box"]], [40.0, 15.0, 20.0, 20.0])
+            self.assertEqual(parts[1]["kind"], "ignore")

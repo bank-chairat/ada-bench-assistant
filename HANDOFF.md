@@ -17,7 +17,8 @@ PLAN.md. Work style: research-project-style (prediction + pass rule before every
 2. Labels were re-checked after a spot-check (fixes_06 to fixes_08): 84 Commons pictures kept. P-34 is written.
    After scoring P-33: rm -rf data/kinds_commons, rebuild with build_train_set.py --base data/kinds_paste
    --ready commons=data/commons/train --repeat commons=5, repack, upload, run with --name commons_s2.
-3. Label data/commons/test once (locked test set from other authors), then score only at milestones.
+3. Commons test key is locked (K-28, 31 pictures). Score the best checkpoint of P-33 and P-34 once with
+   python -m tools.score_detections WEIGHTS --crop-bars --commons-test data/commons/test
 4. Move the repo off the iCloud Desktop (Preview fails with NSFileProviderInternalErrorDomain error 12 on new files).
 5. Parked: question answering (RAG) half of Ada; live-speed check with bar cropping.
 

@@ -8,6 +8,9 @@ Inputs
   data/answer_keys/*.json            our 9 videos (frames with "parts"; unchecked drafts and *.bak.json skipped)
   data/split/test.txt                our group-split ElectroCom61 test photos (YOLO label files)
   experiments/part2_test_set/videos.csv   video type (tutorial / repair / kit)
+  --commons-test data/commons/test   optional: the locked Commons test split (D55). Only pictures listed in its
+                                     checked.txt count; labels are in our kind numbers (catalog/kinds_model.json).
+                                     Score it only at milestones.
 Outputs
   experiments/part3_detector/scores_<run>.json   all counts
   data/score_vis/<source>/<time>.jpg            a few frames with boxes drawn
@@ -190,6 +193,28 @@ def yolo_labels(image_path, mapper, w, h):
     return parts
 
 
+def kinds_labels(image_path, kinds, w, h):
+    """YOLO label file in our kind numbers -> key parts; `hidden` becomes an `ignore` box."""
+    lab = os.path.splitext(image_path.replace(os.sep + "images" + os.sep, os.sep + "labels" + os.sep))[0] + ".txt"
+    parts = []
+    if os.path.exists(lab):
+        with open(lab, encoding="utf-8") as fh:
+            for line in fh:
+                f = line.split()
+                if len(f) < 5:
+                    continue
+                c, cx, cy, bw, bh = int(f[0]), *map(float, f[1:5])
+                kind = kinds[c] if kinds[c] != "hidden" else "ignore"
+                parts.append({"kind": kind, "box": [(cx - bw / 2) * w, (cy - bh / 2) * h, bw * w, bh * h]})
+    return parts
+
+
+def checked_images(folder):
+    """Pictures of a Commons split that passed review (checked.txt), as image paths."""
+    names = open(os.path.join(folder, "checked.txt"), encoding="utf-8").read().split()
+    return [os.path.join(folder, "images", n) for n in sorted(names)]
+
+
 def draw(image_path, key_parts, preds, out_path):
     import cv2
     img = cv2.imread(image_path)
@@ -222,6 +247,7 @@ def main():
     ap.add_argument("--kinds", default="", help="P-30 envelope: comma list of kinds to score; others ignored")
     ap.add_argument("--tiles", type=int, default=1, help="n x n overlapping tiles plus the whole frame (P-27)")
     ap.add_argument("--crop-bars", action="store_true", help="detect only inside black bars (P-25, ada/bars.py)")
+    ap.add_argument("--commons-test", default="", help="locked Commons test folder (D55); milestones only")
     args = ap.parse_args()
     if not os.path.abspath(args.weights).startswith(os.path.abspath("runs") + os.sep):
         raise SystemExit("D21: only our own weights from runs/ are loaded.")
@@ -308,6 +334,22 @@ def main():
             drawn += 1
     results["electrocom61_test"] = ec
 
+    cm = {}
+    if args.commons_test:
+        kind_names = json.load(open(os.path.join(CATALOG, "kinds_model.json"), encoding="utf-8"))["classes"]
+        drawn = 0
+        for path in checked_images(args.commons_test):
+            img = cv2.imread(path)
+            if img is None:
+                continue
+            h, w = img.shape[:2]
+            parts, preds = envelope(kinds_labels(path, kind_names, w, h), predict(path), args.min_px, kinds)
+            add(cm, score_frame(parts, preds, h * w))
+            if drawn < args.draw:
+                draw(path, parts, preds, os.path.join("data/score_vis" + (f"_{args.tag}" if args.tag else ""), "commons_test", os.path.basename(path)))
+                drawn += 1
+        results["commons_test"] = cm
+
     run = os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(args.weights))))
     tag = f"_{args.tag}" if args.tag else ""
     out = os.path.join("experiments/part3_detector", f"scores_{run}{tag}.json")
@@ -326,6 +368,8 @@ def main():
 
     print(line("ElectroCom61 test (ours)", ec))
     print(line("All 9 videos", results["videos_all"]))
+    if args.commons_test:
+        print(line("Commons test (locked)", cm))
     for tname, t in sorted(results["by_type"].items()):
         print(line(f"  type: {tname}", t))
     for vid, t in sorted(results["sources"].items()):

@@ -858,6 +858,15 @@ predictions-first style from the XOR / carry-chain projects.
 - **Not yet checked:** other archive.org leads from K-12 (arduino_uno, intro-ardu-nano, serial_buttons, HamNation,
   Ben Heck).
 
+### K-28 Commons test answer key locked (2026-12-18)
+- 63 Commons TEST pictures (authors not in train, D55). 32 dropped (near-duplicate video frames, clutter, dark or
+  blurry, a printed diagram); **31 kept, 185 boxes**, drawn by Claude on full-size pictures with no model drafts
+  (test_fixes_03a/03b, every box drawn back over the picture), checked by Bank. Earlier tries (test_fixes_01/02)
+  were drawn on thumbnails and kept old model drafts; replaced (see Mistakes).
+- **Content:** mostly Arduino boards (board, chip, capacitor, crystal as `other`); only about 8 pictures show
+  breadboard circuits, so this test mainly measures boards and their parts, not bench circuits.
+- Scored with `tools/score_detections.py --commons-test data/commons/test`, **only at milestones**.
+
 ### P-34 Do re-checked Commons labels help more than the first pass? (open; Kaggle run `commons_s2`, after P-33)
 - **Where it came from:** Bank's spot-check of 10 review pictures (2026-12-18) found missing parts in both
   Claude's new batches and the earlier ones (see P-33). All Commons train pictures were then re-checked:
@@ -870,6 +879,8 @@ predictions-first style from the XOR / carry-chain projects.
 - **Prediction (a guess):** best video checkpoint named right (a) **≥ 12.5%**, and (b) **at least 3 points above
   P-33's best** (K-26 noise is about ±3, so a smaller difference says nothing about the label clean-up).
 - **Pass rule:** both → HELD. If only (a) holds, the Commons data helps but the clean-up effect is not shown.
+- **Also reported (secondary, not part of the pass rule; added 2026-12-18 before any score):** the best video
+  checkpoint scored once on the locked Commons test (K-28), named right and invented per frame.
 - **Result:** not run yet
 
 ### P-33 Do 103 labeled Commons photos (many authors) help? (open; Kaggle run `commons_s`)
@@ -891,6 +902,8 @@ predictions-first style from the XOR / carry-chain projects.
 - **Prediction (a guess):** best video checkpoint named right **≥ 12.5%** (pilot_all best 11.0%). K-26 noise is
   about ±3 points, so a smaller gain will not count.
 - **Pass rule:** ≥ 12.5% at any checkpoint → HELD.
+- **Also reported (secondary, not part of the pass rule; added 2026-12-18 before any score):** the best video
+  checkpoint scored once on the locked Commons test (K-28), named right and invented per frame.
 - **Result:** not run yet. First try (Kaggle, 2026-12-17) stopped at once: the uploaded dataset held only
   kinds_bench2 and kinds_paste, and no command existed to build kinds_commons. Fixed: `build_train_set.py`
   now takes `--base` and keeps only pictures in checked.txt (see Mistakes).
@@ -1109,6 +1122,10 @@ predictions-first style from the XOR / carry-chain projects.
 
 ## Mistakes
 
+- 2026-12-18: the first Commons test key was drawn on 520 px sheet thumbnails and added boxes without clearing
+  the old model drafts, so the key mixed Claude's boxes with model guesses and missed or misplaced resistors.
+  Bank caught it. Redrawn on full-size pictures, clearing first. Lesson: an answer key starts from a clean picture
+  at full size, never from drafts or thumbnails.
 - 2026-12-17: the commons_s run was started before kinds_commons was built and packed, and
   `build_train_set.py --ready` would have used every Commons draft, checked or not. The notebook cell also went
   on to zip after training failed. Fixes: `--base` plus checked.txt filtering, and the cell now stops if the
