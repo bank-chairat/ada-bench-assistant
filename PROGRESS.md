@@ -875,6 +875,8 @@ predictions-first style from the XOR / carry-chain projects.
   Result: **84 kept** of 147, `--repeat commons=5`. Rule now: a picture is kept only if every visible part that is
   big enough to box is boxed; otherwise it is dropped; at most 2 frames per video.
 - **Setup:** exactly as P-33 (YOLO11s, kinds_paste base, 25 epochs, seed 0, 2x T4); only the Commons labels change.
+  Built 2026-12-18: train 5430 base + 420 Commons copies (1900 boxes; P-33 had 515 copies, 2400 boxes), valid 356,
+  test not packed; packed as ada_cloud_p34.zip (951 MB). Kaggle run name `commons_s2`.
 - **Written before the P-33 score was seen.**
 - **Prediction (a guess):** best video checkpoint named right (a) **≥ 12.5%**, and (b) **at least 3 points above
   P-33's best** (K-26 noise is about ±3, so a smaller difference says nothing about the label clean-up).
