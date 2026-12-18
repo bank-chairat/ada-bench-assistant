@@ -866,6 +866,14 @@ predictions-first style from the XOR / carry-chain projects.
   Drafts by pilot_all epoch 10. fixes_04 and fixes_05 (88 pictures): every kept box redrawn by Claude as fractions
   (`addf`), drawn back over the pictures and checked; dropped: dense breadboards (a half-labeled picture teaches
   "background"), dark or blurry shots, and near-duplicate video frames (at most 2 per video). Not yet spot-checked by Bank.
+- **Known label flaws, written down after the run started and before any score (2026-12-18):** Bank spot-checked
+  10 review pictures. In fixes_04/05: c0120 missed an ATmega chip, c0057_f0/f3 missed a buzzer and cut the Arduino
+  box short, c0082 has unlabeled chip, capacitors, resistor and transistor. In fixes_01 to 03: all six c0023 frames
+  were redrawn but have no resistor boxes although about 10 resistors are visible in each, and all six frames of
+  that one video were kept (30 copies with repeat 5). So this run trains on Commons labels with some missing parts,
+  mostly resistors, the kind Ada finds worst. If P-33 misses, label gaps are one possible reason, not an excuse:
+  the result stands as scored. Fixes follow in fixes_06/07 and a re-check of fixes_01 to 03; a second run gets its
+  own prediction (P-34).
 - **Prediction (a guess):** best video checkpoint named right **≥ 12.5%** (pilot_all best 11.0%). K-26 noise is
   about ±3 points, so a smaller gain will not count.
 - **Pass rule:** ≥ 12.5% at any checkpoint → HELD.
