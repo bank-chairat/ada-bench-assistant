@@ -858,6 +858,21 @@ predictions-first style from the XOR / carry-chain projects.
 - **Not yet checked:** other archive.org leads from K-12 (arduino_uno, intro-ardu-nano, serial_buttons, HamNation,
   Ben Heck).
 
+### P-36 Does fine-tuned YOLOE-26s beat YOLO11s on our videos? (open; Kaggle run `yoloe_s`; D56)
+- **Where it came from:** P-35: zero-shot YOLOE finds parts (58 to 74% found on ElectroCom61) but does not know
+  our names. Fine-tuning keeps its broad pretraining and teaches the names from our labels.
+- **Setup:** YOLOE-26s (box-only yaml, converted seg numbers, seg-only parts dropped), every layer trained with
+  Ultralytics' YOLOEPETrainer; data = the P-34 build (kinds_paste + 84 re-checked Commons pictures x5); 25 epochs,
+  seed 0, one T4, batch 16, checkpoints every 5 epochs, scored with `score_checkpoints.py` (`--crop-bars`, conf 0.25).
+- **Baseline:** P-33's best (commons_s epoch 15, 11.2%). P-34 was not run, so the labels also differ slightly
+  (84 re-checked vs 103 first-pass Commons pictures, about 7% of train): a gain under 3 points cannot be credited
+  to the model alone.
+- **Prediction (a guess, written 2026-12-18 before any run):** best video checkpoint named right **≥ 14.2%**
+  (P-33 best + 3 points, K-26 noise).
+- **Pass rule:** ≥ 14.2% at any checkpoint → HELD. Also report invented per frame, precision, per kind, and the
+  best checkpoint once on the locked Commons test (K-28).
+- **Result:** not run yet
+
 ### P-35 Does a zero-shot open-vocabulary model (YOLOE-26s) beat our trained models? (HELD; D56)
 - **Where it came from:** P-33 missed (best 11.2%); every closed-set model so far sits at 7 to 11% on our 9 videos.
   YOLOE learned from far broader image and text data and names classes from words, with no training on ours.
@@ -897,7 +912,7 @@ predictions-first style from the XOR / carry-chain projects.
   breadboard circuits, so this test mainly measures boards and their parts, not bench circuits.
 - Scored with `tools/score_detections.py --commons-test data/commons/test`, **only at milestones**.
 
-### P-34 Do re-checked Commons labels help more than the first pass? (open; Kaggle run `commons_s2`, after P-33)
+### P-34 Do re-checked Commons labels help more than the first pass? (NOT RUN: Bank chose YOLOE first, 2026-12-18)
 - **Where it came from:** Bank's spot-check of 10 review pictures (2026-12-18) found missing parts in both
   Claude's new batches and the earlier ones (see P-33). All Commons train pictures were then re-checked:
   fixes_06 (spot-check findings), fixes_07 (drop all c0023 frames), fixes_08 (the 53 earlier pictures: 12 dropped,

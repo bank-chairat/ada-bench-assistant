@@ -13,6 +13,12 @@ Memory (8 GB Mac): batch 8 (as scratch_n) and workers 0; close VS Code and spare
   python -m experiments.part3_detector.train --epochs 150 --name pre_n --init runs/pretrained/yolo11n_state.pt
   python -m experiments.part3_detector.train --epochs 150 --name kinds_mix --init runs/pretrained/yolo11n_state.pt --data data/kinds_set/data.yaml
 
+YOLOE (D56, P-36): --model yoloe-26s.yaml --init runs/pretrained/yoloe26s_state.pt builds the box-only YOLOE
+  from Ultralytics' yaml, copies in the converted seg numbers (the seg-only parts are left over and dropped) and
+  fine-tunes every layer with Ultralytics' YOLOEPETrainer. The class names become text embeddings first, so the
+  CLIP package and text encoder are installed once (D56). One GPU only (--device 0).
+  python -m experiments.part3_detector.train --model yoloe-26s.yaml --init runs/pretrained/yoloe26s_state.pt --data data/kinds_commons/data.yaml --epochs 1 --fraction 0.02 --device cpu --name yoloe_smoke
+
 Cloud (Kaggle, D54): --device 0 --batch 16 --workers 2 --patience 20 --save-period 5.
   Cut-off run: --resume runs/<name>/weights/last.pt
 
@@ -68,17 +74,31 @@ def main():
     if not args.model.endswith(".yaml"):
         raise SystemExit("D41: train from a config (.yaml) only, not from downloaded weights.")
 
-    os.environ.setdefault("YOLO_AUTOINSTALL", "false")  # never pip-install on its own (D21)
+    yoloe = "yoloe" in os.path.basename(args.model)
+    if yoloe and ("," in args.device or not args.init):
+        raise SystemExit("YOLOE (D56): one GPU only, and --init with our converted numbers is required")
+    # never pip-install on its own (D21); YOLOE may install Ultralytics' CLIP once for text embeddings (D56)
+    os.environ.setdefault("YOLO_AUTOINSTALL", "true" if yoloe else "false")
     from ultralytics import YOLO
 
     data = args.data or write_data_yaml(os.path.join(SPLIT, "data.yaml"))
     model = YOLO(args.model)
+    extra = {}
     if args.init:
         import torch
         state = torch.load(args.init, map_location="cpu", weights_only=True)
-        model.model.load_state_dict(state, strict=True)
+        if yoloe:
+            r = model.model.load_state_dict(state, strict=False)
+            if r.missing_keys:
+                raise SystemExit(f"YOLOE numbers do not fit: {len(r.missing_keys)} missing, first {r.missing_keys[:3]}")
+            print(f"YOLOE: {len(state) - len(r.unexpected_keys)} tensors copied, "
+                  f"{len(r.unexpected_keys)} seg-only tensors dropped")
+            from ultralytics.models.yolo.yoloe import YOLOEPETrainer
+            extra["trainer"] = YOLOEPETrainer
+        else:
+            model.model.load_state_dict(state, strict=True)
         model.ckpt = {"init_from": args.init}  # makes Ultralytics carry these numbers into the 61-class model
-    model.train(data=data, epochs=args.epochs, imgsz=args.imgsz, batch=args.batch,
+    model.train(**extra, data=data, epochs=args.epochs, imgsz=args.imgsz, batch=args.batch,
                 fraction=args.fraction, device=args.device, pretrained=bool(args.init), amp=False,
                 project=os.path.abspath("runs"), name=args.name, exist_ok=False,
                 seed=args.seed, deterministic=True, workers=args.workers, plots=True,

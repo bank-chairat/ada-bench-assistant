@@ -12,15 +12,12 @@ PLAN.md. Work style: research-project-style (prediction + pass rule before every
 - Option B in progress (D55): Wikimedia Commons pictures in data/commons (not in git: data is local only).
 
 ## Next steps
-1. Kaggle run commons_s (P-33) is training on the FIRST-pass Commons labels (103 pictures). Score it when done:
-   unzip -o ~/Downloads/runs_out.zip, then python -I tools/score_checkpoints.py runs/commons_s; write up P-33.
-2. Labels were re-checked after a spot-check (fixes_06 to fixes_08): 84 Commons pictures kept. P-34 is written.
-   After scoring P-33: rm -rf data/kinds_commons, rebuild with build_train_set.py --base data/kinds_paste
-   --ready commons=data/commons/train --repeat commons=5, repack, upload, run with --name commons_s2.
-3. Commons test key is locked (K-28, 31 pictures). Score the best checkpoint of P-33 and P-34 once with
-   python -m tools.score_detections WEIGHTS --crop-bars --commons-test data/commons/test
-4. Repo now lives at ~/ada (D26). The old ~/Desktop/ada-bench-assistant copy can be deleted once P-33 is scored from ~/ada.
-5. Parked: question answering (RAG) half of Ada; live-speed check with bar cropping.
+1. P-33 scored: MISSED (best 11.2%, commons_s epoch 15); write-up waits for its one-time Commons test score.
+2. P-35 HELD: zero-shot YOLOE-26s 2.4% (finds parts, does not know our names). D56 allows YOLOE.
+3. P-36 (open): fine-tune YOLOE-26s on the P-34 data on Kaggle (run `yoloe_s`, one GPU). Smoke test locally
+   first (train.py docstring), then pack data/kinds_commons, upload, run, score.
+4. P-34 not run (Bank chose YOLOE first).
+5. Parked: own bench recordings (D43, worth reopening), question answering, live speed.
 
 Tools added 2026-12-18: build_train_set.py --base (start from an earlier set) and checked.txt filtering;
 prelabel.py fix accepts addf (boxes as fractions). Work in ~/ada; run Python inside .venv (cd ~/ada && source .venv/bin/activate).
