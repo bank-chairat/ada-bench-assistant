@@ -858,7 +858,7 @@ predictions-first style from the XOR / carry-chain projects.
 - **Not yet checked:** other archive.org leads from K-12 (arduino_uno, intro-ardu-nano, serial_buttons, HamNation,
   Ben Heck).
 
-### P-36 Does fine-tuned YOLOE-26s beat YOLO11s on our videos? (open; Kaggle run `yoloe_s`; D56)
+### P-36 Does fine-tuned YOLOE-26s beat YOLO11s on our videos? (MISSED; Kaggle run `yoloe_s`; D56)
 - **Where it came from:** P-35: zero-shot YOLOE finds parts (58 to 74% found on ElectroCom61) but does not know
   our names. Fine-tuning keeps its broad pretraining and teaches the names from our labels.
 - **Setup:** YOLOE-26s (box-only yaml, converted seg numbers, seg-only parts dropped), every layer trained with
@@ -871,7 +871,25 @@ predictions-first style from the XOR / carry-chain projects.
   (P-33 best + 3 points, K-26 noise).
 - **Pass rule:** ≥ 14.2% at any checkpoint → HELD. Also report invented per frame, precision, per kind, and the
   best checkpoint once on the locked Commons test (K-28).
-- **Result:** not run yet
+- **Result (2026-12-18; trained about 2.4 h on one T4; final valid mAP50 0.934):** best **12.6% at epoch 0**
+  (MISSED: rule ≥ 14.2%; +1.4 over P-33's 11.2%, inside K-26 noise).
+
+  | checkpoint | YOLOE named right | YOLO11s P-33 | YOLOE invented/frame | YOLOE precision |
+  |---|---|---|---|---|
+  | epoch0 | 12.6% | 8.4% | 0.61 | 37.4% |
+  | epoch5 | 11.0% | 8.2% | 0.50 | 42.1% |
+  | epoch10 | 9.9% | 11.0% | 0.43 | 44.2% |
+  | epoch15 | 10.2% | 11.2% | 0.31 | 48.7% |
+  | epoch20 | 9.7% | 10.8% | 0.24 | 52.0% |
+  | best.pt | 10.2% | 9.1% | 0.31 | 48.7% |
+
+- **What it shows:** video named right is highest after one epoch and falls as training goes on, while the
+  photo-style valid score rises to 0.934: more fitting to our training photos means less transfer to bench video.
+  False boxes fall steadily. Model size (P-32), label clean-up (P-33), broad pretraining (P-35, P-36) all land at
+  10 to 12%: **the training data is the ceiling**, not the model.
+- **Raised:** (1) training frames that look like the test videos (own recordings, reopening D43, or licensed bench
+  videos by other creators); (2) a video-style validation set to pick checkpoints by video, not photos.
+  Commons test score for the best checkpoint still to run.
 
 ### P-35 Does a zero-shot open-vocabulary model (YOLOE-26s) beat our trained models? (HELD; D56)
 - **Where it came from:** P-33 missed (best 11.2%); every closed-set model so far sits at 7 to 11% on our 9 videos.
