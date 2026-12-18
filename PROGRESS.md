@@ -858,6 +858,20 @@ predictions-first style from the XOR / carry-chain projects.
 - **Not yet checked:** other archive.org leads from K-12 (arduino_uno, intro-ardu-nano, serial_buttons, HamNation,
   Ben Heck).
 
+### P-34 Do re-checked Commons labels help more than the first pass? (open; Kaggle run `commons_s2`, after P-33)
+- **Where it came from:** Bank's spot-check of 10 review pictures (2026-12-18) found missing parts in both
+  Claude's new batches and the earlier ones (see P-33). All Commons train pictures were then re-checked:
+  fixes_06 (spot-check findings), fixes_07 (drop all c0023 frames), fixes_08 (the 53 earlier pictures: 12 dropped,
+  including all six c0022 frames; 14 Arduino close-ups completed with chip, capacitors and crystal).
+  Result: **84 kept** of 147, `--repeat commons=5`. Rule now: a picture is kept only if every visible part that is
+  big enough to box is boxed; otherwise it is dropped; at most 2 frames per video.
+- **Setup:** exactly as P-33 (YOLO11s, kinds_paste base, 25 epochs, seed 0, 2x T4); only the Commons labels change.
+- **Written before the P-33 score was seen.**
+- **Prediction (a guess):** best video checkpoint named right (a) **≥ 12.5%**, and (b) **at least 3 points above
+  P-33's best** (K-26 noise is about ±3, so a smaller difference says nothing about the label clean-up).
+- **Pass rule:** both → HELD. If only (a) holds, the Commons data helps but the clean-up effect is not shown.
+- **Result:** not run yet
+
 ### P-33 Do 103 labeled Commons photos (many authors) help? (open; Kaggle run `commons_s`)
 - **Setup:** as pilot_all (YOLO11s, kinds_paste data, 25 epochs, seed 0, 2x T4) plus every Commons TRAIN picture
   that passed review (fixes_01 to fixes_05: 103 kept, 44 dropped, of 147; CC BY / BY-SA / CC0), `--repeat commons=5`.

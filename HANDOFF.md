@@ -12,14 +12,14 @@ PLAN.md. Work style: research-project-style (prediction + pass rule before every
 - Option B in progress (D55): Wikimedia Commons pictures in data/commons (not in git: data is local only).
 
 ## Next steps
-1. Commons train review is DONE: 147 pictures, 103 kept, 44 dropped (fixes_01 to fixes_05 in data/commons).
-   data/kinds_commons is built (kinds_paste + 515 Commons copies) and packed to ~/Downloads/ada_cloud.zip.
-2. Upload ada_cloud.zip as a new version of the Kaggle dataset ada-cloud, run the commons_s cell (it now uses
-   set -e and checks that data_cloud/kinds_commons.yaml exists), about 2 hours.
-3. Score: unzip -o ~/Downloads/runs_out.zip, then python -I tools/score_checkpoints.py runs/commons_s; write up P-33.
-4. Bank to spot-check a few fixes_04/05 pictures (P-33 says not yet spot-checked).
-5. Label data/commons/test once (locked test set from other authors), then score only at milestones.
-6. Parked: question answering (RAG) half of Ada; live-speed check with bar cropping; repo off iCloud Desktop.
+1. Kaggle run commons_s (P-33) is training on the FIRST-pass Commons labels (103 pictures). Score it when done:
+   unzip -o ~/Downloads/runs_out.zip, then python -I tools/score_checkpoints.py runs/commons_s; write up P-33.
+2. Labels were re-checked after a spot-check (fixes_06 to fixes_08): 84 Commons pictures kept. P-34 is written.
+   After scoring P-33: rm -rf data/kinds_commons, rebuild with build_train_set.py --base data/kinds_paste
+   --ready commons=data/commons/train --repeat commons=5, repack, upload, run with --name commons_s2.
+3. Label data/commons/test once (locked test set from other authors), then score only at milestones.
+4. Move the repo off the iCloud Desktop (Preview fails with NSFileProviderInternalErrorDomain error 12 on new files).
+5. Parked: question answering (RAG) half of Ada; live-speed check with bar cropping.
 
 Tools added 2026-12-18: build_train_set.py --base (start from an earlier set) and checked.txt filtering;
 prelabel.py fix accepts addf (boxes as fractions). Run Python inside .venv (source .venv/bin/activate).
