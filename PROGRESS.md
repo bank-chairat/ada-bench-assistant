@@ -858,12 +858,14 @@ predictions-first style from the XOR / carry-chain projects.
 - **Not yet checked:** other archive.org leads from K-12 (arduino_uno, intro-ardu-nano, serial_buttons, HamNation,
   Ben Heck).
 
-### P-33 Do 59 labeled Commons photos (many authors) help? (open; Kaggle run `commons_s`)
-- **Setup:** as pilot_all (YOLO11s, kinds_paste data, 25 epochs, seed 0, 2x T4) plus the Commons TRAIN pictures
-  checked so far (fixes_01 to fixes_03: 59 pictures, CC BY / BY-SA / CC0), `--repeat commons=5`. Built with
-  `build_train_set.py data/kinds_commons --base data/kinds_paste` (2026-12-18): train 5430 base + 295 Commons
-  copies (1540 boxes), valid 356, test not packed. Count corrected from 37 before the run (batch 3 added 22).
-  Drafts by pilot_all epoch 10, every box redrawn by Claude, spot-checked by Bank. 3 dense pictures dropped.
+### P-33 Do 103 labeled Commons photos (many authors) help? (open; Kaggle run `commons_s`)
+- **Setup:** as pilot_all (YOLO11s, kinds_paste data, 25 epochs, seed 0, 2x T4) plus every Commons TRAIN picture
+  that passed review (fixes_01 to fixes_05: 103 kept, 44 dropped, of 147; CC BY / BY-SA / CC0), `--repeat commons=5`.
+  Built with `build_train_set.py data/kinds_commons --base data/kinds_paste` (2026-12-18): train 5430 base + 515
+  Commons copies (2400 boxes), valid 356, test not packed. Count corrected from 37 before the run.
+  Drafts by pilot_all epoch 10. fixes_04 and fixes_05 (88 pictures): every kept box redrawn by Claude as fractions
+  (`addf`), drawn back over the pictures and checked; dropped: dense breadboards (a half-labeled picture teaches
+  "background"), dark or blurry shots, and near-duplicate video frames (at most 2 per video). Not yet spot-checked by Bank.
 - **Prediction (a guess):** best video checkpoint named right **≥ 12.5%** (pilot_all best 11.0%). K-26 noise is
   about ±3 points, so a smaller gain will not count.
 - **Pass rule:** ≥ 12.5% at any checkpoint → HELD.

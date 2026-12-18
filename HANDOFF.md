@@ -1,4 +1,4 @@
-# Ada: handoff for the next chat (2026-12-16)
+# Ada: handoff for the next chat (2026-12-18)
 
 Read first: PROGRESS.md (notebook, P-xx predictions and results, K-xx findings), DESIGN.md (decisions D1 to D55),
 PLAN.md. Work style: research-project-style (prediction + pass rule before every run, HELD/MISSED, misses kept).
@@ -12,11 +12,17 @@ PLAN.md. Work style: research-project-style (prediction + pass rule before every
 - Option B in progress (D55): Wikimedia Commons pictures in data/commons (not in git: data is local only).
 
 ## Next steps
-1. Score the Kaggle run commons_s (P-33) when it finishes.
-2. Keep labeling data/commons/train: send review pictures 20 at a time; the chat writes fixes_NN.txt;
-   apply with: python -I tools/prelabel.py fix data/commons/train data/commons/fixes_NN.txt
-3. Label data/commons/test once (locked test set from other authors), then score only at milestones.
-4. Parked: question answering (RAG) half of Ada; live-speed check with bar cropping; repo off iCloud Desktop.
+1. Commons train review is DONE: 147 pictures, 103 kept, 44 dropped (fixes_01 to fixes_05 in data/commons).
+   data/kinds_commons is built (kinds_paste + 515 Commons copies) and packed to ~/Downloads/ada_cloud.zip.
+2. Upload ada_cloud.zip as a new version of the Kaggle dataset ada-cloud, run the commons_s cell (it now uses
+   set -e and checks that data_cloud/kinds_commons.yaml exists), about 2 hours.
+3. Score: unzip -o ~/Downloads/runs_out.zip, then python -I tools/score_checkpoints.py runs/commons_s; write up P-33.
+4. Bank to spot-check a few fixes_04/05 pictures (P-33 says not yet spot-checked).
+5. Label data/commons/test once (locked test set from other authors), then score only at milestones.
+6. Parked: question answering (RAG) half of Ada; live-speed check with bar cropping; repo off iCloud Desktop.
+
+Tools added 2026-12-18: build_train_set.py --base (start from an earlier set) and checked.txt filtering;
+prelabel.py fix accepts addf (boxes as fractions). Run Python inside .venv (source .venv/bin/activate).
 
 ## Rules (from Bank)
 No claims without a measurement or a cited source. Bank runs commands and pushes himself. Downloads are
