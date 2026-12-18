@@ -61,3 +61,33 @@ class TestReadySources(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestBaseAndChecked(unittest.TestCase):
+    def test_base_copied_and_only_checked_ready_pictures_added(self):
+        import subprocess, sys
+        with tempfile.TemporaryDirectory() as d:
+            for split in ("train", "valid"):
+                for sub in ("images", "labels"):
+                    os.makedirs(os.path.join(d, "base", split, sub))
+                open(os.path.join(d, "base", split, "images", f"ec61__{split}.jpg"), "w").close()
+                with open(os.path.join(d, "base", split, "labels", f"ec61__{split}.txt"), "w") as fh:
+                    fh.write("3 0.5 0.5 0.1 0.1\n")
+            for sub in ("images", "labels"):
+                os.makedirs(os.path.join(d, "com", sub))
+            for n in ("c0001", "c0002"):
+                open(os.path.join(d, "com", "images", n + ".jpg"), "w").close()
+                with open(os.path.join(d, "com", "labels", n + ".txt"), "w") as fh:
+                    fh.write("1 0.5 0.5 0.2 0.2\n")
+            with open(os.path.join(d, "com", "checked.txt"), "w") as fh:
+                fh.write("c0001.jpg\n")
+            out = os.path.join(d, "out")
+            subprocess.run([sys.executable, "-m", "tools.build_train_set", out, "--base", os.path.join(d, "base"),
+                            "--ready", "commons=" + os.path.join(d, "com"), "--repeat", "commons=2"],
+                           check=True, capture_output=True)
+            train = sorted(os.listdir(os.path.join(out, "train", "images")))
+            self.assertEqual(train, ["commons__c0001.jpg", "commons_r1__c0001.jpg", "ec61__train.jpg"])
+            self.assertEqual(os.listdir(os.path.join(out, "valid", "images")), ["ec61__valid.jpg"])
+            with open(os.path.join(out, "valid", "labels", "ec61__valid.txt")) as fh:
+                self.assertEqual(fh.read(), "3 0.5 0.5 0.1 0.1\n")
+            self.assertTrue(os.path.isfile(os.path.join(out, "data.yaml")))

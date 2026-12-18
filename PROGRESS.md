@@ -865,7 +865,9 @@ predictions-first style from the XOR / carry-chain projects.
 - **Prediction (a guess):** best video checkpoint named right **≥ 12.5%** (pilot_all best 11.0%). K-26 noise is
   about ±3 points, so a smaller gain will not count.
 - **Pass rule:** ≥ 12.5% at any checkpoint → HELD.
-- **Result:** not run yet
+- **Result:** not run yet. First try (Kaggle, 2026-12-17) stopped at once: the uploaded dataset held only
+  kinds_bench2 and kinds_paste, and no command existed to build kinds_commons. Fixed: `build_train_set.py`
+  now takes `--base` and keeps only pictures in checked.txt (see Mistakes).
 
 ### K-27 Handoff state (2026-12-16 evening)
 - Commons: 176 files fetched (`tools/commons_search.py`), split by author (`tools/commons_prep.py`, test locked,
@@ -1081,6 +1083,10 @@ predictions-first style from the XOR / carry-chain projects.
 
 ## Mistakes
 
+- 2026-12-17: the commons_s run was started before kinds_commons was built and packed, and
+  `build_train_set.py --ready` would have used every Commons draft, checked or not. The notebook cell also went
+  on to zip after training failed. Fixes: `--base` plus checked.txt filtering, and the cell now stops if the
+  data file is missing or training fails. Lesson: list the data sets in the zip before uploading.
 - 2026-12-13: P-19 measured steadiness with two counts the new tracker satisfies by construction (jumps,
   blinks), so HELD said nothing. Lesson: before a run, ask "could this method fail this test?". and corrections
 - 2026-11-23: I drafted the P-02 script before planning was finished, although Bank asked

@@ -10,7 +10,12 @@ What it does (reads label .txt files and data.yaml as text; never runs anything 
     valid and test stay comparable with scratch_n and pre_n.
   - Extra sources: every image (their train, valid and test folders) goes to TRAIN only.
   - Ready sources (--ready): images/ + labels/ already in our kind numbers (screens from make_screens,
-    our own labeled bench frames); TRAIN only.
+    our own labeled bench frames); TRAIN only. If the folder has a checked.txt (from prelabel.py fix),
+    only the pictures listed there are used, so unchecked drafts never reach training.
+  - Base set (--base): start from a set built earlier (all its train, valid and test pictures and labels),
+    then add the --ready sources. Example, kinds_paste plus the checked Commons pictures 5 times:
+        python -m tools.build_train_set data/kinds_commons --base data/kinds_paste \
+            --ready commons=data/commons/train --repeat commons=5
     Our 9 videos remain the test that matters.
   - Labels are rewritten with our kind numbers (catalog/kinds_model.json); labels mapped to null
     are dropped. Polygon labels (corner points) become the box around them. Images are not copied: each is a symlink to the original file.
@@ -106,10 +111,54 @@ def add_image(out_dir, split, source, img, lines, class_to_kindnum, stats, copy=
     s["unreadable"] += bad
 
 
+def checked_list(folder):
+    """Names in <folder>/checked.txt, or None when the folder has no checked.txt (use every picture)."""
+    p = os.path.join(folder, "checked.txt")
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as fh:
+        return set(fh.read().split())
+
+
+def copy_base(base, out_dir, stats):
+    """Link every picture of an earlier set into out_dir and copy its labels (already our kind numbers)."""
+    for split in ("train", "valid", "test"):
+        img_dir = os.path.join(base, split, "images")
+        if not os.path.isdir(img_dir):
+            continue
+        for sub in ("images", "labels"):
+            os.makedirs(os.path.join(out_dir, split, sub), exist_ok=True)
+        s = stats.setdefault("base", {}).setdefault(split, {"images": 0, "boxes": 0, "dropped": 0, "unreadable": 0})
+        for f in sorted(os.listdir(img_dir)):
+            if not f.lower().endswith(IMG_EXT):
+                continue
+            link = os.path.join(out_dir, split, "images", f)
+            if os.path.lexists(link):
+                os.remove(link)
+            os.symlink(os.path.realpath(os.path.join(img_dir, f)), link)
+            lp = label_path(os.path.join(img_dir, f))
+            text = open(lp, encoding="utf-8").read() if os.path.exists(lp) else ""
+            with open(os.path.join(out_dir, split, "labels", os.path.splitext(f)[0] + ".txt"), "w") as fh:
+                fh.write(text)
+            s["images"] += 1
+            s["boxes"] += sum(1 for l in text.splitlines() if l.strip())
+
+
+def add_electrocom61(args, knum, stats):
+    ec = load_json("electrocom61_to_kind.json")
+    ec_map = {i: knum[ec["to_kind"][c] or "hidden"] for i, c in enumerate(ec["classes"])}
+    for split, listfile in (("train", "train.txt"), ("valid", "valid.txt"), ("test", "test.txt")):
+        for img in [l.strip() for l in open(os.path.join(args.electrocom61, listfile), encoding="utf-8") if l.strip()]:
+            lp = label_path(img)
+            lines = open(lp, encoding="utf-8").read().splitlines() if os.path.exists(lp) else []
+            add_image(args.out, split, "ec61", img, lines, ec_map, stats)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
     ap.add_argument("--electrocom61", default="data/split")
+    ap.add_argument("--base", help="a set built earlier: copy it in instead of ElectroCom61 and --extra")
     ap.add_argument("--extra", action="append", default=[], help="name=folder (name must be in source_to_kind.json)")
     ap.add_argument("--ready", action="append", default=[],
                     help="name=folder with images/ and labels/ already numbered as our kinds (e.g. screens, our own "
@@ -122,13 +171,12 @@ def main():
     knum = {k: i for i, k in enumerate(kinds)}
     stats = {}
 
-    ec = load_json("electrocom61_to_kind.json")
-    ec_map = {i: knum[ec["to_kind"][c] or "hidden"] for i, c in enumerate(ec["classes"])}
-    for split, listfile in (("train", "train.txt"), ("valid", "valid.txt"), ("test", "test.txt")):
-        for img in [l.strip() for l in open(os.path.join(args.electrocom61, listfile), encoding="utf-8") if l.strip()]:
-            lp = label_path(img)
-            lines = open(lp, encoding="utf-8").read().splitlines() if os.path.exists(lp) else []
-            add_image(args.out, split, "ec61", img, lines, ec_map, stats)
+    if args.base:
+        if args.extra:
+            raise SystemExit("--base already holds its sources; add new ones with --ready only")
+        copy_base(args.base, args.out, stats)
+    else:
+        add_electrocom61(args, knum, stats)
 
     src_maps = load_json("source_to_kind.json")
     for spec in args.extra:
@@ -155,8 +203,9 @@ def main():
     for spec in args.ready:
         name, folder = spec.split("=", 1)
         folder = os.path.expanduser(folder)
+        keep = checked_list(folder)
         for f in sorted(os.listdir(os.path.join(folder, "images"))):
-            if f.lower().endswith(IMG_EXT):
+            if f.lower().endswith(IMG_EXT) and (keep is None or f in keep):
                 img = os.path.join(folder, "images", f)
                 lp = label_path(img)
                 lines = open(lp, encoding="utf-8").read().splitlines() if os.path.exists(lp) else []
