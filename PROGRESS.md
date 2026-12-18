@@ -858,7 +858,7 @@ predictions-first style from the XOR / carry-chain projects.
 - **Not yet checked:** other archive.org leads from K-12 (arduino_uno, intro-ardu-nano, serial_buttons, HamNation,
   Ben Heck).
 
-### P-35 Does a zero-shot open-vocabulary model (YOLOE-26s) beat our trained models? (open; D56)
+### P-35 Does a zero-shot open-vocabulary model (YOLOE-26s) beat our trained models? (HELD; D56)
 - **Where it came from:** P-33 missed (best 11.2%); every closed-set model so far sits at 7 to 11% on our 9 videos.
   YOLOE learned from far broader image and text data and names classes from words, with no training on ours.
 - **Setup:** official YOLOE-26s weights through the D42/D56 conversion; `tools/yoloe_zero.py` sets our 15 component
@@ -870,7 +870,23 @@ predictions-first style from the XOR / carry-chain projects.
 - **Pass rule:** ≤ 11.0% → HELD. Also report invented per frame, precision and named right per kind.
 - **What follows either way:** fine-tuning YOLOE-26s on the P-34 data is the real test of broad pretraining (P-36,
   written after P-34 and P-35 are scored).
-- **Result:** not run yet
+- **Result (2026-12-18, Mac, `--crop-bars`):** named right on the 9 videos **2.4%** at conf 0.25 (HELD: rule ≤ 11.0%),
+  5.4% at conf 0.10. Invented per frame 0.55 / 2.14; precision 10.4% / 6.7%.
+
+  | | conf 0.25 | conf 0.10 |
+  |---|---|---|
+  | ElectroCom61 test: named right / found | 4.7% / 58.0% | 6.1% / 74.4% |
+  | 9 videos: named right / found | 2.4% / 7.6% | 5.4% / 19.7% |
+  | 9 videos: invented per frame | 0.55 | 2.14 |
+
+  Per kind at conf 0.10: battery 53.8%, board/module 11.4%, breadboard 8.9%, LED 4.4%, resistor and chip 0%
+  (71 invented resistors, 100 invented inductors). Top confusions: breadboard → inductor 22, board/module → resistor 12.
+  By size at conf 0.10: large video parts 21.6%, tiny and small 1.4 to 1.5%.
+- **What it shows:** broad pretraining finds objects (58 to 74% found on ElectroCom61) but does not know our part
+  names: it names right only 5 to 6% even on the clean dataset photos, where our trained models reach 92 to 94%.
+  Familiar, large things (battery, board) do best; small specific parts score 0.
+- **Raised:** fine-tuning keeps the finding and teaches the names. P-36: fine-tune YOLOE-26s on the P-34 data
+  (to be written after P-34 is scored).
 
 ### K-28 Commons test answer key locked (2026-12-18)
 - 63 Commons TEST pictures (authors not in train, D55). 32 dropped (near-duplicate video frames, clutter, dark or
