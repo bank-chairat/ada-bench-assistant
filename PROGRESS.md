@@ -858,12 +858,22 @@ predictions-first style from the XOR / carry-chain projects.
 - **Not yet checked:** other archive.org leads from K-12 (arduino_uno, intro-ardu-nano, serial_buttons, HamNation,
   Ben Heck).
 
-### K-29 Interim bench-frame score (D57; open)
+### K-29 Interim bench-frame score (D57; guess held)
 - **Rule (written 2026-12-18 before scoring):** only key frames of the 9 videos whose parts include a breadboard.
   Score once each: YOLOE epoch 0 (P-36 best), commons_s epoch 15 (P-33 best), pilot_all epoch 10 (reference).
 - **Guess:** named right on bench frames within ±3 points of each model's all-frame score (the bench frames are
   still the same few creators, low resolution, hands).
-- **Result:** not run yet
+- **Result (2026-12-18, `--crop-bars --bench-frames`, 56 frames, 359 parts):**
+
+  | checkpoint | all 9 videos | bench frames | difference | invented/frame | precision |
+  |---|---|---|---|---|---|
+  | YOLOE epoch 0 | 12.6% | 15.6% | +3.0 | 0.98 | 46.3% |
+  | commons_s epoch 15 | 11.2% | 13.4% | +2.2 | 0.52 | 52.2% |
+  | pilot_all epoch 10 | 11.0% | 13.4% | +2.4 | 0.82 | 49.0% |
+
+  Guess held (within ±3, YOLOE at the edge). Bench frames are a little easier for every model; the order is the
+  same. Small sample (56 frames from the same few creators), so noise is wider than K-26's ±3.
+- **What follows:** the real D57 test from CC bench videos by new creators.
 
 ### P-36 Does fine-tuned YOLOE-26s beat YOLO11s on our videos? (MISSED; Kaggle run `yoloe_s`; D56)
 - **Where it came from:** P-35: zero-shot YOLOE finds parts (58 to 74% found on ElectroCom61) but does not know
