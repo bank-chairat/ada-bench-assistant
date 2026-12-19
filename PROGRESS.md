@@ -882,6 +882,18 @@ predictions-first style from the XOR / carry-chain projects.
   rest keep their time.
 - **Pass rule:** HELD if all hold. If the longer answers get refused by the checker (more numbers to back up), that is
   reported, not fixed on these sets.
+- **Result (2026-12-19, Bank's M1, `data/rag_eval/p45_*.json`):** HELD.
+  - Wiring set: **9/9 right**, 0 wrong (guess: at least 7/9); retrieval hit@1 8/9, hit@3 9/9. Mean 10.2 s, max 20.0 s.
+  - Old sets: set 1 25/25, hard 17/18 with **0 wrong** and 1 refused → 42/43 right (rule: at least 42, 0 wrong).
+    Times for the other questions stayed put (set 1 mean 5.3 s).
+  - The refused one is again the LCD question, and the checker was right to refuse it: the longer answer said "D4 to
+    D7 (pins 9–12)" (they are pins 11 to 14) and sent R/W to the microcontroller (it goes to ground). The note's
+    "7 to 14 D0 to D7" made the model count the pins itself, and it counted wrong. The user would have seen "I'm not
+    sure" instead of a wrong pin.
+- **What it means:** with room for every connection, wiring answers name the pins people need, and the old questions
+  are unchanged. Two costs: wiring answers take about twice as long (10 s, up to 20 s), and a longer answer gives the
+  model more chances to work something out wrongly; the checker caught the one case here. A note that lists each pin
+  number on its own (11 D4, 12 D5, ...) would leave nothing to count, a change for a later set.
 
 ### K-35 Look in the background, and notes for six more common parts (written 2026-12-19, before the run)
 - **Background look:** when a board or chip is first tracked (detector at least 0.5 sure), Ada starts the look at
