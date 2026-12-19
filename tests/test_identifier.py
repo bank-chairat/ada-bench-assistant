@@ -73,13 +73,14 @@ class TestLoopLooks(unittest.TestCase):
 
     def test_a_name_goes_into_the_answer_and_the_search(self):
         msg, rec = self.ask("Arduino Uno")
-        self.assertIn("It looks like an Arduino Uno.", msg["text"])
+        self.assertTrue(msg["text"].startswith("A1 looks like an Arduino Uno, at the "))
+        self.assertNotIn("%", msg["text"])
         self.assertIn("Arduino Uno", rec["query"])
         self.assertEqual(rec["look"]["name"], "Arduino Uno")
 
     def test_cant_tell_stays_generic(self):
         msg, rec = self.ask("can't tell")
-        self.assertNotIn("It looks like", msg["text"])
+        self.assertTrue(msg["text"].startswith("A1 looks like a board, at the "))
         self.assertIn("board/module", rec["query"])
         self.assertIsNone(rec["look"]["name"])
 
@@ -92,6 +93,18 @@ class TestLoopLooks(unittest.TestCase):
                      identifier=Identifier(Down())).ask("what does A1 do?", 1.0)
         self.assertTrue(view.messages[-1]["text"])
         self.assertTrue(log.events[-1]["rag"]["look"]["how"].startswith("error"))
+
+
+class TestIntro(unittest.TestCase):
+    def test_plain_words_no_percent(self):
+        from ada.answer_writer import intro
+        from ada.scene_memory import Memory
+        sure = Memory("D1", "LED", 0.0, 5.0, 0.9, Box(0, 0, 20, 20), 0.82)
+        guess = Memory("R3", "resistor", 0.0, 5.0, 0.45, Box(600, 300, 20, 8), 0.41)
+        self.assertEqual(intro(sure, (640, 360), False), "D1 looks like an LED, at the top left.")
+        self.assertEqual(intro(guess, (640, 360), False), "R3 might be a resistor, at the bottom right.")
+        self.assertEqual(intro(guess, (640, 360), True), "R3 might be a resistor, last seen at 5 s.")
+        self.assertEqual(intro(guess, (640, 360), False, "Arduino Uno"), "R3 looks like an Arduino Uno, at the bottom right.")
 
 
 if __name__ == "__main__":

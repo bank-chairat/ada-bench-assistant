@@ -25,6 +25,23 @@ def say_parts(parts: list[Memory]) -> str:
     return ", ".join(f"{c[k]} {plural(k, c[k])}" for k in order)
 
 
+UNSURE_BELOW = 0.5   # under this the detector is guessing: "might be" instead of "looks like"
+
+
+def article(word: str) -> str:
+    return "an" if word[:1].lower() in "aeiou" or word.upper() == "LED" else "a"
+
+
+def intro(p: Memory, frame_size: tuple[int, int], gone: bool, name: str | None = None) -> str:
+    """The plain opening line about one part, with no percentages (Bank, 2026-12-19: "make it more natural").
+    "A1 looks like an Arduino Uno, at the bottom middle." / "R3 might be a resistor, last seen at 12 s." """
+    conf = p.conf or p.best_conf
+    what = name or plural(p.kind, 1)
+    verb = "looks like" if conf >= UNSURE_BELOW or name else "might be"
+    place = f", last seen at {p.last_seen:.0f} s" if gone else f", at the {where(p, frame_size)}"
+    return f"{p.tag} {verb} {article(what)} {what}{place}."
+
+
 def where(p: Memory, frame_size: tuple[int, int]) -> str:
     w, h = frame_size
     if not w or not h:
@@ -48,9 +65,7 @@ def answer(question: str, res: Resolution, parts: list[Memory], frame_size: tupl
     if res.tags:
         p = next(m for m in parts if m.tag == res.tags[0])
         gone = now - p.last_seen > on_screen_s
-        place = "" if gone else f" at the {where(p, frame_size)}"
-        base = (f"{p.tag} looks like a {plural(p.kind, 1)} ({round((p.conf or p.best_conf) * 100)}% sure){place}"
-                + (f", last seen at {p.last_seen:.0f} s" if gone else "") + ".")
+        base = intro(p, frame_size, gone)
         if asks_what_does:
             return {"text": base, "kind": "part", "tags": res.tags}
         return {"text": base, "kind": "scene", "tags": res.tags}

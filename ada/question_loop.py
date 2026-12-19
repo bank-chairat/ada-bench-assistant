@@ -70,7 +70,7 @@ class QuestionLoop:
             ans = {"text": decoded, "kind": "rule", "tags": [], "sources": [{"n": 1, "source": colour_code.SOURCE}]}
         elif ans["kind"] == "part":
             if self.kb is not None and self.writer is not None:
-                ans, rag = self._rag(text, res, parts, ans, qid, image, t)
+                ans, rag = self._rag(text, res, parts, ans, qid, image, t, size)
             elif not ans["text"]:
                 ans = dict(ans, text="I have no notes to answer that yet (the knowledge base is off).")
         ms = round((time.monotonic() - start) * 1000, 2)
@@ -92,7 +92,7 @@ class QuestionLoop:
                 self.view.publish_json({"type": "draft", "qid": qid, "text": text})
         return on_text
 
-    def _rag(self, text, res, parts, ans, qid: int = 0, image=None, t: float | None = None):
+    def _rag(self, text, res, parts, ans, qid: int = 0, image=None, t: float | None = None, size=(0, 0)):
         """(Look ->) retrieve -> write -> check (D13). Returns the answer and a log record of every stage."""
         kind = res.kind
         part_line = "not identified"
@@ -110,10 +110,11 @@ class QuestionLoop:
                     name, how = None, f"error: {e}"
                 look = {"name": name, "how": how, "ms": round((time.monotonic() - t_look) * 1000, 1)}
             what = name or p.kind
-            part_line = f"{p.tag}, detected as a {p.kind} ({round((p.conf or p.best_conf) * 100)}% sure)"
+            sure = "fairly sure" if (p.conf or p.best_conf) >= answer_writer.UNSURE_BELOW else "not sure"
+            part_line = f"{p.tag}, detected as a {p.kind} (the detector is {sure})"
             if name:
                 part_line += f"; a look at the picture says it is {article(name)} {name}"
-                ans = dict(ans, text=(ans["text"] + f" It looks like {article(name)} {name}.").strip())
+                ans = dict(ans, text=answer_writer.intro(p, size, not on_screen, name))
             query = text.replace(p.tag, what).replace(p.tag.lower(), what)
         elif kind:
             part_line = f"a {kind} (from the question)"

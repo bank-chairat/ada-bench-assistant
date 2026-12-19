@@ -866,6 +866,19 @@ predictions-first style from the XOR / carry-chain projects.
 - **Guess:** boxes look calm at 0.4 without visibly lagging when the camera moves. Judged by Bank's eye on a
   non-test video (the bench test clips are not used for tuning).
 
+### K-33 Natural answers: no percentages, one opening line, the exact part's own note (written 2026-12-19, before the check)
+- **Where it came from:** Bank, after the first live answer with the look ("A1 looks like a board (91% sure) at the
+  bottom middle. It looks like an Arduino Uno. It runs the uploaded program using an ATmega328P microcontroller [2]."):
+  "i dont think we need %. make it more natural". The answer also used the chip note, not the Uno note.
+- **Change:** the opening line has no percentage: "D1 looks like an LED, at the top left." when the detector is
+  fairly sure (0.5 or more), "R3 might be a resistor, ..." when it is not. When the look names the part, that name
+  replaces the kind in the same line ("A1 looks like an Arduino Uno, at the bottom middle.") instead of a second
+  sentence. The part line sent to the model says "fairly sure" or "not sure" instead of a number. The prompt now asks
+  the model to answer from the exact part's own passage with one or two facts that help at the bench, written plainly.
+- **Check:** the prompt changed, so set 1 and the hard set are rerun as a regression check (they are tuning sets, not
+  a test; the locked P-41 set is not rerun). Guess: still at least 42 of 43 right and 0 wrong. If it drops, the prompt
+  addition is taken back.
+
 ### P-43 With places for look-alikes, does the look stop calling other boards "Arduino Uno"? (written 2026-12-19, before the run)
 - **Where it came from:** P-42 named every Uno right (44/44) but also called 7 of 50 other boards "Arduino Uno"
   (3 Duemilanove, a Mega, a motor driver, a Raspberry Pi, part of a board). The list had no place for them.
