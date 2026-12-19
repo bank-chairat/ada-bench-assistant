@@ -893,6 +893,10 @@ predictions-first style from the XOR / carry-chain projects.
 - **Check:** the eval sets have no look, so their prompts are byte for byte the P-40 ones; a rerun would only measure
   the model's day to day noise, and is skipped. The check is live: "what does A1 do?" on clip 0022 should cite the
   Arduino Uno passage. Source names on the page are now capitalised the same way (Board, Chip, LED).
+- **Result (2026-12-19, live on clip 0022):** "A1 looks like an Arduino Uno, at the bottom middle. A1 runs the
+  uploaded program using an ATmega328P microcontroller [2]. It has 14 digital input/output pins and 6 analog inputs
+  [1]." with [1] Board: Arduino Uno → held: the Uno passage is cited and its facts are used. One live answer, so this
+  shows the hint works, not how often.
 
 ### P-43 With places for look-alikes, does the look stop calling other boards "Arduino Uno"? (written 2026-12-19, before the run)
 - **Where it came from:** P-42 named every Uno right (44/44) but also called 7 of 50 other boards "Arduino Uno"
