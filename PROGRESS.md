@@ -866,6 +866,23 @@ predictions-first style from the XOR / carry-chain projects.
 - **Guess:** boxes look calm at 0.4 without visibly lagging when the camera moves. Judged by Bank's eye on a
   non-test video (the bench test clips are not used for tuning).
 
+### P-38 Do carefully labeled dense Commons pictures raise the bench test? (written 2026-12-19, before any training)
+- **Where it came from:** P-37a missed (19.9%, inside the noise). Its 30 pictures were the easy scenes, boxed from
+  520 px tiles. Its own conclusion: the next try needs the dense pictures labeled on full-size images.
+- **Data:** 68 new checked pictures, all labeled by Claude on full-size pictures and checked drawn back:
+  round 2 batches c2fixes_02 and c2fixes_03 (16 + 16 kept; 9 dropped as too dense, blurred or with pasted text) and
+  round 3 batches c3fixes_01 to c3fixes_03 (20 + 4 + 12 kept; 8 dropped). The 30 fast pictures of P-37a
+  (c2fixes_01) are taken out of `data/commons2/checked.txt`, so they do not train. Built on top of kinds_commons as
+  `data/kinds_commons3`; run name commons3_s. Same model and settings as commons_s (YOLO11s, 25 epochs). Check the
+  repeat factor in the build command before the run and write it here.
+- **Prediction (a guess):** best checkpoint on the locked bench test named right **at least 27.2%** (commons_s 22.2%
+  plus 5 points, the noise on 42 frames), with b02 (dense kit boards) above 10%.
+- **Pass rule:** at least 27.2% overall → HELD. Score every kept checkpoint once on the bench test, plus the old 9
+  videos and ElectroCom61. Report per clip; a gain only on b01 does not count as broad.
+- **Status (2026-12-19):** not run. The first try on Kaggle stopped with an error, and the run is set aside until we
+  come back to Kaggle. A prediction for P-38 was first written in a patch on 2026-12-18 that never reached the repo
+  (git am was blocked); this entry replaces it, and it is still written before any training of this run.
+
 ### P-37 Do more bench-style Commons pictures raise the bench test? (written 2026-12-18 before any search)
 - **Where it came from:** K-30: 84 checked Commons pictures took the bench test from 7.2% to 22.2%; the model choice
   did not matter (YOLOE 21.4%).
