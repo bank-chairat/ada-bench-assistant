@@ -2,88 +2,140 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ada</title>
 <style>
-  body { margin: 0; font-family: -apple-system, system-ui, sans-serif; background: #f4f3ef; color: #222; }
-  header { display: flex; gap: 12px; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid #ddd; }
-  header h1 { font-size: 18px; margin: 0 12px 0 0; font-weight: 600; }
-  button, select { font-size: 14px; padding: 6px 12px; }
-  #status { margin-left: auto; font-size: 13px; color: #666; font-variant-numeric: tabular-nums; }
-  main { display: flex; gap: 16px; padding: 16px; }
-  #video { flex: 2; background: #111; border-radius: 8px; min-height: 360px; display: flex; align-items: center; justify-content: center; }
-  #video img { max-width: 100%; display: block; }
-  #video .waiting { color: #aaa; }
-  aside { flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 260px; }
-  section { background: #fff; border-radius: 8px; padding: 12px; border: 1px solid #ddd; }
-  section h2 { font-size: 14px; margin: 0 0 8px; }
-  #scene { list-style: none; margin: 0; padding: 0; font-size: 14px; max-height: 300px; overflow-y: auto; }
-  #scene li { padding: 3px 0; border-bottom: 1px solid #eee; }
-  .later { color: #888; font-size: 14px; }
-  #chat { font-size: 14px; max-height: 320px; overflow-y: auto; margin-bottom: 8px; }
-  #chat .q { color: #555; margin-top: 8px; }
-  #chat .a { background: #eef3ff; border-radius: 6px; padding: 6px 8px; margin-top: 3px; }
-  #askform { display: flex; gap: 6px; }
-  #chat .src { color: #777; font-size: 12px; margin-top: 4px; }
-  #chat .thinking { color: #777; font-style: italic; }
-  #chat .draft { color: #555; font-style: normal; }
-  #chat .draft .checking { color: #999; font-size: 12px; font-style: italic; }
-  #chat .rate { margin-top: 4px; }
-  #chat .rate button { border: 1px solid #ccc; background: #fff; border-radius: 4px; cursor: pointer; padding: 0 6px; }
-  #chat .rate button.on { background: #dfe8ff; border-color: #88a; }
-  #chat .rate .note { color: #777; font-size: 12px; margin-left: 6px; }
+  :root {
+    --bg: #f7f7f5; --card: #fff; --line: #e6e5e1; --text: #1d1d1f; --muted: #6e6e73;
+    --accent: #2f6fed; --accent-soft: #eaf1ff; --you: #f0f0ee;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, system-ui, sans-serif; background: var(--bg); color: var(--text); font-size: 15px; }
+  button, select, input { font: inherit; }
+
+  /* top bar */
+  header { display: flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--card); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 18px; margin: 0 16px 0 0; font-weight: 650; letter-spacing: -0.01em; }
+  .btn { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 14px; cursor: pointer; color: var(--text); }
+  .btn:hover { background: var(--bg); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.05); }
+  #status { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #d33; }
+  .dot.on { background: #2a9d4b; }
+  details.more { position: relative; }
+  details.more summary { list-style: none; cursor: pointer; padding: 4px 8px; border-radius: 6px; color: var(--muted); }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary:hover { background: var(--bg); }
+  details.more .panel { position: absolute; right: 0; top: 30px; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+                        padding: 12px; width: 230px; box-shadow: 0 6px 20px rgba(0,0,0,.08); z-index: 5; font-size: 13px; color: var(--text); }
+  .panel label { display: block; color: var(--muted); margin: 8px 0 4px; }
+  .panel select { width: 100%; padding: 4px; }
+  #stats { font-variant-numeric: tabular-nums; }
+
+  /* layout */
+  main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr); gap: 20px; padding: 20px; height: calc(100vh - 53px); }
+  .left { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+  #video { background: #e9e8e4; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; }
+  #video img { width: 100%; height: 100%; object-fit: contain; display: block; background: #111; }
+  #video .waiting { color: var(--muted); }
+  .label { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 4px 0 0; }
+  #scene { display: flex; flex-wrap: wrap; gap: 8px; }
+  #scene .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 5px 12px; cursor: pointer; font-size: 14px; }
+  #scene .chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+  #scene .chip b { font-weight: 600; margin-right: 4px; }
+  #scene .chip .pct { color: var(--muted); font-size: 12px; margin-left: 4px; }
+  #scene .empty { color: var(--muted); font-size: 14px; }
+
+  /* chat */
+  .chatcard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; min-height: 0; }
+  .chatcard h2 { font-size: 15px; margin: 0; padding: 14px 16px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  #chat { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  #chat .hint { color: var(--muted); font-size: 14px; margin: auto; text-align: center; line-height: 1.5; }
+  #chat .q { align-self: flex-end; background: var(--you); border-radius: 14px 14px 4px 14px; padding: 8px 12px; max-width: 85%; }
+  #chat .a { align-self: flex-start; background: var(--accent-soft); border-radius: 14px 14px 14px 4px; padding: 10px 12px; max-width: 92%; line-height: 1.45; }
+  #chat .thinking { color: var(--muted); background: var(--bg); }
   #chat .thinking .dots::after { content: ""; animation: dots 1.2s steps(4) infinite; }
   @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
-  #ask { flex: 1; font-size: 14px; padding: 6px 8px; }
-  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #c33; margin-right: 6px; }
-  .dot.on { background: #2a2; }
+  #chat .draft { color: var(--muted); background: var(--bg); }
+  #chat .draft .checking { font-size: 12px; font-style: italic; margin-top: 4px; }
+  #chat .foot { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+  #chat .foot details { margin-right: auto; }
+  #chat .foot summary { cursor: pointer; }
+  #chat .foot .srclist { margin-top: 4px; line-height: 1.5; }
+  #chat .rate button { border: 1px solid transparent; background: none; border-radius: 6px; cursor: pointer; padding: 1px 5px; opacity: .55; }
+  #chat .rate button:hover { opacity: 1; border-color: var(--line); background: var(--card); }
+  #chat .rate button.on { opacity: 1; background: var(--card); border-color: var(--accent); }
+  #chat .rate .note { margin-left: 4px; }
+  #askform { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+  #ask { flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; outline: none; }
+  #ask:focus { border-color: var(--accent); }
+
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; height: auto; } .chatcard { min-height: 420px; } }
 </style>
 </head>
 <body>
 <header>
   <h1>Ada</h1>
-  <button id="play">Pause</button>
-  <button id="again">Play again</button>
-  <select id="mode">
-    <option value="manual">Manual</option>
-    <option value="scripted">Scripted test</option>
-  </select>
-  <div id="status"><span class="dot" id="dot"></span><span id="stats">connecting…</span></div>
+  <button class="btn" id="play">Pause</button>
+  <button class="btn" id="again">Play again</button>
+  <div id="status">
+    <span class="dot" id="dot"></span><span id="state">Connecting</span>
+    <details class="more">
+      <summary title="Details">•••</summary>
+      <div class="panel">
+        <div id="stats">connecting…</div>
+        <label for="mode">Mode</label>
+        <select id="mode">
+          <option value="manual">Manual</option>
+          <option value="scripted">Scripted test</option>
+        </select>
+      </div>
+    </details>
+  </div>
 </header>
 <main>
-  <div id="video"><span class="waiting">Waiting for video…</span></div>
-  <aside>
-    <section>
-      <h2>On screen now</h2>
-      <ul id="scene"></ul>
-    </section>
-    <section>
-      <h2>Questions</h2>
-      <div id="chat"></div>
-      <form id="askform"><input id="ask" autocomplete="off" placeholder="Ask Ada: what do you see? what is this? how many LEDs?"><button>Ask</button></form>
-    </section>
-  </aside>
+  <div class="left">
+    <div id="video"><span class="waiting">Waiting for video…</span></div>
+    <p class="label">On screen · click a part to ask about it</p>
+    <div id="scene"><span class="empty">No parts yet</span></div>
+  </div>
+  <section class="chatcard">
+    <h2>Ask Ada</h2>
+    <div id="chat"><p class="hint">Ask about the bench or a part.<br>"What do you see?" · "What does D2 do?"</p></div>
+    <form id="askform">
+      <input id="ask" autocomplete="off" placeholder="Ask a question…">
+      <button class="btn primary">Ask</button>
+    </form>
+  </section>
 </main>
 <script>
   const video = document.getElementById("video");
   const stats = document.getElementById("stats");
+  const state = document.getElementById("state");
   const dot = document.getElementById("dot");
   const scene = document.getElementById("scene");
   const playBtn = document.getElementById("play");
   const mode = document.getElementById("mode");
+  const chat = document.getElementById("chat");
+  const askBox = document.getElementById("ask");
   let img = null, lastUrl = null, paused = false;
 
   let ws = null;
   function connect() {
     ws = new WebSocket(`ws://${location.host}/ws`);
     ws.binaryType = "blob";
-    ws.onopen = () => { dot.classList.add("on"); stats.textContent = "connected"; };
+    ws.onopen = () => { dot.classList.add("on"); state.textContent = "Connected"; stats.textContent = "connected"; };
     ws.onclose = () => {
       dot.classList.remove("on");
+      state.textContent = "Disconnected";
       stats.textContent = "disconnected, retrying…";
       setTimeout(connect, 1000);
     };
     ws.onmessage = onMessage;
   }
+
+  function clearHint() { const h = chat.querySelector(".hint"); if (h) h.remove(); }
 
   function onMessage(ev) {
     if (ev.data instanceof Blob) {
@@ -100,23 +152,28 @@
                           (msg.ended ? " · ended" : "");
       paused = msg.paused;
       playBtn.textContent = paused ? "Play" : "Pause";
+      state.textContent = msg.ended ? "Ended" : (paused ? "Paused" : "Live");
     } else if (msg.type === "reset") {
-      chat.innerHTML = ""; scene.innerHTML = "";
+      chat.innerHTML = ""; scene.innerHTML = '<span class="empty">No parts yet</span>';
       pending.forEach(stopThinking); pending.length = 0;
     } else if (msg.type === "answer") {
       let i = pending.findIndex(p => p.qid === msg.qid);
       if (i < 0) i = 0;
       const wait = pending.splice(i, 1)[0];
       if (wait) stopThinking(wait);
-      const a = document.createElement("div"); a.className = "a"; a.textContent = msg.text;
+      const a = document.createElement("div"); a.className = "a";
+      a.appendChild(document.createTextNode(msg.text));
+      const foot = document.createElement("div"); foot.className = "foot";
       if (msg.sources && msg.sources.length) {
-        const s = document.createElement("div"); s.className = "src";
-        s.textContent = "Sources (Ada's notes, not yet checked against datasheets): " +
-                        msg.sources.map(x => `[${x.n}] ${x.source}`).join("  ");
-        a.appendChild(s);
+        const d = document.createElement("details");
+        const s = document.createElement("summary"); s.textContent = `Sources (${msg.sources.length})`;
+        const list = document.createElement("div"); list.className = "srclist";
+        list.textContent = msg.sources.map(x => `[${x.n}] ${x.source}`).join("  ·  ") + "  —  Ada's notes, not yet checked against datasheets";
+        d.append(s, list); foot.appendChild(d);
       }
-      if (msg.qid) a.appendChild(rateButtons(msg.qid));
-      if (wait) wait.el.replaceWith(a); else chat.appendChild(a);
+      if (msg.qid) foot.appendChild(rateButtons(msg.qid));
+      if (foot.childNodes.length) a.appendChild(foot);
+      if (wait) wait.el.replaceWith(a); else { clearHint(); chat.appendChild(a); }
       chat.scrollTop = chat.scrollHeight;
     } else if (msg.type === "draft") {
       // The model's answer so far: shown greyed until the checker has passed the finished answer.
@@ -131,10 +188,16 @@
       }
     } else if (msg.type === "scene") {
       scene.innerHTML = "";
+      if (!msg.tracks.length) scene.innerHTML = '<span class="empty">No parts yet</span>';
       for (const tr of msg.tracks) {
-        const li = document.createElement("li");
-        li.textContent = `${tr.label}  (${Math.round(tr.conf * 100)}%)`;
-        scene.appendChild(li);
+        const chip = document.createElement("button"); chip.className = "chip"; chip.type = "button";
+        const kind = tr.label.startsWith(tr.tag) ? tr.label.slice(tr.tag.length).replace(/^[\s·:-]+/, "") : tr.label;
+        const b = document.createElement("b"); b.textContent = tr.tag;
+        const pct = document.createElement("span"); pct.className = "pct"; pct.textContent = `${Math.round(tr.conf * 100)}%`;
+        chip.append(b, document.createTextNode(kind), pct);
+        chip.title = "Ask what it does";
+        chip.onclick = () => { askBox.value = `what does ${tr.tag} do?`; askBox.focus(); };
+        scene.appendChild(chip);
       }
     }
   }
@@ -142,13 +205,12 @@
 
   document.getElementById("again").onclick = () => ws.send(JSON.stringify({ cmd: "restart" }));
   playBtn.onclick = () => ws.send(JSON.stringify({ cmd: paused ? "play" : "pause" }));
-  const chat = document.getElementById("chat");
   // One "thinking" line per question, in order; each answer replaces the oldest one (answers come back in order).
   const pending = [];
   function startThinking() {
     const el = document.createElement("div"); el.className = "a thinking";
     const t0 = Date.now();
-    const draw = () => { el.innerHTML = `Ada is thinking<span class="dots"></span> ${Math.floor((Date.now() - t0) / 1000)} s`; };
+    const draw = () => { el.innerHTML = `Thinking<span class="dots"></span> ${Math.floor((Date.now() - t0) / 1000)} s`; };
     draw();
     const w = { el, timer: setInterval(draw, 1000) };
     chat.appendChild(el); chat.scrollTop = chat.scrollHeight;
@@ -157,10 +219,11 @@
   function stopThinking(w) { clearInterval(w.timer); }
   // Thumbs up/down under each answer, logged with the question's id (tools/ratings.py lists them).
   function rateButtons(qid) {
-    const box = document.createElement("div"); box.className = "rate";
+    const box = document.createElement("span"); box.className = "rate";
     const note = document.createElement("span"); note.className = "note";
     for (const [value, label] of [["up", "\u{1F44D}"], ["down", "\u{1F44E}"]]) {
-      const b = document.createElement("button"); b.textContent = label; b.title = value === "up" ? "Good answer" : "Bad answer";
+      const b = document.createElement("button"); b.type = "button"; b.textContent = label;
+      b.title = value === "up" ? "Good answer" : "Bad answer";
       b.onclick = () => {
         let text = "";
         if (value === "down") text = (window.prompt("What was wrong? (optional)") || "").trim();
@@ -176,11 +239,12 @@
   }
   document.getElementById("askform").onsubmit = (e) => {
     e.preventDefault();
-    const box = document.getElementById("ask"), text = box.value.trim();
+    const text = askBox.value.trim();
     if (!text || !ws || ws.readyState !== 1) return;
-    const q = document.createElement("div"); q.className = "q"; q.textContent = "You: " + text;
+    clearHint();
+    const q = document.createElement("div"); q.className = "q"; q.textContent = text;
     chat.appendChild(q); pending.push(startThinking());
-    ws.send(JSON.stringify({ cmd: "ask", text })); box.value = "";
+    ws.send(JSON.stringify({ cmd: "ask", text })); askBox.value = "";
   };
   mode.onchange = () => ws.send(JSON.stringify({ cmd: "mode", value: mode.value }));
 </script>
