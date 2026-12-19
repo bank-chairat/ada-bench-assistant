@@ -866,6 +866,24 @@ predictions-first style from the XOR / carry-chain projects.
 - **Guess:** boxes look calm at 0.4 without visibly lagging when the camera moves. Judged by Bank's eye on a
   non-test video (the bench test clips are not used for tuning).
 
+### P-42 Does a look at the picture name boards and chips correctly? (written 2026-12-19, before the run)
+- **Where it came from:** in the live view "what does A1 do?" got the generic module note for an Arduino Uno. The
+  detector knows only kinds, and "board/module" covers an Uno and a sonar module alike.
+- **Change:** `ada/identifier.py`. For a tagged board/module or chip that is on screen, Ada crops the part from the
+  newest frame (10% margin, at most 512 px) and asks qwen3.5:4b, the same model that writes answers, to pick one name
+  from a short list: Arduino Uno, Arduino Nano, Arduino Mega, ESP32 board, sensor or display module (boards); 555
+  timer, ATmega328P, another chip (chips); or "can't tell". Anything off the list counts as no name. The name is
+  asked once per tag, added to the answer ("It looks like an Arduino Uno."), and used for the search. `ada.run
+  --rag` looks by default; `--no-look` turns it off.
+- **Run:** `tools.look_test` with commons_s epoch 15 on the Commons train pictures (rounds 1 to 3, never test
+  pictures), at most 150 crops. The contact sheets show only numbers and kinds. Claude judges what each crop really
+  is from the sheets first, blind, writes that list here, and only then reads the names in looks.csv.
+- **Prediction (a guess):** of the crops judged to be an Arduino Uno, at least 75% named "Arduino Uno"; of the crops
+  judged not to be an Uno, at most 10% named "Arduino Uno"; mean look time at most 8 s after the first.
+- **Pass rule:** the look stays on by default if both name rates hold. If more than 10% of the non-Uno crops are
+  named "Arduino Uno", wrong names are worse than none, and the look goes off by default. Chips are reported but do
+  not decide (few expected).
+
 ### P-41 How good is the chat on questions nobody tuned on? (written 2026-12-19, before the run)
 - **Where it came from:** P-40 reached 43/43, but on sets that were used to tune the checker and the notes. Before
   saying the chat is that good, it needs questions nobody has tuned on.

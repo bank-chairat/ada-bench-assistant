@@ -29,11 +29,14 @@ class SceneMemory:
         self._lock = threading.Lock()
         self._parts: dict[str, Memory] = {}
         self.frame_size: tuple[int, int] = (0, 0)   # (width, height) of the frames the boxes are in
+        self._image = None                          # the newest frame without overlay, for a look at one part
 
-    def update(self, tracks: Sequence[Track], t: float, frame_size: tuple[int, int] | None = None) -> None:
+    def update(self, tracks: Sequence[Track], t: float, frame_size: tuple[int, int] | None = None, image=None) -> None:
         with self._lock:
             if frame_size:
                 self.frame_size = frame_size
+            if image is not None:
+                self._image = image
             for tr in tracks:
                 if tr.held:
                     continue
@@ -47,6 +50,12 @@ class SceneMemory:
     def clear(self) -> None:
         with self._lock:
             self._parts = {}
+            self._image = None
+
+    def image(self):
+        """The newest frame (no boxes drawn), or None."""
+        with self._lock:
+            return self._image
 
     def snapshot(self) -> tuple[list[Memory], tuple[int, int]]:
         with self._lock:

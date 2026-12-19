@@ -15,11 +15,17 @@ from ada.part_resolver import resolve
 from ada.scene_memory import SceneMemory
 
 
+def article(name: str) -> str:
+    return "an" if name[:1].lower() in "aeiou" else "a"
+
+
 class QuestionLoop:
-    def __init__(self, memory: SceneMemory, view, log, threaded: bool = True, kb=None, writer=None) -> None:
-        """kb + writer: step 2 (RAG) for questions about what a part does; without them Ada says it has no notes."""
+    def __init__(self, memory: SceneMemory, view, log, threaded: bool = True, kb=None, writer=None,
+                 identifier=None) -> None:
+        """kb + writer: step 2 (RAG) for questions about what a part does; without them Ada says it has no notes.
+        identifier: looks at a tagged board or chip to name it exactly before searching the notes (P-42)."""
         self.memory, self.view, self.log = memory, view, log
-        self.kb, self.writer = kb, writer
+        self.kb, self.writer, self.identifier = kb, writer, identifier
         self._q: queue.Queue = queue.Queue()
         self._generation = 0          # bumped by flush(); answers from an older generation are thrown away
         self._next_qid = 0            # every question gets an id, so a thumbs up/down can be matched to it
@@ -29,8 +35,9 @@ class QuestionLoop:
 
     def ask(self, text: str, t: float) -> None:
         parts, size = self.memory.snapshot()           # frozen at the moment asked
+        image = self.memory.image()
         self._next_qid += 1
-        item = (text.strip()[:500], t, parts, size, self._generation, self._next_qid)
+        item = (text.strip()[:500], t, parts, size, self._generation, self._next_qid, image)
         if self._thread:
             self._q.put(item)
         else:
@@ -49,7 +56,11 @@ class QuestionLoop:
         while True:
             self._answer(*self._q.get())
 
-    def _answer(self, text: str, t: float, parts, size, generation: int = 0, qid: int = 0) -> None:
+    def forget_names(self) -> None:
+        if self.identifier:
+            self.identifier.clear()
+
+    def _answer(self, text: str, t: float, parts, size, generation: int = 0, qid: int = 0, image=None) -> None:
         start = time.monotonic()
         res = resolve(text, parts, size, t)
         ans = answer_writer.answer(text, res, parts, size, t)
@@ -59,7 +70,7 @@ class QuestionLoop:
             ans = {"text": decoded, "kind": "rule", "tags": [], "sources": [{"n": 1, "source": colour_code.SOURCE}]}
         elif ans["kind"] == "part":
             if self.kb is not None and self.writer is not None:
-                ans, rag = self._rag(text, res, parts, ans, qid)
+                ans, rag = self._rag(text, res, parts, ans, qid, image, t)
             elif not ans["text"]:
                 ans = dict(ans, text="I have no notes to answer that yet (the knowledge base is off).")
         ms = round((time.monotonic() - start) * 1000, 2)
@@ -81,19 +92,32 @@ class QuestionLoop:
                 self.view.publish_json({"type": "draft", "qid": qid, "text": text})
         return on_text
 
-    def _rag(self, text, res, parts, ans, qid: int = 0):
-        """Retrieve -> write -> check (D13). Returns the answer and a log record of every stage."""
+    def _rag(self, text, res, parts, ans, qid: int = 0, image=None, t: float | None = None):
+        """(Look ->) retrieve -> write -> check (D13). Returns the answer and a log record of every stage."""
         kind = res.kind
         part_line = "not identified"
         query = text
+        name, look = None, None
         if res.tags:
             p = next(m for m in parts if m.tag == res.tags[0])
             kind = p.kind
+            on_screen = t is None or t - p.last_seen <= 1.0
+            if self.identifier is not None and on_screen:
+                t_look = time.monotonic()
+                try:
+                    name, how = self.identifier.name(p.tag, p.kind, image, p.box)
+                except Exception as e:        # vision model offline: answer without the look
+                    name, how = None, f"error: {e}"
+                look = {"name": name, "how": how, "ms": round((time.monotonic() - t_look) * 1000, 1)}
+            what = name or p.kind
             part_line = f"{p.tag}, detected as a {p.kind} ({round((p.conf or p.best_conf) * 100)}% sure)"
-            query = text.replace(p.tag, p.kind).replace(p.tag.lower(), p.kind)
+            if name:
+                part_line += f"; a look at the picture says it is {article(name)} {name}"
+                ans = dict(ans, text=(ans["text"] + f" It looks like {article(name)} {name}.").strip())
+            query = text.replace(p.tag, what).replace(p.tag.lower(), what)
         elif kind:
             part_line = f"a {kind} (from the question)"
-        rec = {"query": query, "kind": kind}
+        rec = {"query": query, "kind": kind, "look": look}
         t0 = time.monotonic()
         try:
             hits = self.kb.search(query, k=3, kind=kind)
@@ -105,7 +129,7 @@ class QuestionLoop:
         passages = [c.text for _, c in hits]
         asked = text
         if res.tags:
-            asked = text.replace(p.tag, f"{p.tag} (the {p.kind})", 1)
+            asked = text.replace(p.tag, f"{p.tag} (the {name or p.kind})", 1)
         prompt = rag_writer.build_prompt(asked, part_line, passages)
         t1 = time.monotonic()
         try:

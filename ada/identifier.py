@@ -1,0 +1,112 @@
+"""Look at a part's picture to name it more exactly than the detector's kind (P-42).
+
+The detector only knows kinds: "board/module" covers an Arduino Uno and a sonar module alike, so "what does A1 do?"
+got the generic module note. Before searching the notes, Ada crops the part from the frame and asks the vision
+model which of a few names it is.
+
+The model picks from a fixed list per kind and may answer "can't tell". Free naming was tried by hand on 2026-12-18:
+Qwen 3.5 4B read "TIP31" correctly but also invented "two diodes" that were jumper wire ends. A short list keeps
+the answer to names Ada has notes for (or names that tell it to say "not sure"), and anything else counts as no name.
+"""
+from __future__ import annotations
+
+import base64
+import json
+import re
+import urllib.request
+
+import cv2
+import numpy as np
+
+# kind -> names the model may choose. The last entries mean "no exact name": the answer then stays generic.
+CHOICES = {
+    "board/module": ["Arduino Uno", "Arduino Nano", "Arduino Mega", "ESP32 board", "sensor or display module"],
+    "chip": ["555 timer", "ATmega328P", "another chip"],
+}
+NO_NAME = {"sensor or display module", "another chip"}
+MARGIN = 0.10      # crop a little around the box, so the board's edge and printing are in the picture
+MAX_SIDE = 512     # the vision model does not need more, and smaller is faster
+
+
+def crop_jpeg(image: np.ndarray, box, margin: float = MARGIN) -> bytes | None:
+    """The part's box from the frame, with a margin, at most MAX_SIDE px, as JPEG bytes."""
+    if image is None:
+        return None
+    h, w = image.shape[:2]
+    mx, my = box.w * margin, box.h * margin
+    x1, y1 = max(0, int(box.x - mx)), max(0, int(box.y - my))
+    x2, y2 = min(w, int(box.x + box.w + mx)), min(h, int(box.y + box.h + my))
+    if x2 - x1 < 16 or y2 - y1 < 16:
+        return None
+    crop = image[y1:y2, x1:x2]
+    s = MAX_SIDE / max(crop.shape[:2])
+    if s < 1:
+        crop = cv2.resize(crop, (int(crop.shape[1] * s), int(crop.shape[0] * s)), interpolation=cv2.INTER_AREA)
+    ok, buf = cv2.imencode(".jpg", crop, [cv2.IMWRITE_JPEG_QUALITY, 85])
+    return buf.tobytes() if ok else None
+
+
+def prompt_for(kind: str) -> str:
+    options = CHOICES[kind] + ["can't tell"]
+    listed = "\n".join(f"- {o}" for o in options)
+    return (f"This photo shows one electronics part that a detector called a {kind}. Which one of these is it?\n"
+            f"{listed}\nAnswer with exactly one line from the list and nothing else. If the printing or shape "
+            f"does not make it clear, answer: can't tell")
+
+
+def parse(reply: str, kind: str) -> str | None:
+    """The chosen name, or None for "can't tell", a no-name choice, or anything not on the list."""
+    text = reply.strip().lower().strip(" .-*\"'")
+    for name in sorted(CHOICES[kind], key=len, reverse=True):     # longest first: "Arduino Uno" before "Arduino"
+        if re.search(rf"\b{re.escape(name.lower())}\b", text):
+            return None if name in NO_NAME else name
+    return None
+
+
+class OllamaVision:
+    def __init__(self, model: str = "qwen3.5:4b", url: str = "http://127.0.0.1:11434", timeout: float = 120):
+        self.model, self.url, self.timeout = model, url, timeout
+
+    def ask(self, prompt: str, jpeg: bytes) -> str:
+        body = {"model": self.model, "stream": False, "think": False, "keep_alive": "30m",
+                "options": {"temperature": 0.0, "num_predict": 12},
+                "messages": [{"role": "user", "content": prompt, "images": [base64.b64encode(jpeg).decode()]}]}
+        req = urllib.request.Request(f"{self.url}/api/chat", data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=self.timeout) as r:
+            return json.loads(r.read())["message"]["content"]
+
+
+class FakeVision:
+    """Answers with a fixed reply (tests)."""
+
+    def __init__(self, reply: str = "can't tell") -> None:
+        self.reply, self.calls = reply, 0
+
+    def ask(self, prompt: str, jpeg: bytes) -> str:
+        self.calls += 1
+        return self.reply
+
+
+class Identifier:
+    """Names a part once per tag and remembers it (a part keeps its tag while it is on screen); cleared on restart."""
+
+    def __init__(self, vision) -> None:
+        self.vision = vision
+        self._names: dict[str, str | None] = {}
+
+    def name(self, tag: str, kind: str, image, box) -> tuple[str | None, str]:
+        """(name or None, how: cached | asked | 'reply' | skipped reason)."""
+        if kind not in CHOICES:
+            return None, "kind has no list"
+        if tag in self._names:
+            return self._names[tag], "cached"
+        jpeg = crop_jpeg(image, box)
+        if jpeg is None:
+            return None, "no picture"
+        reply = self.vision.ask(prompt_for(kind), jpeg)
+        self._names[tag] = parse(reply, kind)
+        return self._names[tag], f"asked: {reply.strip()[:60]}"
+
+    def clear(self) -> None:
+        self._names = {}

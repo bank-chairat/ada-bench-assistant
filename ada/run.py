@@ -40,6 +40,7 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--rag", action="store_true", help="answer part questions from notes with a local model (D58, D59)")
     p.add_argument("--llm", default="qwen3.5:4b", help="Ollama model that writes answers (D59)")
     p.add_argument("--embed", default="nomic-embed-text", help="Ollama embedding model (D59)")
+    p.add_argument("--no-look", action="store_true", help="with --rag: don't look at a board or chip to name it (P-42)")
     p.add_argument("--port", type=int, default=8765)
     p.add_argument("--log", default=None, help="log file (default: data/logs/run_<time>.jsonl)")
     p.add_argument("--exit-at-end", action="store_true", help="quit when the video ends")
@@ -60,18 +61,21 @@ def main(argv=None) -> None:
             detector=args.weights or "fake", conf=args.conf, crop_bars=not args.no_crop_bars,
             device=(detector.device if args.weights else None), delay_ms=args.delay_ms, tracker=args.tracker, overlay=args.overlay, headless=args.headless)
 
-    kb = writer = None
+    kb = writer = identifier = None
     if args.rag:
         from ada.knowledge_base import KnowledgeBase, OllamaEmbedder
         from ada.rag_writer import OllamaWriter
         print("Loading the knowledge base (first run embeds the notes; needs Ollama running)...")
         kb = KnowledgeBase(OllamaEmbedder(args.embed), cache_path="data/kb_cache.json")
         writer = OllamaWriter(args.llm)
+        if not args.no_look:
+            from ada.identifier import Identifier, OllamaVision
+            identifier = Identifier(OllamaVision(args.llm))
         print(f"Knowledge base: {len(kb.chunks)} chunks; answers by {args.llm}")
     ada = Assistant(clock=clock, source=source, preprocessor=Preprocessor(),
                     detector=detector, tracker=IouTracker(alpha=args.smooth) if args.tracker == "iou" else FakeTracker(),
                     overlay=Overlay(mode=args.overlay), view=view, log=log,
-                    kb=kb, writer=writer)
+                    kb=kb, writer=writer, identifier=identifier)
     view.start()
     try:
         if not args.headless:

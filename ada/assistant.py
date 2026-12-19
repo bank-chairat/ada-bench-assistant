@@ -35,7 +35,7 @@ class Assistant:
     def __init__(self, clock: Clock, source: VideoSource, preprocessor: Preprocessor,
                  detector: Detector, tracker: Tracker, overlay: Overlay, view,
                  log: EventLog | FakeEventLog, jpeg_quality: int = 80, threaded_questions: bool = True,
-                 kb=None, writer=None) -> None:
+                 kb=None, writer=None, identifier=None) -> None:
         self.clock = clock
         self.source = source
         self.pre = preprocessor
@@ -46,7 +46,8 @@ class Assistant:
         self.log = log
         self.scene = SceneState()
         self.memory = SceneMemory()
-        self.questions = QuestionLoop(self.memory, view, log, threaded=threaded_questions, kb=kb, writer=writer)
+        self.questions = QuestionLoop(self.memory, view, log, threaded=threaded_questions, kb=kb, writer=writer,
+                                      identifier=identifier)
         self.jpeg_quality = jpeg_quality
         self.mode = "manual"
         self.processed = 0
@@ -88,6 +89,7 @@ class Assistant:
     def restart(self) -> None:
         """Play again: video from the start, and Ada forgets everything (parts, tags, questions, chat)."""
         self.questions.flush()
+        self.questions.forget_names()
         self.source.restart()
         if hasattr(self.tracker, "reset"):
             self.tracker.reset()
@@ -140,7 +142,7 @@ class Assistant:
                 tracks = self.tracker.update(detections, frame.t)
             self._last_tracks = tracks
             self.scene.set(Scene(t=frame.t, tracks=tracks))
-            self.memory.update(tracks, frame.t, (frame.image.shape[1], frame.image.shape[0]))
+            self.memory.update(tracks, frame.t, (frame.image.shape[1], frame.image.shape[0]), image=frame.image)
         with timer.stage("draw"):
             image = self.overlay.draw(frame.image, tracks)
         with timer.stage("encode"):
