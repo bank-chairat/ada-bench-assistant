@@ -889,6 +889,25 @@ predictions-first style from the XOR / carry-chain projects.
   commons_s epoch 15, pilot_all epoch 10. Named right between 8% and 20% for all three (clear desk scenes help, but
   b02's many small kit parts pull it down); the three within ±5 points of each other (small set, noise about ±5).
   b01 and b04 (big LEDs on a plain breadboard) score higher than b02 for every model.
+- **Lock:** the key was scored before Bank's review, so it is locked as it stands; any wrong box found later is listed
+  here as a known flaw, never fixed.
+- **Result (2026-12-18, `--bench-test data/bench_v1`):**
+
+  | checkpoint | training data | bench test named right | invented/frame | precision | old 9 videos |
+  |---|---|---|---|---|---|
+  | YOLOE epoch 0 | kinds_commons | 21.4% | 0.40 | 82.2% | 13.6% |
+  | commons_s epoch 15 | kinds_commons | 22.2% | 0.55 | 81.8% | 11.2% |
+  | pilot_all epoch 10 | no Commons pictures | 7.2% | 0.69 | 54.5% | 9.1% |
+
+  Per clip, commons_s vs pilot_all: b01 53.4 vs 8.3, b02 12.0 vs 6.9, b03 14.6 vs 0.0, b04 8.9 vs 13.3,
+  b05 39.3 vs 7.1, b06 8.3 vs 6.7.
+- **Guess:** MISSED on all three parts. Range 8 to 20%: two models above, one below. Within ±5 of each other: no, a
+  15 point spread. b01 and b04 above b02: b04 is below b02 for YOLOE and commons_s.
+- **What it means:** the 84 checked Commons pictures (P-33) triple the score on bench work (7.2% to 22.2%, better on
+  5 of 6 clips) while they barely moved the old 9-video test (9.1% to 11.2%). The old test hid this. Training
+  pictures that look like bench work are the lever; the model choice (YOLOE vs YOLO11s) is not (21.4 vs 22.2).
+  The Commons creators were checked to be different from the bench test creators, so this is not leakage.
+- **Next:** P-37, more checked bench-style Commons pictures, predicted to raise the bench test further.
 
 ### K-29 Interim bench-frame score (D57; guess held)
 - **Rule (written 2026-12-18 before scoring):** only key frames of the 9 videos whose parts include a breadboard.
