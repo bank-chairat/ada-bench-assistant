@@ -315,7 +315,7 @@
         chip.onclick = () => askAbout(tr.tag);
         scene.appendChild(chip);
       }
-      layout();
+      pager();
     }
   }
   connect();
@@ -350,13 +350,11 @@
     mainEl.style.setProperty("--cw", (chatP.open ? chatP.w : 0) + "px");
     const maxH = Math.max(PARTS.min, centerEl.clientHeight * PARTS.share);
     partsP.h = Math.min(Math.max(partsP.h, PARTS.min), maxH);
-    // whole rows only, never more rows than fit in 40%, never more than the parts need
-    const chips = scene.querySelectorAll(".chip").length;
-    const cols = Math.max(1, Math.floor((scene.clientWidth + 8) / (156 + 8)));   // matches minmax(156px, 1fr), 8 px gap
-    const needed = Math.max(1, Math.ceil(chips / cols));
+    // whole rows only, never more rows than fit in 40%. The height is yours: it does not change when parts come and go,
+    // so the video never jumps.
     const fit = Math.max(1, Math.floor((maxH - AROUND + 6) / ROW));
     partsP.want = partsP.want || partsP.h;
-    const rows = Math.max(1, Math.min(Math.round((partsP.want - AROUND + 6) / ROW), fit, needed));
+    const rows = Math.max(1, Math.min(Math.round((partsP.want - AROUND + 6) / ROW), fit));
     partsP.h = AROUND + rows * ROW - 6;
     partsCard.style.setProperty("--ph", partsP.h + "px");
     store.set("ada-chat", chatP.open ? "open" : "closed"); store.set("ada-chat-w", Math.round(chatP.w));
