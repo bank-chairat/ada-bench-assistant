@@ -1,0 +1,29 @@
+{
+  "about": "Fresh RAG questions (P-41), LOCKED 2026-12-19 before any answer was seen. Nobody tunes notes, prompt, checker or retrieval on these: a failure here goes on a list, and any fix is judged on a later set, never by rerunning this one. Written by Claude in bench phrasing, none copied from set 1 or the hard set. 20 the notes can answer (one by the colour code rule, one needing two notes, one with a tag) and 4 they cannot (source null: right means 'I'm not sure'). Same fields as rag_questions.json.",
+  "questions": [
+    {"q": "the band painted on my diode, what does it mean?", "kind": "diode", "source": "diode.md#What it does", "facts": ["cathode"]},
+    {"q": "how many PWM pins does the uno have?", "kind": "board/module", "source": "board.md#Arduino Uno", "facts": ["6"]},
+    {"q": "can I run the uno off a 9 V battery in the barrel jack?", "kind": "board/module", "source": "board.md#Arduino Uno", "facts": ["7", "12"]},
+    {"q": "how much voltage does a silicon diode eat?", "kind": "diode", "source": "diode.md#What it does", "facts": ["0.7"]},
+    {"q": "how much current should a 5 mm LED get?", "kind": "LED", "source": "LED.md#Typical values", "facts": ["20"]},
+    {"q": "forward voltage of a green LED?", "kind": "LED", "source": "LED.md#Typical values", "facts": ["3.2"]},
+    {"q": "what's a 102 cap?", "kind": "capacitor", "source": "capacitor.md#Ceramic capacitor codes", "facts": ["1 nF|1000 pF|1nF"]},
+    {"q": "my electrolytic says 16 V, is it fine on a 25 V supply?", "kind": "capacitor", "source": "capacitor.md#Electrolytic capacitors", "facts": ["exceed|never|no"]},
+    {"q": "what is pin 4 on the 555 for?", "kind": "chip", "source": "chip.md#555 timer", "facts": ["reset"]},
+    {"q": "how do I work out how fast a 555 blinks?", "kind": "chip", "source": "chip.md#555 timer", "facts": ["1.44"]},
+    {"q": "what's the big 28 pin chip on the uno?", "kind": "chip", "source": "chip.md#Microcontroller chips", "facts": ["ATmega328P"]},
+    {"q": "on a 4 leg push button which legs are joined?", "kind": "switch", "source": "switch.md#Tactile push buttons", "facts": ["pair"]},
+    {"q": "with INPUT_PULLUP, what does the pin read when I press the button?", "kind": "switch", "source": "switch.md#Reading a button", "facts": ["low"]},
+    {"q": "how do I make a passive buzzer play a note on the arduino?", "kind": "buzzer", "source": "buzzer.md#Active and passive buzzers", "facts": ["tone"]},
+    {"q": "what resistor goes between the arduino pin and the transistor base?", "kind": "transistor", "source": "transistor.md#What it does", "facts": ["1 kohm|1k|1000|1 kΩ"]},
+    {"q": "which diode should I put across my relay coil?", "kind": "diode", "source": "diode.md#Common diodes|transistor.md#Motors and coils", "facts": ["1N400|flyback"]},
+    {"q": "yellow violet red gold?", "kind": "resistor", "source": "resistor.md#Colour code", "facts": ["4.7 kohm|4700"]},
+    {"q": "what does Q2 do?", "tag": "Q2", "kind": "transistor", "source": "transistor.md#What it does", "facts": ["switch|amplif"]},
+    {"q": "how long is the pulse that sets a servo's angle?", "kind": "motor", "source": "motor.md#Servo motors", "facts": ["1 to 2|1 and 2|1-2|1–2"]},
+    {"q": "red LED on 3.3 V at 10 mA, what resistor?", "kind": "resistor", "source": "resistor.md#Resistor for an LED&LED.md#Typical values", "facts": ["130|150"]},
+    {"q": "which leg of a TIP31 is the base?", "kind": "transistor", "source": null, "facts": []},
+    {"q": "how fast will my little DC motor spin?", "kind": "motor", "source": null, "facts": []},
+    {"q": "what I2C address does my OLED use?", "kind": "board/module", "source": null, "facts": []},
+    {"q": "how many microfarads is the big cap on my board?", "kind": "capacitor", "source": null, "facts": []}
+  ]
+}

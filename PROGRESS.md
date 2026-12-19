@@ -866,6 +866,19 @@ predictions-first style from the XOR / carry-chain projects.
 - **Guess:** boxes look calm at 0.4 without visibly lagging when the camera moves. Judged by Bank's eye on a
   non-test video (the bench test clips are not used for tuning).
 
+### P-41 How good is the chat on questions nobody tuned on? (written 2026-12-19, before the run)
+- **Where it came from:** P-40 reached 43/43, but on sets that were used to tune the checker and the notes. Before
+  saying the chat is that good, it needs questions nobody has tuned on.
+- **Set:** `catalog/rag_questions_fresh.json`, 24 questions, locked before any answer was seen (sha256 starts
+  9297943b51756137). Bench phrasing, none copied from the earlier sets. 20 the notes can answer (one by the colour
+  code rule, one needing two notes, one with a tag), 4 they cannot (right means "I'm not sure").
+- **Lock rule:** nobody tunes notes, prompt, checker or retrieval on this set. Failures go on a list in the result;
+  a fix is judged on a later set, never by rerunning this one. The set is scored once, with qwen3.5:4b.
+- **Prediction (a guess):** right at least 19/24 (the untuned sets scored 23/25 and 12/18 before their fixes);
+  wrong at most 2; retrieval hit@3 at least 18/20.
+- **Pass rule:** HELD if right is at least 19 and wrong is at most 2. Refused and "not sure" on answerable questions
+  count against "right" but not as wrong.
+
 ### P-40 Colour codes by rule, and a checker that compares values with units (written 2026-12-19, before the run)
 - **Where it came from:** P-39: both models decoded colour bands wrongly (red red brown as "10 kΩ") and the checker
   passed it, because the bare number 10 is in the note's worked example.
