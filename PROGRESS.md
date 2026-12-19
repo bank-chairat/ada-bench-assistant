@@ -883,6 +883,17 @@ predictions-first style from the XOR / carry-chain projects.
   stricter checker refuses at most 1 answer that was right in P-39.
 - **Pass rule:** HELD if wrong is 0, right is at least 42, and both colour questions are right. If the checker refuses
   2 or more answers that were right in P-39, the value check is too strict and is loosened before anything else.
+- **Result (2026-12-19, Bank's M1, qwen3.5:4b, details in `data/rag_eval/p40_*.json`):** **43/43 right, 0 wrong,
+  0 refused, 0 "not sure"** → HELD. Set 1 25/25, hard 18/18. Both colour questions right by rule (brown black red
+  gold = 1 kohm, red red brown = 220 ohm). The stricter checker refused nothing (guess: at most 1). Retrieval
+  unchanged (21/22 and 22/22; 14/14 and 14/14).
+- **What it means:**
+  - The one P-39 wrong answer (red red brown as 10 kΩ) is fixed, and the value check cost no right answers.
+  - Mean writing time was 5.4 s and 5.1 s, against 3.8 s and 3.7 s in P-39 with the same model and the same cap.
+    The checker and the rule take well under a millisecond, so they are not the cause; the Mac's state (battery,
+    other apps) was not recorded, so this is unexplained, not measured.
+  - 43/43 is not a fresh test. Both sets were used to tune the checker and the notes (D25 does not cover them).
+    Before claiming the chat is this good, write a new set of questions that nobody tunes on, and score it once.
 
 ### P-39 Is the small model (qwen3.5:2b) good enough for chat answers? (written 2026-12-19, before the run)
 - **Where it came from:** warm timings measured on Bank's M1 on 2026-12-18 (second run of the same prompt): the 4B
