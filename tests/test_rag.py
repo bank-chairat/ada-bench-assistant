@@ -106,6 +106,25 @@ class TestLoop(unittest.TestCase):
         self.assertIn("offline", view.messages[-1]["text"])
 
 
+class TestRatings(unittest.TestCase):
+    def test_question_id_on_answer_and_rating_read_back(self):
+        from ada.event_log import EventLog
+        from tools.ratings import collect
+        path = os.path.join(tempfile.mkdtemp(), "run.jsonl")
+        log, view = EventLog(path), FakeWebView()
+        loop = QuestionLoop(SceneMemory(), view, log, threaded=False, kb=KnowledgeBase(FakeEmbedder()), writer=FakeWriter())
+        loop.ask("what does a 555 timer do", 1.0)
+        qid = view.messages[-1]["qid"]
+        self.assertEqual(qid, 1)
+        log.log("rating", qid=qid, value="up", note="")
+        log.log("rating", qid=qid, value="down", note="too long")   # changed mind: last click wins
+        log.close()
+        rows = collect([path])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual((rows[0]["value"], rows[0]["note"]), ("down", "too long"))
+        self.assertIn("555", rows[0]["question"])
+
+
 class TestEval(unittest.TestCase):
     def test_questions_point_at_real_sections(self):
         import json

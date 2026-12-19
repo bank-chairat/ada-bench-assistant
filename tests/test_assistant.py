@@ -93,6 +93,13 @@ class TestAssistant(unittest.TestCase):
         commands = [e["cmd"]["cmd"] for e in self.log.events if e["event"] == "command"]
         self.assertEqual(commands, ["pause", "play"])
 
+    def test_rate_command_logs_a_rating(self):
+        self.view._pending = [{"cmd": "rate", "qid": 3, "value": "down", "note": "wrong pin"},
+                              {"cmd": "rate", "qid": "x", "value": "up"}]          # bad qid ignored
+        self.ada.step()
+        ratings = [e for e in self.log.events if e["event"] == "rating"]
+        self.assertEqual(ratings, [{"event": "rating", "qid": 3, "value": "down", "note": "wrong pin"}])
+
     def test_mode_command(self):
         self.view._pending = [{"cmd": "mode", "value": "scripted"}, {"cmd": "mode", "value": "bad"}]
         self.ada.step()

@@ -25,6 +25,10 @@
   #askform { display: flex; gap: 6px; }
   #chat .src { color: #777; font-size: 12px; margin-top: 4px; }
   #chat .thinking { color: #777; font-style: italic; }
+  #chat .rate { margin-top: 4px; }
+  #chat .rate button { border: 1px solid #ccc; background: #fff; border-radius: 4px; cursor: pointer; padding: 0 6px; }
+  #chat .rate button.on { background: #dfe8ff; border-color: #88a; }
+  #chat .rate .note { color: #777; font-size: 12px; margin-left: 6px; }
   #chat .thinking .dots::after { content: ""; animation: dots 1.2s steps(4) infinite; }
   @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
   #ask { flex: 1; font-size: 14px; padding: 6px 8px; }
@@ -107,6 +111,7 @@
                         msg.sources.map(x => `[${x.n}] ${x.source}`).join("  ");
         a.appendChild(s);
       }
+      if (msg.qid) a.appendChild(rateButtons(msg.qid));
       if (wait) wait.el.replaceWith(a); else chat.appendChild(a);
       chat.scrollTop = chat.scrollHeight;
     } else if (msg.type === "scene") {
@@ -135,6 +140,25 @@
     return w;
   }
   function stopThinking(w) { clearInterval(w.timer); }
+  // Thumbs up/down under each answer, logged with the question's id (tools/ratings.py lists them).
+  function rateButtons(qid) {
+    const box = document.createElement("div"); box.className = "rate";
+    const note = document.createElement("span"); note.className = "note";
+    for (const [value, label] of [["up", "\u{1F44D}"], ["down", "\u{1F44E}"]]) {
+      const b = document.createElement("button"); b.textContent = label; b.title = value === "up" ? "Good answer" : "Bad answer";
+      b.onclick = () => {
+        let text = "";
+        if (value === "down") text = (window.prompt("What was wrong? (optional)") || "").trim();
+        if (!ws || ws.readyState !== 1) return;
+        ws.send(JSON.stringify({ cmd: "rate", qid, value, note: text }));
+        box.querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+        note.textContent = text ? `noted: ${text}` : "noted";
+      };
+      box.appendChild(b);
+    }
+    box.appendChild(note);
+    return box;
+  }
   document.getElementById("askform").onsubmit = (e) => {
     e.preventDefault();
     const box = document.getElementById("ask"), text = box.value.trim();

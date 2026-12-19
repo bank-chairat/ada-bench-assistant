@@ -62,6 +62,11 @@ class EventLog:
             if self._count % 100 == 0:
                 self._file.flush()
 
+    def flush(self) -> None:
+        with self._lock:
+            if not self._file.closed:
+                self._file.flush()
+
     def close(self) -> None:
         with self._lock:
             if not self._file.closed:

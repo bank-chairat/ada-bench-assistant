@@ -74,6 +74,11 @@ class Assistant:
                 self.restart()
             elif name == "ask" and str(cmd.get("text", "")).strip():
                 self.questions.ask(str(cmd["text"]), self.clock.now())
+            elif name == "rate" and cmd.get("value") in ("up", "down") and isinstance(cmd.get("qid"), int):
+                # Thumbs up/down on an answer (D58): matched to the question by qid; read with tools/ratings.py
+                self.log.log("rating", qid=cmd["qid"], value=cmd["value"], note=str(cmd.get("note") or "")[:500])
+                getattr(self.log, "flush", lambda: None)()
+                continue
             else:
                 continue
             self.log.log("command", t=round(self.clock.now(), 4), cmd=cmd)

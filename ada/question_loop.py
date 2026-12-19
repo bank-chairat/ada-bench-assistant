@@ -22,13 +22,15 @@ class QuestionLoop:
         self.kb, self.writer = kb, writer
         self._q: queue.Queue = queue.Queue()
         self._generation = 0          # bumped by flush(); answers from an older generation are thrown away
+        self._next_qid = 0            # every question gets an id, so a thumbs up/down can be matched to it
         self._thread = threading.Thread(target=self._run, daemon=True) if threaded else None
         if self._thread:
             self._thread.start()
 
     def ask(self, text: str, t: float) -> None:
         parts, size = self.memory.snapshot()           # frozen at the moment asked
-        item = (text.strip()[:500], t, parts, size, self._generation)
+        self._next_qid += 1
+        item = (text.strip()[:500], t, parts, size, self._generation, self._next_qid)
         if self._thread:
             self._q.put(item)
         else:
@@ -47,7 +49,7 @@ class QuestionLoop:
         while True:
             self._answer(*self._q.get())
 
-    def _answer(self, text: str, t: float, parts, size, generation: int = 0) -> None:
+    def _answer(self, text: str, t: float, parts, size, generation: int = 0, qid: int = 0) -> None:
         start = time.monotonic()
         res = resolve(text, parts, size, t)
         ans = answer_writer.answer(text, res, parts, size, t)
@@ -60,9 +62,9 @@ class QuestionLoop:
         ms = round((time.monotonic() - start) * 1000, 2)
         if generation != self._generation:
             return
-        self.log.log("question", t=round(t, 3), text=text, resolve={"tags": res.tags, "kind": res.kind,
+        self.log.log("question", qid=qid, t=round(t, 3), text=text, resolve={"tags": res.tags, "kind": res.kind,
                      "reason": res.reason}, answer=ans, rag=rag, ms=ms)
-        self.view.publish_json({"type": "answer", "question": text, "text": ans["text"], "tags": ans["tags"],
+        self.view.publish_json({"type": "answer", "qid": qid, "question": text, "text": ans["text"], "tags": ans["tags"],
                                 "sources": ans.get("sources", []), "t": round(t, 2)})
 
     def _rag(self, text, res, parts, ans):
