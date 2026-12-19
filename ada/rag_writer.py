@@ -10,8 +10,8 @@ import json
 import re
 import urllib.request
 
-SYSTEM = ("You are Ada, a bench assistant for electronics. Answer the user's question in at most three short "
-          "sentences, using ONLY the numbered passages. Cite the passages you used like [1]. If the passages do not "
+SYSTEM = ("You are Ada, a bench assistant for electronics. Answer the user's question in one or two short "
+          "sentences (the shorter the better at a bench), using ONLY the numbered passages. Cite the passages you used like [1]. If the passages do not "
           "contain the answer, say exactly: I'm not sure, my notes don't cover that. If the question asks for a value of "
           "one exact part (such as the maximum current of a 2N2222) and the passages only describe that kind of part "
           "in general, start with exactly: I'm not sure, that depends on the exact part and my notes don't give it. "
@@ -27,6 +27,9 @@ def build_prompt(question: str, part_line: str, passages: list[str]) -> str:
 
 # Keep the model in memory between questions; loading it from disk again costs 10 to 40 s on an 8 GB Mac.
 KEEP_ALIVE = "30m"
+# Writing is most of the wait (about 0.1 s per word piece on an M1 with the 4B), so answers are capped: two short
+# sentences fit well inside this.
+MAX_TOKENS = 120
 
 
 class OllamaWriter:
@@ -37,7 +40,7 @@ class OllamaWriter:
         """The whole answer. on_text(text_so_far) is called as words arrive (streaming), so the page can show a
         draft while the model is still writing; the checker still sees only the finished answer."""
         body = {"model": self.model, "stream": True, "think": False, "keep_alive": KEEP_ALIVE,
-                "options": {"temperature": 0.1, "num_ctx": 4096},
+                "options": {"temperature": 0.1, "num_ctx": 2048, "num_predict": MAX_TOKENS},
                 "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]}
         req = urllib.request.Request(f"{self.url}/api/chat", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
