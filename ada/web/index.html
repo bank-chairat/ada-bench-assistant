@@ -151,7 +151,8 @@
     <div class="parts-head"><h2>Parts on screen</h2><span>Click one, or press its number, to ask about it</span></div>
     <div id="scene"><span class="empty">No parts yet</span></div>
     <p class="keys">Keys: <kbd>Space</kbd> pause or play, <kbd>R</kbd> play again, <kbd>1</kbd> to <kbd>9</kbd> ask about a part,
-      <kbd>/</kbd> type a question, <kbd>Esc</kbd> leave the box</p>
+      <kbd>/</kbd> type a question, <kbd>Esc</kbd> leave the box.
+      In the box, <kbd>/2</kbd> then <kbd>Space</kbd> turns into part 2's name.</p>
   </div>
   <section class="chatcard">
     <h2>Ask Ada</h2>
@@ -254,15 +255,24 @@
     } else if (msg.type === "scene") {
       scene.innerHTML = "";
       if (!msg.tracks.length) scene.innerHTML = '<span class="empty">No parts yet</span>';
-      for (const tr of msg.tracks) {
+      // Numbers stay with a part while it is on screen, so 2 still means D1 a second later.
+      // A part that leaves frees its number; a new part takes the smallest free one.
+      const here = new Set(msg.tracks.map(t => t.tag));
+      for (const tag of [...numberOf.keys()]) if (!here.has(tag)) numberOf.delete(tag);
+      for (const t of msg.tracks) if (!numberOf.has(t.tag)) {
+        let n = 1; const used = new Set(numberOf.values()); while (used.has(n)) n++; numberOf.set(t.tag, n);
+      }
+      const tracks = [...msg.tracks].sort((a, b) => numberOf.get(a.tag) - numberOf.get(b.tag));
+      for (const tr of tracks) {
         const chip = document.createElement("button"); chip.className = "chip"; chip.type = "button";
         const kind = tr.label.startsWith(tr.tag) ? tr.label.slice(tr.tag.length).replace(/^[\s·:-]+/, "") : tr.label;
         const b = document.createElement("b"); b.textContent = tr.tag;
         const pct = document.createElement("span"); pct.className = "pct"; pct.textContent = `${Math.round(tr.conf * 100)}%`;
         chip.append(b, document.createTextNode(kind), pct);
-        const n = scene.children.length + 1;
+        const n = numberOf.get(tr.tag);
         if (n <= 9) { const k = document.createElement("kbd"); k.textContent = n; chip.appendChild(k); }
         chip.title = "Ask what it does";
+        chip.dataset.n = n;
         chip.onclick = () => askAbout(tr.tag);
         scene.appendChild(chip);
       }
@@ -270,6 +280,15 @@
   }
   connect();
 
+  const numberOf = new Map();   // part tag -> its number on screen
+  const tagOf = (n) => { for (const [tag, k] of numberOf) if (k === n) return tag; return null; };
+  // In the box: "/2" then Space. Alone it becomes "what does D1 do?"; inside a sentence it becomes just "D1".
+  askBox.addEventListener("input", () => {
+    const v = askBox.value, m = v.match(/(^|\s)\/(\d{1,2}) $/);
+    if (!m) return;
+    const tag = tagOf(Number(m[2])); if (!tag) return;
+    askBox.value = m.index === 0 && m[1] === "" ? `what does ${tag} do?` : v.slice(0, m.index) + m[1] + tag + " ";
+  });
   function askAbout(tag) { askBox.value = `what does ${tag} do?`; askBox.focus(); }
   // Keys for quick control. Ignored while typing, except Esc, which leaves the box.
   document.addEventListener("keydown", (e) => {
@@ -280,7 +299,7 @@
     else if (e.key === "r" || e.key === "R") { document.getElementById("again").click(); }
     else if (e.key === "/") { e.preventDefault(); askBox.focus(); }
     else if (/^[1-9]$/.test(e.key)) {
-      const chip = scene.querySelectorAll(".chip")[Number(e.key) - 1];
+      const chip = scene.querySelector(`.chip[data-n="${e.key}"]`);
       if (chip) { e.preventDefault(); chip.click(); }
     }
   });
