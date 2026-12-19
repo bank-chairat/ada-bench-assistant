@@ -888,6 +888,17 @@ predictions-first style from the XOR / carry-chain projects.
   plus hard set at least 42/43 right and 0 wrong.
 - **Pass rule:** HELD if all three hold. If the old sets lose right answers, retrieval is checked first (did a new
   chunk push out the right one?) before any note is changed.
+- **Result (2026-12-19, Bank's M1, `data/rag_eval/p44_*.json`):** MISSED on one clause.
+  - New set: **12/12 right**, 0 wrong (guess: at least 10/12); retrieval hit@1 and hit@3 10/10.
+  - Old sets: set 1 25/25, hard 17/18 → 42/43 right but **1 wrong** (rule: 0 wrong). Retrieval did not suffer:
+    set 1 21/22 and 22/22, hard 15/15 and 15/15. The six new chunks pushed nothing out.
+  - The wrong one is the question this patch changed, "how do I wire a 16x2 LCD?". The right section came first, and
+    the answer was true but stopped halfway: "Wire the 16 pins of the HD44780 controller according to its pinout [1],
+    using VSS for ground and VDD for 5V power, then connect V0 to a 10k potentiometer set between 5V and ground to
+    adjust contrast [1]." Power and contrast only; nothing about RS, E or D4 to D7, so nobody could wire it from that.
+- **What it means:** the notes now hold the answer, but the prompt's "one or two short sentences" is too short for a
+  wiring question, which needs several steps. A fix (letting how-to-wire questions use a few more sentences, or a
+  short list) is a new change, judged on questions written for it, not on this set.
 
 ### K-33 Natural answers: no percentages, one opening line, the exact part's own note (written 2026-12-19, before the check)
 - **Where it came from:** Bank, after the first live answer with the look ("A1 looks like a board (91% sure) at the
