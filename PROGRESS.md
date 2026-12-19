@@ -881,6 +881,29 @@ predictions-first style from the XOR / carry-chain projects.
 - **Pass rule:** the 2B becomes the default for `ada.run --llm` only if, over all 43 questions, its right answers are
   at least the 4B's minus 2 AND its wrong answers (passed the checker but missed a fact) are no more than the 4B's.
   Otherwise the 4B stays. Refused and "not sure" are counted but do not decide: they are safe failures.
+- **Result (2026-12-19, Bank's M1, `tools.eval_rag`, details in `data/rag_eval/p39_*.json`):** 2B → MISSED; the 4B
+  stays the default.
+
+  | model | set 1 right | hard right | all 43 right | wrong | not sure | mean writing time |
+  |---|---|---|---|---|---|---|
+  | qwen3.5:4b | 25/25 | 17/18 | 42 | 1 | 0 | 3.8 s / 3.7 s |
+  | qwen3.5:2b | 21/25 | 12/18 | 33 | 7 | 3 | 2.4 s / 2.3 s |
+
+  Retrieval was the same for both (set 1 hit@1 21/22, hit@3 22/22; hard 14/14, 14/14), so every difference is the
+  writer. The 4B part of the guess held (at least 22/25 and 13/18). The 2B part missed both ways: 9 right answers
+  behind (guess: within 3) and 63% of the 4B's time (guess: at most 60%).
+- **What it means:**
+  - The reason for the 2B is gone. With warm models, the 120 token cap and short prompts, the 4B answers in about
+    4 s, not the 11 s measured on 2026-12-18 (that was a single uncapped prompt). Saving 1.4 s costs 9 right answers
+    and 6 more wrong ones.
+  - The 2B's wrong answers are the dangerous kind: they pass the checker. It called the 103 capacitor "a small
+    ceramic capacitor that stores charge" (no value), gave 270 ohm for a blue LED on 9 V, and said the cathode is
+    the shorter leg of a diode.
+  - Both models decoded resistor colours wrongly and the checker let it through. The 4B said red red brown is
+    "10 kΩ" (it is 220 ohm); the 2B said brown black red gold is "10 kΩ" (1 kohm). The note's worked example contains
+    "10 x 100", so the number 10 is "in the passage". The checker matches bare numbers, not values with units.
+  - Next for colour codes: decode them with a small rule (like the honest rule answers), not the language model,
+    and make the checker compare a number together with its unit and multiplier.
 
 ### P-38 Do carefully labeled dense Commons pictures raise the bench test? (written 2026-12-19, before any training)
 - **Where it came from:** P-37a missed (19.9%, inside the noise). Its 30 pictures were the easy scenes, boxed from
