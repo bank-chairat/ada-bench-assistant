@@ -97,5 +97,16 @@ class TestD50(unittest.TestCase):
         self.assertEqual([(t.tag, t.held) for t in out], [("R1", False)])
 
 
+
+class TestSmoothBox(unittest.TestCase):
+    def test_moves_part_way(self):
+        from ada.tracker import smooth_box
+        from ada.records import Box
+        b = smooth_box(Box(0, 0, 10, 10), Box(10, 0, 20, 10), 0.4)
+        self.assertAlmostEqual(b.x, 4.0)
+        self.assertAlmostEqual(b.w, 14.0)
+        self.assertEqual(smooth_box(Box(0, 0, 1, 1), Box(5, 5, 2, 2), 1.0), Box(5, 5, 2, 2))
+
+
 if __name__ == "__main__":
     unittest.main()

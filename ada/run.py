@@ -36,6 +36,7 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--no-crop-bars", action="store_true", help="also detect on black side bars (P-25 turned cropping on)")
     p.add_argument("--overlay", choices=("grouped", "full"), default="grouped", help="grouped = D46; full = every label")
     p.add_argument("--tracker", choices=("iou", "fake"), default="iou", help="iou = D45 tracker; fake = M1 stand-in")
+    p.add_argument("--smooth", type=float, default=0.4, help="box smoothing: 1.0 = raw boxes, lower = calmer (K-31)")
     p.add_argument("--port", type=int, default=8765)
     p.add_argument("--log", default=None, help="log file (default: data/logs/run_<time>.jsonl)")
     p.add_argument("--exit-at-end", action="store_true", help="quit when the video ends")
@@ -57,7 +58,7 @@ def main(argv=None) -> None:
             device=(detector.device if args.weights else None), delay_ms=args.delay_ms, tracker=args.tracker, overlay=args.overlay, headless=args.headless)
 
     ada = Assistant(clock=clock, source=source, preprocessor=Preprocessor(),
-                    detector=detector, tracker=IouTracker() if args.tracker == "iou" else FakeTracker(),
+                    detector=detector, tracker=IouTracker(alpha=args.smooth) if args.tracker == "iou" else FakeTracker(),
                     overlay=Overlay(mode=args.overlay), view=view, log=log)
     view.start()
     try:

@@ -55,6 +55,14 @@ class FakeTracker(Tracker):
         return tuple(tracks)
 
 
+def smooth_box(old: Box, new: Box, alpha: float) -> Box:
+    """Move a shown box part of the way toward the new detection (alpha 1.0 = jump, 0.4 = calm)."""
+    if alpha >= 1.0:
+        return new
+    k = lambda a, b: a + alpha * (b - a)
+    return Box(k(old.x, new.x), k(old.y, new.y), k(old.w, new.w), k(old.h, new.h))
+
+
 def box_iou(a: Box, b: Box) -> float:
     iw = max(0.0, min(a.x + a.w, b.x + b.w) - max(a.x, b.x))
     ih = max(0.0, min(a.y + a.h, b.y + b.h) - max(a.y, b.y))
@@ -126,10 +134,13 @@ class IouTracker(Tracker):
       leftover detection lying 70%+ inside a shown part of the same object (same kind, or two big kinds)
       is a piece of it and is dropped.
     - Tag numbers go up per letter and are never reused within a run.
+    - Shown boxes are smoothed (alpha): the detector's box wobbles a few pixels each frame, so a shown box
+      moves only alpha of the way to the new detection. Matching still uses the smoothed box.
     """
 
     def __init__(self, min_iou: float = 0.3, hold_s: float = 1.0, confirm_hits: int = 3,
-                 confirm_s: float = 1.0, nested: float = 0.7) -> None:
+                 confirm_s: float = 1.0, nested: float = 0.7, alpha: float = 1.0) -> None:
+        self.alpha = alpha
         self.min_iou, self.hold_s = min_iou, hold_s
         self.confirm_hits, self.confirm_s, self.nested = confirm_hits, confirm_s, nested
         self._parts: list[Track] = []          # shown parts
@@ -148,7 +159,8 @@ class IouTracker(Tracker):
         out = []
         for pi, di in m.items():
             d = dets[di]
-            out.append(replace(self._parts[pi], cls=d.cls, box=d.box, conf=d.conf, last_seen=t, held=False))
+            p = self._parts[pi]
+            out.append(replace(p, cls=d.cls, box=smooth_box(p.box, d.box, self.alpha), conf=d.conf, last_seen=t, held=False))
         rest_idx = [di for di in range(len(dets)) if di not in set(m.values())]
         if self.nested:
             for pi, p in enumerate(self._parts):   # D50: nested box continues a missed part
@@ -160,7 +172,8 @@ class IouTracker(Tracker):
                                              or share_inside(p.box, d.box) >= self.nested):
                         m[pi] = di
                         rest_idx.remove(di)
-                        out.append(replace(p, cls=d.cls, box=d.box, conf=d.conf, last_seen=t, held=False))
+                        out.append(replace(p, cls=d.cls, box=smooth_box(p.box, d.box, self.alpha), conf=d.conf,
+                                           last_seen=t, held=False))
                         break
         for pi, p in enumerate(self._parts):
             if pi not in m and 0 <= t - p.last_seen <= self.hold_s:

@@ -858,6 +858,14 @@ predictions-first style from the XOR / carry-chain projects.
 - **Not yet checked:** other archive.org leads from K-12 (arduino_uno, intro-ardu-nano, serial_buttons, HamNation,
   Ben Heck).
 
+### K-31 Box smoothing in the live view (written 2026-12-19 before trying it)
+- **Where it came from:** Bank ran Ada with commons_s epoch 15: "the boxes aren't that smooth". The tracker copied
+  each raw detection box every frame, so the detector's few-pixel wobble showed as shaking.
+- **Change:** `IouTracker(alpha)` moves a shown box only alpha of the way to the new detection; `ada.run --smooth`
+  (default 0.4; 1.0 = old behaviour). Display only: detections and scores are unchanged.
+- **Guess:** boxes look calm at 0.4 without visibly lagging when the camera moves. Judged by Bank's eye on a
+  non-test video (the bench test clips are not used for tuning).
+
 ### P-37 Do more bench-style Commons pictures raise the bench test? (written 2026-12-18 before any search)
 - **Where it came from:** K-30: 84 checked Commons pictures took the bench test from 7.2% to 22.2%; the model choice
   did not matter (YOLOE 21.4%).
