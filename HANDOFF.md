@@ -27,6 +27,19 @@ No claims without a measurement or a cited source. Bank runs commands and pushes
 untrusted (own folder, python -I, no third-party code, our own weights only, weights_only=True). No dashes in
 documents. No placeholders in pasted commands. No cloud model APIs (the goal is to learn).
 
+## Where we stopped (2026-12-19, evening)
+- **Interface:** done for now. IBM Plex Sans, one weight, monotone; video first with a small control bar in its
+  corner; parts strip under the video (pull up for more rows, page buttons); chat on the right (drag to resize or
+  close); keys Space, R, C, number keys, /2 and /c. Small screens show "Mobile view is in development".
+- **Chat (all measured, see PROGRESS P-39 to P-45, K-33 to K-36):** qwen3.5:4b stays (the 2B lost 9 answers, P-39).
+  Colour codes by rule; the checker compares values with units (P-40). Fresh locked set 23/24 (P-41). Boards and chips
+  are looked at in the background and named only "Arduino Uno" or "ATmega328P" (P-42, P-43, K-35). Answers have no
+  percentages (K-33). Six sourced notes added, 12/12 on their locked set (P-44). Wiring questions get up to five lines,
+  9/9 (P-45). Questions after the video ends see the last frame (K-36).
+- **Open:** the LCD note should list each pin on its own (the model counted D4 to D7 wrongly; the checker refused it).
+  P-38 (commons3_s) still has to run on Kaggle; its prediction is written. The fresh sets (P-41, P-44, P-45) are
+  scored and closed: new fixes need new questions.
+
 ## Where we stopped (2026-12-18, late)
 - K-30 done: bench test v1 locked (42 frames, 667 parts). commons_s e15 22.2%, YOLOE e0 21.4%, pilot_all e10 7.2%.
   Training pictures that look like bench work are the lever, not the model.
