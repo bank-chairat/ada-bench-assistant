@@ -93,7 +93,11 @@
   #chat .draft { color: var(--muted); background: none; border: 1px dashed var(--line); }
   #chat .draft .checking { font-size: var(--t-small); margin-top: 4px; }
   #chat .foot { display: flex; align-items: flex-start; gap: 6px; margin-top: 8px; font-size: var(--t-small); color: var(--muted); line-height: 1.45; }
-  #chat .foot details { flex: 1; min-width: 0; }   /* take the whole row, so the note is not squeezed beside the thumbs */
+  /* thumbs sit at the right of the "Sources" line only; the list below gets the whole bubble width */
+  #chat .foot { position: relative; min-height: 36px; }
+  #chat .foot details { flex: 1; min-width: 0; }
+  #chat .foot summary { margin-right: 84px; }
+  #chat .foot .rate { position: absolute; top: 0; right: 0; }
   #chat .foot summary { cursor: pointer; padding: 8px 0; }
   #chat .foot .srclist { margin: 4px 0 0; padding: 0; list-style: none; }
   #chat .foot .srclist .why { margin-top: 6px; color: var(--muted); }
