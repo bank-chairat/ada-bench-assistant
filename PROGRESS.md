@@ -858,6 +858,23 @@ predictions-first style from the XOR / carry-chain projects.
 - **Not yet checked:** other archive.org leads from K-12 (arduino_uno, intro-ardu-nano, serial_buttons, HamNation,
   Ben Heck).
 
+### K-30 Bench test v1: sources and frame rule (D57; written 2026-12-18 before any frame was seen)
+- **Sources:** 6 Wikimedia Commons clips by 6 creators, listed with license and link in
+  `experiments/bench_test_v1/sources.csv`. Kept only if the clip's first frame shows a real circuit being built or
+  tested on a desk (breadboard or perfboard), and the creator does not appear anywhere in `data/commons` (train, test
+  or candidates) or in the 9 old test videos.
+- **Dropped at the creator check:** Klapi, LKorhonen, Matteog2002 (in Commons train) and Will King2013 (in the
+  Commons test); Alessandroni and Hashimoto (in Commons data). Dropped on content: Moco Timelapse (blur, person),
+  motor test (propeller), bouncing ball (no breadboard), radiation detector (finished kit), H-bridge (no breadboard),
+  parking sensor (floor, hand), MOTIONER (drawing, 7 min how-to), Makercafe München (creator in the Commons test).
+- **Frame rule:** `python -m tools.bench_frames`: one frame every 2 s from 0 s, at most 10 per clip spread evenly,
+  full size, no randomness. Expected about 50 frames (10, 10, 10, 6, 10, 4).
+- **After picking:** drop by hand only frames where no part is visible, and list each dropped frame here. Then label
+  on full-size frames with no model drafts (D40), Bank checks, lock. Nothing is scored before the lock.
+- **Known limits:** small (about 50 frames, noise roughly ±5 points), many LED plus Arduino scenes (easier for
+  LEDs and boards), one portrait clip, one 360p clip. A later v2 adds creators if more turn up.
+- **This file is a test set:** these videos and frames are never used for training (D25).
+
 ### K-29 Interim bench-frame score (D57; guess held)
 - **Rule (written 2026-12-18 before scoring):** only key frames of the 9 videos whose parts include a breadboard.
   Score once each: YOLOE epoch 0 (P-36 best), commons_s epoch 15 (P-33 best), pilot_all epoch 10 (reference).

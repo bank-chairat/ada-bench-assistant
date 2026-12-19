@@ -14,13 +14,16 @@ import os
 import cv2
 
 TEST_LIST = "experiments/part2_test_set/videos.csv"
+BENCH_LIST = "experiments/bench_test_v1/sources.csv"  # K-30 bench test, never training
 
 
-def test_videos(path=TEST_LIST):
-    if not os.path.exists(path):
-        return set()
-    with open(path, encoding="utf-8") as fh:
-        return {os.path.basename(r["file"]) for r in csv.DictReader(fh)}
+def test_videos(paths=(TEST_LIST, BENCH_LIST)):
+    names = set()
+    for path in paths:
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as fh:
+                names |= {os.path.basename(r["file"]) for r in csv.DictReader(fh)}
+    return names
 
 
 def main():
