@@ -27,10 +27,13 @@ class TestParse(unittest.TestCase):
         self.assertIsNone(parse("can't tell", "board/module"))
         self.assertIsNone(parse("sensor, display or driver module", "board/module"))   # means no exact name
         self.assertIsNone(parse("another Arduino board", "board/module"))     # a look-alike, not an Uno (P-43)
-        self.assertEqual(parse("Raspberry Pi", "board/module"), "Raspberry Pi")
+        self.assertIsNone(parse("Raspberry Pi", "board/module"))     # on the list, but not a name Ada says (P-43)
+        self.assertIsNone(parse("Arduino Nano", "board/module"))     # right 1 time in 8 in P-43
+        self.assertIsNone(parse("ESP32 board", "board/module"))
         self.assertIsNone(parse("Arduino Leonardo", "board/module"))           # not on the list
         self.assertIsNone(parse("555 timer", "board/module"))                  # on another kind's list
-        self.assertEqual(parse("555 timer", "chip"), "555 timer")
+        self.assertIsNone(parse("555 timer", "chip"))                # wrong 2 times in 2 in P-43
+        self.assertEqual(parse("ATmega328P", "chip"), "ATmega328P")
 
 
 class TestCrop(unittest.TestCase):

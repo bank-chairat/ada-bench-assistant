@@ -40,8 +40,8 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--rag", action="store_true", help="answer part questions from notes with a local model (D58, D59)")
     p.add_argument("--llm", default="qwen3.5:4b", help="Ollama model that writes answers (D59)")
     p.add_argument("--embed", default="nomic-embed-text", help="Ollama embedding model (D59)")
-    p.add_argument("--look", action="store_true", help="with --rag: look at a board or chip to name it before searching "
-                   "(off by default: P-42 named 14%% of non-Uno boards 'Arduino Uno')")
+    p.add_argument("--no-look", action="store_true", help="with --rag: don't look at a board or chip to name it before "
+                   "searching (P-43: on by default; it only ever says Arduino Uno or ATmega328P)")
     p.add_argument("--port", type=int, default=8765)
     p.add_argument("--log", default=None, help="log file (default: data/logs/run_<time>.jsonl)")
     p.add_argument("--exit-at-end", action="store_true", help="quit when the video ends")
@@ -69,7 +69,7 @@ def main(argv=None) -> None:
         print("Loading the knowledge base (first run embeds the notes; needs Ollama running)...")
         kb = KnowledgeBase(OllamaEmbedder(args.embed), cache_path="data/kb_cache.json")
         writer = OllamaWriter(args.llm)
-        if args.look:
+        if not args.no_look:
             from ada.identifier import Identifier, OllamaVision
             identifier = Identifier(OllamaVision(args.llm))
         print(f"Knowledge base: {len(kb.chunks)} chunks; answers by {args.llm}")

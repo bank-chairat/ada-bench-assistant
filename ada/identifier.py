@@ -26,7 +26,10 @@ CHOICES = {
                      "Raspberry Pi", "sensor, display or driver module", "shield or other board"],
     "chip": ["555 timer", "ATmega328P", "another chip"],
 }
-NO_NAME = {"another Arduino board", "sensor, display or driver module", "shield or other board", "another chip"}
+# Names Ada may say. P-43: "Arduino Uno" held (5/5 Unos, 0 of 113 other boards), but "Arduino Nano" was right 1 time in
+# 8, "ESP32 board" 0 in 4 (ESP8266 modules and others) and "555 timer" 0 in 2 (28-pin chips). Those stay on the list,
+# so look-alikes have somewhere to go, but choosing them gives no name. ATmega328P was right 14 times in P-42.
+NAMED = {"Arduino Uno", "ATmega328P"}
 HINTS = {
     "board/module": ("another Arduino board means an Arduino that is not an Uno, Nano or Mega, such as a Duemilanove, "
                      "Leonardo, Micro or Pro Mini. Pick Arduino Uno only if UNO is printed on it or you are sure."),
@@ -67,7 +70,7 @@ def parse(reply: str, kind: str) -> str | None:
     text = reply.strip().lower().strip(" .-*\"'")
     for name in sorted(CHOICES[kind], key=len, reverse=True):     # longest first: "Arduino Uno" before "Arduino"
         if re.search(rf"\b{re.escape(name.lower())}\b", text):
-            return None if name in NO_NAME else name
+            return name if name in NAMED else None
     return None
 
 

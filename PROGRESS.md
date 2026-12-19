@@ -880,6 +880,24 @@ predictions-first style from the XOR / carry-chain projects.
 - **Prediction (a guess):** Unos named "Arduino Uno" at least 75% (some will drop to "can't tell" with the stricter
   prompt); other boards named "Arduino Uno" at most 10%; mean look time at most 8 s.
 - **Pass rule:** the same as P-42. If both name rates hold, the look goes back on by default; otherwise it stays off.
+- **Not blind (2026-12-19):** looks.csv arrived in the same message as the sheets, so the names were seen while
+  judging. To limit that, only crops whose board is clear from the picture alone are counted: 5 with UNO readable,
+  14 Uno-shaped with the model unreadable (left out), 4 other Arduinos (2 Duemilanove, a Leonardo, a Diecimila-like),
+  and 109 crops that are not Uno-shaped at all (modules, perfboards, LCDs, shields, parts of boards). 18 chips.
+- **Result (scored in `experiments/p43_look/`):** by the pass rule as written → HELD.
+  - Unos named "Arduino Uno": **5/5** (P-42: 44/44). Other boards named "Arduino Uno": **0 of 113** (P-42: 7 of 50).
+    The look-alikes went where the new list sent them: the Leonardo and a Duemilanove were answered as themselves
+    (off the list, so no name), others as "another Arduino board" or "can't tell".
+  - Of the 14 Uno-shaped boards: 7 "Arduino Uno", 4 "Arduino Nano", 3 no name.
+  - Look time: mean 3.7 s, max 6.1 s (guess: at most 8 s).
+- **What the rule did not cover:** the other names are wrong most of the time. "Arduino Nano" was right 1 time in 8
+  (four Uno-shaped boards, a Duemilanove and a Mega-like board were called Nano), "ESP32 board" 0 in 4 (two ESP8266
+  modules, a purple board, an XBee adapter) and "555 timer" 0 in 2 (both 28-pin chips). Saying those would put a
+  wrong sentence at the top of an answer.
+- **Change after the result:** only "Arduino Uno" and "ATmega328P" (14 right in P-42, none judged wrong) are names
+  Ada says. The other choices stay on the list, so look-alikes have somewhere to go, but choosing them gives no name.
+  This only removes names, so it cannot add a wrong one. With that, the look is on by default again; `ada.run --rag
+  --no-look` turns it off. Only 5 clear Unos were in this run, so the Uno rate rests mostly on P-42's 44.
 
 ### P-42 Does a look at the picture name boards and chips correctly? (written 2026-12-19, before the run)
 - **Where it came from:** in the live view "what does A1 do?" got the generic module note for an Arduino Uno. The

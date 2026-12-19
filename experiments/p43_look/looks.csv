@@ -1,0 +1,151 @@
+n,picture,kind,conf,name,reply,seconds
+1,data/commons2/train/images/c0000.jpg,board/module,0.68,,can't tell,3.0
+2,data/commons2/train/images/c0000.jpg,chip,0.61,,can't tell,2.3
+3,data/commons2/train/images/c0005.jpg,board/module,0.81,,can't tell,5.2
+4,data/commons2/train/images/c0005.jpg,board/module,0.57,,can't tell,2.7
+5,data/commons2/train/images/c0006.jpg,board/module,0.6,,can't tell,3.1
+6,data/commons2/train/images/c0009.jpg,board/module,0.8,Arduino Nano,Arduino Nano,3.9
+7,data/commons2/train/images/c0013.jpg,board/module,0.69,,"sensor, display or driver module",3.7
+8,data/commons2/train/images/c0013.jpg,board/module,0.44,,"sensor, display or driver module",4.6
+9,data/commons2/train/images/c0020.jpg,board/module,0.81,,"sensor, display or driver module",4.5
+10,data/commons2/train/images/c0020.jpg,board/module,0.62,,can't tell,2.6
+11,data/commons2/train/images/c0021.jpg,board/module,0.82,,can't tell,2.6
+12,data/commons2/train/images/c0021.jpg,board/module,0.54,,can't tell,2.7
+13,data/commons2/train/images/c0021.jpg,board/module,0.45,,can't tell,2.8
+14,data/commons2/train/images/c0022.jpg,board/module,0.85,,another Arduino board,5.2
+15,data/commons2/train/images/c0023.jpg,board/module,0.44,,shield or other board,3.6
+16,data/commons2/train/images/c0024.jpg,board/module,0.56,,can't tell,2.7
+17,data/commons2/train/images/c0027.jpg,board/module,0.82,ESP32 board,ESP32 board,2.7
+18,data/commons2/train/images/c0027.jpg,board/module,0.77,,can't tell,4.5
+19,data/commons2/train/images/c0030.jpg,board/module,0.6,ESP32 board,ESP32 board,2.6
+20,data/commons2/train/images/c0033.jpg,board/module,0.87,,can't tell,3.5
+21,data/commons2/train/images/c0040.jpg,board/module,0.69,,can't tell,3.1
+22,data/commons2/train/images/c0045.jpg,board/module,0.87,,Arduino Duemilanove,4.7
+23,data/commons2/train/images/c0045.jpg,board/module,0.86,,another Arduino board,3.9
+24,data/commons2/train/images/c0045.jpg,chip,0.51,ATmega328P,ATmega328P,2.6
+25,data/commons2/train/images/c0049.jpg,board/module,0.89,Arduino Uno,Arduino Uno,3.8
+26,data/commons2/train/images/c0051.jpg,board/module,0.42,,can't tell,3.2
+27,data/commons2/train/images/c0052.jpg,board/module,0.88,,"sensor, display or driver module",3.6
+28,data/commons2/train/images/c0054.jpg,board/module,0.93,Arduino Uno,Arduino Uno,4.7
+29,data/commons2/train/images/c0055.jpg,board/module,0.89,,another Arduino board,2.6
+30,data/commons2/train/images/c0055.jpg,board/module,0.88,Arduino Uno,Arduino Uno,4.4
+31,data/commons2/train/images/c0055.jpg,board/module,0.81,,can't tell,2.7
+32,data/commons2/train/images/c0056.jpg,board/module,0.9,Arduino Uno,Arduino Uno,4.7
+33,data/commons2/train/images/c0057.jpg,board/module,0.74,,can't tell,4.8
+34,data/commons2/train/images/c0061.jpg,board/module,0.85,,can't tell,2.8
+35,data/commons2/train/images/c0061.jpg,board/module,0.73,Arduino Uno,Arduino Uno,4.8
+36,data/commons2/train/images/c0061.jpg,board/module,0.53,,can't tell,2.7
+37,data/commons2/train/images/c0063.jpg,board/module,0.89,Arduino Uno,Arduino Uno,3.4
+38,data/commons2/train/images/c0064.jpg,board/module,0.68,ESP32 board,ESP32 board,3.3
+39,data/commons2/train/images/c0065.jpg,board/module,0.91,,can't tell,3.9
+40,data/commons2/train/images/c0065.jpg,chip,0.43,ATmega328P,ATmega328P,2.5
+41,data/commons2/train/images/c0066.jpg,board/module,0.91,,can't tell,4.3
+42,data/commons2/train/images/c0068.jpg,board/module,0.86,Arduino Nano,Arduino Nano,3.2
+43,data/commons2/train/images/c0069.jpg,board/module,0.91,Arduino Uno,Arduino Uno,4.0
+44,data/commons2/train/images/c0070.jpg,board/module,0.89,Arduino Uno,Arduino Uno,4.7
+45,data/commons2/train/images/c0073.jpg,board/module,0.88,Arduino Uno,Arduino Uno,3.1
+46,data/commons2/train/images/c0075.jpg,board/module,0.82,,"sensor, display or driver module",3.2
+47,data/commons2/train/images/c0077.jpg,board/module,0.77,,"sensor, display or driver module",3.0
+48,data/commons2/train/images/c0077.jpg,board/module,0.72,,can't tell,3.4
+49,data/commons2/train/images/c0078.jpg,board/module,0.76,,"sensor, display or driver module",3.7
+50,data/commons2/train/images/c0078.jpg,board/module,0.49,,can't tell,4.2
+51,data/commons2/train/images/c0078.jpg,board/module,0.45,,can't tell,3.5
+52,data/commons2/train/images/c0084.jpg,board/module,0.93,,can't tell,4.0
+53,data/commons2/train/images/c0088.jpg,board/module,0.79,,can't tell,4.8
+54,data/commons2/train/images/c0089.jpg,board/module,0.61,,can't tell,3.2
+55,data/commons2/train/images/c0091.jpg,board/module,0.85,,can't tell,3.4
+56,data/commons2/train/images/c0091.jpg,chip,0.55,,another chip,2.2
+57,data/commons2/train/images/c0093.jpg,board/module,0.46,,can't tell,3.3
+58,data/commons2/train/images/c0094.jpg,board/module,0.71,,can't tell,3.6
+59,data/commons2/train/images/c0094.jpg,board/module,0.5,,can't tell,3.9
+60,data/commons2/train/images/c0095.jpg,board/module,0.83,,can't tell,4.2
+61,data/commons2/train/images/c0095.jpg,chip,0.68,,another chip,2.2
+62,data/commons2/train/images/c0100.jpg,board/module,0.68,,can't tell,4.3
+63,data/commons2/train/images/c0105.jpg,board/module,0.89,,"sensor, display or driver module",4.5
+64,data/commons2/train/images/c0106.jpg,board/module,0.53,,can't tell,4.1
+65,data/commons2/train/images/c0107.jpg,board/module,0.74,,can't tell,4.4
+66,data/commons2/train/images/c0107.jpg,board/module,0.48,,can't tell,5.0
+67,data/commons2/train/images/c0108.jpg,board/module,0.58,,can't tell,4.0
+68,data/commons2/train/images/c0110.jpg,board/module,0.84,,can't tell,5.3
+69,data/commons2/train/images/c0110.jpg,chip,0.73,,can't tell,2.2
+70,data/commons2/train/images/c0110.jpg,board/module,0.65,,can't tell,4.7
+71,data/commons2/train/images/c0110.jpg,board/module,0.54,,can't tell,2.8
+72,data/commons2/train/images/c0110.jpg,board/module,0.45,,can't tell,2.7
+73,data/commons2/train/images/c0111.jpg,board/module,0.72,,"sensor, display or driver module",4.4
+74,data/commons2/train/images/c0112.jpg,board/module,0.87,,can't tell,4.1
+75,data/commons2/train/images/c0113.jpg,board/module,0.85,,can't tell,4.5
+76,data/commons2/train/images/c0113.jpg,board/module,0.51,,can't tell,2.8
+77,data/commons2/train/images/c0115.jpg,board/module,0.86,,can't tell,4.8
+78,data/commons2/train/images/c0115.jpg,board/module,0.67,,can't tell,4.1
+79,data/commons2/train/images/c0116.jpg,board/module,0.85,,"sensor, display or driver module",5.1
+80,data/commons2/train/images/c0116.jpg,board/module,0.6,,can't tell,4.3
+81,data/commons2/train/images/c0117.jpg,chip,0.81,,another chip,2.1
+82,data/commons2/train/images/c0117.jpg,chip,0.79,,can't tell,2.3
+83,data/commons2/train/images/c0117.jpg,chip,0.77,,another chip,2.1
+84,data/commons2/train/images/c0117.jpg,chip,0.76,,another chip,2.3
+85,data/commons2/train/images/c0117.jpg,chip,0.75,,another chip,2.2
+86,data/commons2/train/images/c0117.jpg,chip,0.7,,can't tell,2.3
+87,data/commons2/train/images/c0117.jpg,chip,0.57,,can't tell,2.3
+88,data/commons2/train/images/c0117.jpg,chip,0.43,555 timer,555 timer,2.3
+89,data/commons2/train/images/c0117.jpg,chip,0.42,555 timer,555 timer,2.4
+90,data/commons2/train/images/c0118.jpg,board/module,0.64,,"sensor, display or driver module",4.3
+91,data/commons2/train/images/c0119.jpg,board/module,0.47,,"sensor, display or driver module",4.5
+92,data/commons2/train/images/c0128.jpg,board/module,0.84,,can't tell,4.2
+93,data/commons2/train/images/c0132.jpg,board/module,0.9,,can't tell,4.2
+94,data/commons2/train/images/c0132.jpg,board/module,0.63,,can't tell,3.4
+95,data/commons2/train/images/c0133.jpg,board/module,0.76,,can't tell,5.0
+96,data/commons2/train/images/c0167.jpg,board/module,0.73,,can't tell,4.7
+97,data/commons2/train/images/c0173.jpg,board/module,0.78,,can't tell,4.9
+98,data/commons2/train/images/c0173.jpg,board/module,0.6,,"sensor, display or driver module",3.2
+99,data/commons2/train/images/c0173.jpg,board/module,0.46,,can't tell,4.4
+100,data/commons2/train/images/c0178.jpg,board/module,0.68,,can't tell,4.7
+101,data/commons2/train/images/c0189.jpg,board/module,0.84,,Leonardo (PROG-),4.1
+102,data/commons2/train/images/c0194.jpg,board/module,0.8,,can't tell,4.4
+103,data/commons2/train/images/c0196.jpg,board/module,0.72,,can't tell,3.8
+104,data/commons2/train/images/c0197.jpg,board/module,0.81,Arduino Nano,Arduino Nano,4.2
+105,data/commons2/train/images/c0206.jpg,board/module,0.89,,can't tell,4.9
+106,data/commons2/train/images/c0206.jpg,chip,0.71,,can't tell,2.4
+107,data/commons2/train/images/c0211.jpg,board/module,0.87,,can't tell,6.1
+108,data/commons2/train/images/c0213.jpg,board/module,0.49,,can't tell,4.7
+109,data/commons2/train/images/c0218.jpg,board/module,0.69,,can't tell,4.4
+110,data/commons2/train/images/c0220.jpg,board/module,0.92,,Leonardo (Micro),4.8
+111,data/commons2/train/images/c0232.jpg,board/module,0.67,,"sensor, display or driver module",3.2
+112,data/commons2/train/images/c0232.jpg,board/module,0.62,Arduino Uno,Arduino Uno,3.6
+113,data/commons2/train/images/c0233.jpg,board/module,0.88,Arduino Nano,Arduino Nano,3.3
+114,data/commons2/train/images/c0246.jpg,board/module,0.87,Arduino Nano,Arduino Nano,5.3
+115,data/commons2/train/images/c0250.jpg,board/module,0.85,,can't tell,4.5
+116,data/commons2/train/images/c0268.jpg,board/module,0.49,,can't tell,3.4
+117,data/commons2/train/images/c0270.jpg,board/module,0.67,,can't tell,3.2
+118,data/commons2/train/images/c0270.jpg,board/module,0.54,,can't tell,3.1
+119,data/commons2/train/images/c0272.jpg,board/module,0.4,,can't tell,4.3
+120,data/commons2/train/images/c0274.jpg,board/module,0.74,Arduino Nano,Arduino Nano,3.2
+121,data/commons2/train/images/c0274.jpg,board/module,0.42,,can't tell,3.5
+122,data/commons2/train/images/c0275.jpg,board/module,0.85,Arduino Nano,Arduino Nano,4.3
+123,data/commons2/train/images/c0275.jpg,board/module,0.75,,"sensor, display or driver module",3.9
+124,data/commons2/train/images/c0302.jpg,board/module,0.82,,Arduino Duemilanove,5.6
+125,data/commons2/train/images/c0320.jpg,board/module,0.91,Arduino Uno,Arduino Uno,4.7
+126,data/commons2/train/images/c0320.jpg,board/module,0.78,,"sensor, display or driver module",3.2
+127,data/commons2/train/images/c0321.jpg,board/module,0.61,Arduino Uno,Arduino Uno,4.3
+128,data/commons2/train/images/c0321.jpg,chip,0.43,ATmega328P,ATmega328P,2.7
+129,data/commons2/train/images/c0322.jpg,board/module,0.64,,"sensor, display or driver module",4.0
+130,data/commons2/train/images/c0322.jpg,board/module,0.55,,"sensor, display or driver module",3.1
+131,data/commons2/train/images/c0322.jpg,board/module,0.54,,"sensor, display or driver module",2.9
+132,data/commons2/train/images/c0323.jpg,board/module,0.81,,can't tell,3.4
+133,data/commons3/train/images/c0002.jpg,board/module,0.45,,can't tell,3.0
+134,data/commons3/train/images/c0003.jpg,board/module,0.65,,can't tell,3.7
+135,data/commons3/train/images/c0004.jpg,board/module,0.68,,can't tell,4.5
+136,data/commons3/train/images/c0016.jpg,board/module,0.86,Arduino Nano,Arduino Nano,4.0
+137,data/commons3/train/images/c0016.jpg,chip,0.54,,can't tell,2.4
+138,data/commons3/train/images/c0020.jpg,board/module,0.73,ESP32 board,ESP32 board,2.7
+139,data/commons3/train/images/c0020.jpg,board/module,0.7,,Xbee,2.7
+140,data/commons3/train/images/c0021.jpg,board/module,0.86,,ATMEGA168-20PU,4.6
+141,data/commons3/train/images/c0027.jpg,board/module,0.81,,can't tell,4.1
+142,data/commons3/train/images/c0029.jpg,board/module,0.88,,"sensor, display or driver module",4.1
+143,data/commons3/train/images/c0029.jpg,board/module,0.49,,"sensor, display or driver module",4.4
+144,data/commons3/train/images/c0037.jpg,board/module,0.89,,can't tell,4.5
+145,data/commons3/train/images/c0044.jpg,board/module,0.9,,can't tell,3.5
+146,data/commons3/train/images/c0044.jpg,board/module,0.62,,can't tell,2.6
+147,data/commons3/train/images/c0046.jpg,board/module,0.86,,can't tell,3.1
+148,data/commons3/train/images/c0065.jpg,board/module,0.81,,"sensor, display or driver module",3.6
+149,data/commons3/train/images/c0068.jpg,board/module,0.85,,can't tell,3.4
+150,data/commons3/train/images/c0069.jpg,board/module,0.8,,can't tell,3.5
