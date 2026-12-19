@@ -143,7 +143,9 @@ class QuestionLoop:
         prompt = rag_writer.build_prompt(asked, part_line, passages)
         t1 = time.monotonic()
         try:
-            raw = self.writer.write(prompt, on_text=self._drafter(qid))
+            wiring = rag_writer.is_wiring(text)
+            rec["wiring"] = wiring
+            raw = self.writer.write(prompt, on_text=self._drafter(qid), wiring=wiring)
         except Exception as e:
             rec["error"] = f"write: {e}"
             return dict(ans, text="The language model is offline (is Ollama running?)."), rec

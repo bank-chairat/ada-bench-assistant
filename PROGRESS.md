@@ -866,6 +866,23 @@ predictions-first style from the XOR / carry-chain projects.
 - **Guess:** boxes look calm at 0.4 without visibly lagging when the camera moves. Judged by Bank's eye on a
   non-test video (the bench test clips are not used for tuning).
 
+### P-45 Do wiring questions get every connection when they are allowed a few more lines? (written 2026-12-19, before the run)
+- **Where it came from:** P-44: "how do I wire a 16x2 LCD?" found the right note but the answer stopped after power and
+  contrast, because the prompt asks for one or two short sentences.
+- **Set (written and committed before the change):** `catalog/rag_questions_wiring.json`, 9 wiring questions (LCD,
+  I2C LCD, HC-SR04, relay, button, servo, potentiometer, LED, DHT11), sha256 starts f3cd2cdc82ce0152. Each lists two
+  or three connections that must all appear.
+- **Change:** a question with wire, wiring, connect, hook up or pinout in it is a wiring question. It gets one extra
+  instruction ("list every connection the passages give, which pin goes where, in up to five short lines, citing the
+  passages") and 220 tokens instead of 120. Every other question gets exactly the old prompt. In set 1 and the hard
+  set this applies to "how do I wire a 16x2 LCD?" and "how are the holes of a breadboard connected?".
+- **Runs:** qwen3.5:4b on the wiring set (once), set 1 and the hard set.
+- **Prediction (a guess):** wiring set at least 7/9 right, at most 1 wrong; set 1 plus hard set at least 42/43 right
+  with 0 wrong (the LCD question should now be right); the two wiring questions in the old sets may take longer, the
+  rest keep their time.
+- **Pass rule:** HELD if all hold. If the longer answers get refused by the checker (more numbers to back up), that is
+  reported, not fixed on these sets.
+
 ### K-35 Look in the background, and notes for six more common parts (written 2026-12-19, before the run)
 - **Background look:** when a board or chip is first tracked (detector at least 0.5 sure), Ada starts the look at
   once on its own thread, so the name is usually ready before anyone asks. A question about a part whose look is

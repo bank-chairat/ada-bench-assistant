@@ -244,5 +244,27 @@ class TestUnitSlips(unittest.TestCase):
         self.assertTrue(check("Keep it under 20 mA [1].", ["An LED takes about 0.02 A."])[0])
 
 
+class TestWiringQuestions(unittest.TestCase):
+    def test_which_questions_count_as_wiring(self):
+        from ada.rag_writer import is_wiring
+        for q in ("how do I wire a 16x2 LCD?", "how do I connect a servo?", "how do I hook up a relay"):
+            self.assertTrue(is_wiring(q), q)
+        for q in ("which leg of the LED is the anode?", "how do I control a servo?", "what does R2 do?"):
+            self.assertFalse(is_wiring(q), q)
+
+    def test_loop_passes_wiring_to_the_writer(self):
+        seen = []
+
+        class Spy(FakeWriter):
+            def write(self, prompt, on_text=None, wiring=False):
+                seen.append(wiring)
+                return super().write(prompt, on_text, wiring)
+        loop = QuestionLoop(SceneMemory(), FakeWebView(), FakeEventLog(), threaded=False,
+                            kb=KnowledgeBase(FakeEmbedder()), writer=Spy())
+        loop.ask("how do I wire a relay module?", 1.0)
+        loop.ask("what does a relay do?", 1.0)
+        self.assertEqual(seen, [True, False])
+
+
 if __name__ == "__main__":
     unittest.main()

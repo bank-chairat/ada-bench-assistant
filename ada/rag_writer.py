@@ -21,6 +21,18 @@ SYSTEM = ("You are Ada, a bench assistant for electronics. Answer the user's que
           "part is, start straight with the answer.")
 
 
+# P-45: "one or two short sentences" cut wiring answers off after power and contrast (P-44). Questions about how to
+# wire, connect or hook up a part get room for every connection; every other question stays short.
+WIRING = re.compile(r"\b(wire|wiring|wired|connect|connecting|connected|hook ?up|hooking up|pinout)\b", re.I)
+WIRING_EXTRA = (" This question asks how to wire something: list every connection the passages give (which pin goes "
+                "where), in up to five short lines, citing the passages.")
+WIRING_TOKENS = 220
+
+
+def is_wiring(question: str) -> bool:
+    return bool(WIRING.search(question))
+
+
 def cited_sources(answer: str, sources: list[str]) -> list[dict]:
     """Only the passages the answer cites, with their own numbers, so [3] in the text still means the third passage.
     A 'not sure' answer (or one the checker refused) cites nothing and gets no sources."""
@@ -44,12 +56,13 @@ class OllamaWriter:
     def __init__(self, model: str = "qwen3.5:4b", url: str = "http://127.0.0.1:11434", timeout: float = 120):
         self.model, self.url, self.timeout = model, url, timeout
 
-    def write(self, prompt: str, on_text=None) -> str:
+    def write(self, prompt: str, on_text=None, wiring: bool = False) -> str:
         """The whole answer. on_text(text_so_far) is called as words arrive (streaming), so the page can show a
         draft while the model is still writing; the checker still sees only the finished answer."""
         body = {"model": self.model, "stream": True, "think": False, "keep_alive": KEEP_ALIVE,
-                "options": {"temperature": 0.1, "num_ctx": 2048, "num_predict": MAX_TOKENS},
-                "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]}
+                "options": {"temperature": 0.1, "num_ctx": 2048, "num_predict": WIRING_TOKENS if wiring else MAX_TOKENS},
+                "messages": [{"role": "system", "content": SYSTEM + (WIRING_EXTRA if wiring else "")},
+                             {"role": "user", "content": prompt}]}
         req = urllib.request.Request(f"{self.url}/api/chat", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
         text = ""
@@ -84,7 +97,7 @@ def tidy(answer: str) -> str:
 class FakeWriter:
     """Answers with the first sentence of passage 1 and cites it (tests, and a no-model baseline)."""
 
-    def write(self, prompt: str, on_text=None) -> str:
+    def write(self, prompt: str, on_text=None, wiring: bool = False) -> str:
         m = re.search(r"^\[1\] (.+?[.!?])(\s|$)", prompt, re.M)
         return f"{m.group(1)} [1]" if m else "I'm not sure, my notes don't cover that."
 

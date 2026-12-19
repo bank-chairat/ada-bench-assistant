@@ -21,7 +21,7 @@ import time
 
 from ada import colour_code
 from ada.knowledge_base import KnowledgeBase, OllamaEmbedder
-from ada.rag_writer import OllamaWriter, build_prompt, check
+from ada.rag_writer import OllamaWriter, build_prompt, check, is_wiring
 
 QUESTIONS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "rag_questions.json")
 UNSURE = "I'm not sure"
@@ -97,7 +97,7 @@ def main():
         elif writer:
             passages = [c.text for _, c in hits]
             t = time.monotonic()
-            raw = writer.write(prompt_for(item, passages))
+            raw = writer.write(prompt_for(item, passages), wiring=is_wiring(item["q"]))   # as the app does (P-45)
             write_s.append(time.monotonic() - t)
             verdict, why = judge(item, raw, passages)
             counts[verdict] += 1
