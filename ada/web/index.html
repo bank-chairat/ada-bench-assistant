@@ -154,7 +154,7 @@
     </div>
     <div class="parts-head"><h2>Parts on screen</h2><span>Click one, or press its number, to ask about it</span></div>
     <div id="scene"><span class="empty">No parts yet</span></div>
-    <p class="keys">Keys: <kbd>Space</kbd> pause or play, <kbd>R</kbd> play again, <kbd>C</kbd> clear the chat, <kbd>1</kbd> to <kbd>9</kbd> ask about a part,
+    <p class="keys">Keys: <kbd>Space</kbd> pause or play, <kbd>R</kbd> play again, <kbd>C</kbd> clear the chat, a part's number (<kbd>2</kbd>, or <kbd>1</kbd><kbd>2</kbd> quickly for 12) asks about it,
       <kbd>/</kbd> type a question, <kbd>Esc</kbd> leave the box.
       In the box, <kbd>/2</kbd> then <kbd>Space</kbd> types part 2's name, and <kbd>/c</kbd> then <kbd>Enter</kbd> clears the chat.</p>
   </div>
@@ -278,7 +278,7 @@
         const pct = document.createElement("span"); pct.className = "pct"; pct.textContent = `${Math.round(tr.conf * 100)}%`;
         chip.append(b, document.createTextNode(kind), pct);
         const n = numberOf.get(tr.tag);
-        if (n <= 9) { const k = document.createElement("kbd"); k.textContent = n; chip.appendChild(k); }
+        { const k = document.createElement("kbd"); k.textContent = n; chip.appendChild(k); }
         chip.title = "Ask what it does";
         chip.dataset.n = n;
         chip.onclick = () => askAbout(tr.tag);
@@ -297,6 +297,12 @@
     const tag = tagOf(Number(m[2])); if (!tag) return;
     askBox.value = v.slice(0, m.index) + m[1] + tag + " ";
   });
+  let digits = "", digitTimer = null;
+  function pickDigits() {
+    const chip = scene.querySelector(`.chip[data-n="${Number(digits)}"]`);
+    digits = "";
+    if (chip) chip.click();
+  }
   function askAbout(tag) { askBox.value = `what does ${tag} do?`; askBox.focus(); }
   // Keys for quick control. Ignored while typing, except Esc, which leaves the box.
   document.addEventListener("keydown", (e) => {
@@ -307,9 +313,14 @@
     else if (e.key === "r" || e.key === "R") { document.getElementById("again").click(); }
     else if ((e.key === "c" || e.key === "C") && ws && ws.readyState === 1) { ws.send(JSON.stringify({ cmd: "clear" })); }
     else if (e.key === "/") { e.preventDefault(); askBox.focus(); }
-    else if (/^[1-9]$/.test(e.key)) {
-      const chip = scene.querySelector(`.chip[data-n="${e.key}"]`);
-      if (chip) { e.preventDefault(); chip.click(); }
+    else if (/^[0-9]$/.test(e.key)) {
+      // Two digits typed quickly make one number (1 then 2 = 12). We only wait for a second digit
+      // when a two digit part exists that starts with this one, so 1 to 9 stay instant otherwise.
+      e.preventDefault();
+      digits += e.key; clearTimeout(digitTimer);
+      const n = Number(digits);
+      const longer = [...numberOf.values()].some(k => k >= 10 && String(k).startsWith(digits) && k !== n);
+      if (longer && digits.length < 2) { digitTimer = setTimeout(pickDigits, 600); } else pickDigits();
     }
   });
   // A focused button would also act on Space by itself; stop that so Space always means pause or play, once.
