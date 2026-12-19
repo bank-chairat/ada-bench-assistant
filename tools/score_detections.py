@@ -11,6 +11,8 @@ Inputs
   --commons-test data/commons/test   optional: the locked Commons test split (D55). Only pictures listed in its
                                      checked.txt count; labels are in our kind numbers (catalog/kinds_model.json).
                                      Score it only at milestones.
+  --bench-test data/bench_v1         optional: the locked bench test (D57, K-30), same folder layout; prints a
+                                     line per clip too. Score it only at milestones.
 Outputs
   experiments/part3_detector/scores_<run>.json   all counts
   data/score_vis/<source>/<time>.jpg            a few frames with boxes drawn
@@ -214,6 +216,11 @@ def kinds_labels(image_path, kinds, w, h):
     return parts
 
 
+def clip_of(path):
+    """Bench test frame name -> clip: b02_hastings_irbeam_014.00.jpg -> b02_hastings_irbeam."""
+    return os.path.basename(path).rsplit("_", 1)[0]
+
+
 def checked_images(folder):
     """Pictures of a Commons split that passed review (checked.txt), as image paths."""
     with open(os.path.join(folder, "checked.txt"), encoding="utf-8") as fh:
@@ -256,6 +263,7 @@ def main():
     ap.add_argument("--bench-frames", action="store_true",
                     help="D57 interim: score only key frames that contain a breadboard (bench work)")
     ap.add_argument("--commons-test", default="", help="locked Commons test folder (D55); milestones only")
+    ap.add_argument("--bench-test", default="", help="locked bench test folder (D57, K-30); milestones only")
     args = ap.parse_args()
     if not os.path.abspath(args.weights).startswith(os.path.abspath("runs") + os.sep):
         raise SystemExit("D21: only our own weights from runs/ are loaded.")
@@ -344,21 +352,35 @@ def main():
             drawn += 1
     results["electrocom61_test"] = ec
 
-    cm = {}
-    if args.commons_test:
-        kind_names = json.load(open(os.path.join(CATALOG, "kinds_model.json"), encoding="utf-8"))["classes"]
-        drawn = 0
-        for path in checked_images(args.commons_test):
+    kind_names = json.load(open(os.path.join(CATALOG, "kinds_model.json"), encoding="utf-8"))["classes"]
+
+    def score_folder(folder, vis_name, per_clip=None):
+        """A checked folder (images/, labels/ in our kind numbers, checked.txt): Commons test or bench test."""
+        total, drawn = {}, 0
+        for path in checked_images(folder):
             img = cv2.imread(path)
             if img is None:
                 continue
             h, w = img.shape[:2]
             parts, preds = envelope(kinds_labels(path, kind_names, w, h), predict(path), args.min_px, kinds)
-            add(cm, score_frame(parts, preds, h * w))
+            fr = score_frame(parts, preds, h * w)
+            add(total, fr)
+            if per_clip is not None:
+                add(per_clip.setdefault(clip_of(path), {}), fr)
             if drawn < args.draw:
-                draw(path, parts, preds, os.path.join("data/score_vis" + (f"_{args.tag}" if args.tag else ""), "commons_test", os.path.basename(path)))
+                draw(path, parts, preds, os.path.join("data/score_vis" + (f"_{args.tag}" if args.tag else ""), vis_name, os.path.basename(path)))
                 drawn += 1
+        return total
+
+    cm = {}
+    if args.commons_test:
+        cm = score_folder(args.commons_test, "commons_test")
         results["commons_test"] = cm
+    bt, bt_clips = {}, {}
+    if args.bench_test:
+        bt = score_folder(args.bench_test, "bench_test", bt_clips)
+        results["bench_test"] = bt
+        results["bench_test_clips"] = bt_clips
 
     run = os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(args.weights))))
     tag = f"_{args.tag}" if args.tag else ""
@@ -380,6 +402,10 @@ def main():
     print(line("All 9 videos" + (" (bench frames only, D57)" if args.bench_frames else ""), results["videos_all"]))
     if args.commons_test:
         print(line("Commons test (locked)", cm))
+    if args.bench_test:
+        print(line("Bench test v1 (locked, D57)", bt))
+        for clip, t in sorted(bt_clips.items()):
+            print(line(f"  {clip}", t))
     for tname, t in sorted(results["by_type"].items()):
         print(line(f"  type: {tname}", t))
     for vid, t in sorted(results["sources"].items()):

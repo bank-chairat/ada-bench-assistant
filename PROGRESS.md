@@ -874,6 +874,21 @@ predictions-first style from the XOR / carry-chain projects.
 - **Known limits:** small (about 50 frames, noise roughly ±5 points), many LED plus Arduino scenes (easier for
   LEDs and boards), one portrait clip, one 360p clip. A later v2 adds creators if more turn up.
 - **This file is a test set:** these videos and frames are never used for training (D25).
+- **Picking result (2026-12-18):** b01 10, b02 10, b03 10, b04 6, b05 4, b06 4 frames. b05 gave 4, not 10: OpenCV
+  could not seek to 6 of the 10 times in that webm (14, 40, 78, 92, 104, 118 s) and the picker skipped them. Not
+  re-picked: the b05 camera never moves, so the missing frames would repeat the same scene.
+- **Dropped by hand (no part visible):** b03_candiotti_telepass_000.00 (black frame), b03_candiotti_telepass_018.00
+  (blurry toy car on the desk).
+- **Answer key:** 42 frames, 667 scored parts plus hidden (ignore) boxes, drawn by Claude on full-size frames with no
+  model drafts (bench_fixes_01 to 03). Parts per clip: b01 133, b02 332, b03 41, b04 45, b05 56, b06 60. b02 holds
+  half the parts (two dense kit boards), so per-clip lines are printed too. Hidden: banana posts (b01), blurry
+  clusters and a printed kit photo (b02), a video inset of the LCD (b03), an out-of-focus frame except its lit LED
+  (b04), the RCA jack (b05). Mappings follow ElectroCom61: LCD and sonar = board/module, servo = motor, perfboard =
+  board/module. Waiting for Bank's check before lock.
+- **Guess (written 2026-12-18 before any score):** `--bench-test data/bench_v1`, scored once each: YOLOE epoch 0,
+  commons_s epoch 15, pilot_all epoch 10. Named right between 8% and 20% for all three (clear desk scenes help, but
+  b02's many small kit parts pull it down); the three within ±5 points of each other (small set, noise about ±5).
+  b01 and b04 (big LEDs on a plain breadboard) score higher than b02 for every model.
 
 ### K-29 Interim bench-frame score (D57; guess held)
 - **Rule (written 2026-12-18 before scoring):** only key frames of the 9 videos whose parts include a breadboard.

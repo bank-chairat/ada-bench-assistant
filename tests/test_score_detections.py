@@ -110,6 +110,12 @@ class TestCommonsTest(unittest.TestCase):
             self.assertEqual(parts[1]["kind"], "ignore")
 
 
+class TestClipOf(unittest.TestCase):
+    def test_clip_name(self):
+        from tools.score_detections import clip_of
+        self.assertEqual(clip_of("data/bench_v1/images/b02_hastings_irbeam_014.00.jpg"), "b02_hastings_irbeam")
+
+
 class TestBenchFrames(unittest.TestCase):
     def test_rule(self):
         from tools.score_detections import is_bench_frame
