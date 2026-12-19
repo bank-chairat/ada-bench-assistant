@@ -44,24 +44,44 @@
   #stats { font-variant-numeric: tabular-nums; }
 
   /* layout */
-  main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; padding: 16px; height: 100vh; }
-  .left { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
-  /* the video takes all the height the controls and parts leave */
-  #video { flex: 1 1 auto; min-height: 240px; background: #111; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-  #video img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  /* three columns: parts | video | chat. The video's size depends only on the window, never on how many parts there are.
+     Either side panel can be closed; its column then folds to nothing and the video grows into the space. */
+  :root { --parts-w: clamp(190px, 16vw, 240px); --chat-w: clamp(310px, 26vw, 380px); }
+  main { display: grid; grid-template-columns: var(--parts-w) minmax(0, 1fr) var(--chat-w); gap: 16px; padding: 16px; height: 100vh; }
+  body.no-parts main { grid-template-columns: 0 minmax(0, 1fr) var(--chat-w); }
+  body.no-chat main { grid-template-columns: var(--parts-w) minmax(0, 1fr) 0; }
+  body.no-parts.no-chat main { grid-template-columns: 0 minmax(0, 1fr) 0; }
+  body.no-parts .partscard, body.no-chat .chatcard { display: none; }
+  .partscard { grid-column: 1; grid-row: 1; } .center { grid-column: 2; grid-row: 1; } .chatcard { grid-column: 3; grid-row: 1; }
+  body.no-parts main { column-gap: 0; } body.no-parts .center { margin-right: 16px; }
+  body.no-chat main { column-gap: 0; } body.no-chat .center { margin-left: 16px; }
+  body.no-parts.no-chat .center { margin: 0; }
+  .center { display: flex; flex-direction: column; gap: 12px; min-height: 0; min-width: 0; }
+  #video { flex: 1 1 auto; min-height: 240px; background: transparent; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  #video img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; border-radius: 12px; }
   #video .waiting { color: var(--muted); }
   .controls { display: flex; align-items: center; gap: 8px; }
-  .controls #state { margin-left: auto; color: var(--muted); font-size: var(--t-small); }
+  .controls #state { margin-left: auto; margin-right: 4px; color: var(--muted); font-size: var(--t-small); }
+  .btn.toggle { color: var(--muted); }
+  .btn.toggle[aria-pressed="true"] { color: var(--text); background: var(--soft); }
+  .iconbtn { width: 40px; height: 40px; border: 0; background: none; border-radius: 8px; color: var(--muted); cursor: pointer;
+             display: flex; align-items: center; justify-content: center; flex: none; }
+  .iconbtn:hover { color: var(--text); background: var(--soft); }
   .controls details.more summary { color: var(--muted); }
   kbd { font: inherit; font-size: var(--t-small); color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; line-height: 1.5; }
   #scene .chip kbd { margin-left: 8px; }
-  .parts-head { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 0; }
-  .parts-head h2 { font-size: var(--t-h2); font-weight: 400; margin: 0; letter-spacing: -0.01em; }
-  .parts-head span { color: var(--muted); font-size: var(--t-small); }
-  /* one row per kind; the list scrolls if a bench has very many parts */
-  #scene { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; max-height: 30vh; overflow-y: auto; flex: none; }
+  /* parts panel: one block per kind, the list scrolls inside the panel if a bench has very many parts */
+  .partscard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+  .cardhead { display: flex; align-items: center; padding: 8px 6px 8px 6px; border-bottom: 1px solid var(--line); }
+  .partsbar { flex: 1; display: flex; align-items: baseline; gap: 8px; border: 0; background: none; text-align: left; padding: 6px 10px; cursor: default; min-width: 0; }
+  .partsbar h2 { font-size: var(--t-h2); font-weight: 400; margin: 0; letter-spacing: -0.01em; white-space: nowrap; }
+  .partsbar .count { color: var(--muted); font-size: var(--t-small); }
+  .partsbar .chev { display: none; margin-left: auto; align-self: center; color: var(--muted); }
+  .partsbody { flex: 1; overflow-y: auto; padding: 12px 14px 14px; min-height: 0; }
+  .parthint { color: var(--muted); font-size: var(--t-small); margin: 0 0 12px; }
+  #scene { display: flex; flex-direction: column; gap: 14px; }
   #scene .group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  #scene .kind { color: var(--muted); font-size: var(--t-small); margin-right: 4px; }
+  #scene .kind { width: 100%; color: var(--muted); font-size: var(--t-small); }
   #scene .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 0 8px 0 14px; min-height: 40px; display: inline-flex; align-items: center; cursor: pointer; font-size: var(--t-body); }
   #scene .chip:hover { border-color: var(--ink); }
   #scene .chip b, #chat .tag { font-weight: 400; letter-spacing: 0.06em; }
@@ -71,11 +91,14 @@
 
   /* chat */
   .chatcard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; min-height: 0; }
-  .chathead { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 8px 18px; border-bottom: 1px solid var(--line); }
+  .chathead { display: flex; align-items: center; gap: 6px; padding: 8px 6px 8px 18px; border-bottom: 1px solid var(--line); }
+  .chathead h2 { margin-right: auto !important; }
   .chatcard h2 { font-size: var(--t-h2); margin: 0; font-weight: 400; letter-spacing: -0.01em; }
   #clearchat { min-height: 40px; color: var(--muted); }
   #clearchat:hover { color: var(--text); }
-  .askwrap { flex: 1; position: relative; display: flex; }
+  .askwrap { flex: 1; position: relative; display: flex; min-width: 0; }
+  #ask { min-width: 0; width: 100%; }
+  #send { flex: none; }
   .askwrap #ask { padding-right: 44px; }
   #askclear { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; background: none;
               border-radius: 8px; color: var(--muted); cursor: pointer; display: none; align-items: center; justify-content: center; }
@@ -119,17 +142,54 @@
   #send:hover { background: #3a3a3a; }
   #send .icon { width: 18px; height: 18px; stroke-width: 1.8; }
 
-  @media (max-width: 900px) { main { grid-template-columns: 1fr; height: auto; } #video { min-height: 0; aspect-ratio: 16 / 9; } .chatcard { min-height: 420px; } }
+  /* middle size: no room for both panels beside the video, so chat goes under the parts on the right */
+  @media (max-width: 1100px) and (min-width: 761px) {
+    main, body.no-parts main, body.no-chat main, body.no-parts.no-chat main { grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: auto minmax(0, 1fr); }
+    .center { grid-column: 1; grid-row: 1 / 3; }
+    .partscard { grid-column: 2; grid-row: 1; max-height: 40vh; }
+    .chatcard { grid-column: 2; grid-row: 2; }
+    body.no-parts .chatcard { grid-row: 1 / 3; }
+    body.no-chat .partscard { grid-row: 1 / 3; max-height: none; }
+    body.no-parts.no-chat main { grid-template-columns: minmax(0, 1fr) 0; }
+  }
+  /* phone: video on top, parts fold into a dropdown row, chat underneath; panels are not closed here, only folded */
+  @media (max-width: 760px) {
+    main, body.no-parts main, body.no-chat main, body.no-parts.no-chat main { display: flex; flex-direction: column; height: auto; padding: 10px; gap: 10px; }
+    .center { order: 1; } .partscard { order: 2; } .chatcard { order: 3; min-height: 70vh; }
+    body.no-parts .partscard, body.no-chat .chatcard { display: flex; }
+    #video { min-height: 0; aspect-ratio: 16 / 9; flex: none; }
+    .btn.toggle, #closeparts, #closechat, .controls kbd, #clearchat kbd { display: none; }
+    .controls { flex-wrap: wrap; }
+    .partsbar { cursor: pointer; }
+    .partsbar .chev { display: block; transition: transform .12s; }
+    .partscard.folded .partsbody { display: none; }
+    .partscard.folded .cardhead { border-bottom: 0; }
+    .partscard:not(.folded) .chev { transform: rotate(180deg); }
+  }
 </style>
 </head>
 <body>
 <main>
-  <div class="left">
+  <aside class="partscard" id="parts">
+    <div class="cardhead">
+      <button class="partsbar" id="partsbar" type="button" aria-expanded="true" aria-controls="partsbody">
+        <h2>Parts</h2><span class="count" id="partcount"></span>
+        <svg class="icon chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button class="iconbtn" id="closeparts" type="button" aria-label="Close parts" title="Close parts"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="partsbody" id="partsbody">
+      <p class="parthint">Click one, or press its number. Dashed means Ada is unsure.</p>
+      <div id="scene"><span class="empty">No parts yet</span></div>
+    </div>
+  </aside>
+  <div class="center">
     <div id="video"><span class="waiting">Waiting for video…</span></div>
     <div class="controls">
       <button class="btn" id="play"><span class="lbl">Pause</span><kbd>Space</kbd></button>
       <button class="btn" id="again">Play again<kbd>R</kbd></button>
       <span id="state">Connecting</span>
+      <button class="btn toggle" id="showparts" type="button" aria-pressed="true">Parts</button>
+      <button class="btn toggle" id="showchat" type="button" aria-pressed="true">Chat</button>
     <details class="more">
       <summary title="Details">•••</summary>
       <div class="panel">
@@ -142,11 +202,10 @@
       </div>
     </details>
     </div>
-    <div class="parts-head"><h2>Parts on screen</h2><span>Click one, or press its number. Dashed means Ada is unsure.</span></div>
-    <div id="scene"><span class="empty">No parts yet</span></div>
   </div>
-  <section class="chatcard">
-    <div class="chathead"><h2>Ask Ada</h2><button class="btn" id="clearchat" type="button">Clear chat<kbd>C</kbd></button></div>
+  <section class="chatcard" id="chatcard">
+    <div class="chathead"><h2>Ask Ada</h2><button class="btn" id="clearchat" type="button">Clear chat<kbd>C</kbd></button>
+      <button class="iconbtn" id="closechat" type="button" aria-label="Close chat" title="Close chat"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div id="chat"><p class="hint">Ask about the bench or a part, like<br>"What do you see?" or "What does D2 do?"</p></div>
     <form id="askform">
       <div class="askwrap"><input id="ask" autocomplete="off" placeholder="Ask a question…">
@@ -259,6 +318,7 @@
       for (const t of msg.tracks) if (!numberOf.has(t.tag)) {
         let n = 1; const used = new Set(numberOf.values()); while (used.has(n)) n++; numberOf.set(t.tag, n);
       }
+      document.getElementById("partcount").textContent = msg.tracks.length ? msg.tracks.length : "";
       const tracks = [...msg.tracks].sort((a, b) => numberOf.get(a.tag) - numberOf.get(b.tag));
       const groups = new Map();       // kind -> its tracks, kinds in order of their lowest number
       for (const tr of tracks) {
@@ -299,6 +359,28 @@
     const tag = tagOf(Number(m[2])); if (!tag) return;
     askBox.value = v.slice(0, m.index) + m[1] + tag + " ";
   });
+  // Side panels: open or closed, remembered in this browser if it allows. On a phone the parts panel folds instead.
+  const body = document.body, partsCard = document.getElementById("parts");
+  const phone = window.matchMedia("(max-width: 760px)");
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  function setPanel(which, open) {
+    body.classList.toggle("no-" + which, !open);
+    document.getElementById("show" + which).setAttribute("aria-pressed", open);
+    store.set("ada-" + which, open ? "open" : "closed");
+  }
+  setPanel("parts", store.get("ada-parts") !== "closed");
+  setPanel("chat", store.get("ada-chat") !== "closed");
+  for (const which of ["parts", "chat"]) {
+    document.getElementById("show" + which).onclick = () => setPanel(which, body.classList.contains("no-" + which));
+    document.getElementById("close" + which).onclick = () => setPanel(which, false);
+  }
+  partsCard.classList.add("folded");
+  document.getElementById("partsbar").onclick = () => {
+    if (!phone.matches) return;
+    const folded = partsCard.classList.toggle("folded");
+    document.getElementById("partsbar").setAttribute("aria-expanded", !folded);
+  };
   function clearChat() { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ cmd: "clear" })); }
   document.getElementById("clearchat").onclick = clearChat;
   const askWrap = askBox.parentElement;
