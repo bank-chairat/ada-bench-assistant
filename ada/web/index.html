@@ -156,7 +156,7 @@
     <div id="scene"><span class="empty">No parts yet</span></div>
     <p class="keys">Keys: <kbd>Space</kbd> pause or play, <kbd>R</kbd> play again, <kbd>C</kbd> clear the chat, a part's number (<kbd>2</kbd>, or <kbd>1</kbd><kbd>2</kbd> quickly for 12) asks about it,
       <kbd>/</kbd> type a question, <kbd>Esc</kbd> leave the box.
-      In the box, <kbd>/2</kbd> then <kbd>Space</kbd> types part 2's name, and <kbd>/c</kbd> then <kbd>Enter</kbd> clears the chat.</p>
+      In the box, <kbd>/2</kbd> then <kbd>Space</kbd> types part 2's name, and <kbd>/c</kbd> then <kbd>Space</kbd> or <kbd>Enter</kbd> clears the chat.</p>
   </div>
   <section class="chatcard">
     <h2>Ask Ada</h2>
@@ -292,7 +292,10 @@
   const tagOf = (n) => { for (const [tag, k] of numberOf) if (k === n) return tag; return null; };
   // In the box: "/2" then Space always becomes the part's name, e.g. "D1 ". (Pressing 2 on the video asks the full question.)
   askBox.addEventListener("input", () => {
-    const v = askBox.value, m = v.match(/(^|\s)\/(\d{1,2}) $/);
+    const v = askBox.value;
+    // "/c" then Space clears the chat and the box, like "/c" then Enter
+    if (/(^|\s)\/c(lear)? $/i.test(v)) { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ cmd: "clear" })); askBox.value = ""; return; }
+    const m = v.match(/(^|\s)\/(\d{1,2}) $/);
     if (!m) return;
     const tag = tagOf(Number(m[2])); if (!tag) return;
     askBox.value = v.slice(0, m.index) + m[1] + tag + " ";
