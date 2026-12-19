@@ -154,9 +154,9 @@
     </div>
     <div class="parts-head"><h2>Parts on screen</h2><span>Click one, or press its number, to ask about it</span></div>
     <div id="scene"><span class="empty">No parts yet</span></div>
-    <p class="keys">Keys: <kbd>Space</kbd> pause or play, <kbd>R</kbd> play again, <kbd>1</kbd> to <kbd>9</kbd> ask about a part,
+    <p class="keys">Keys: <kbd>Space</kbd> pause or play, <kbd>R</kbd> play again, <kbd>C</kbd> clear the chat, <kbd>1</kbd> to <kbd>9</kbd> ask about a part,
       <kbd>/</kbd> type a question, <kbd>Esc</kbd> leave the box.
-      In the box, <kbd>/2</kbd> then <kbd>Space</kbd> types part 2's name, and <kbd>/clear</kbd> then <kbd>Enter</kbd> empties the chat.</p>
+      In the box, <kbd>/2</kbd> then <kbd>Space</kbd> types part 2's name, and <kbd>/c</kbd> then <kbd>Enter</kbd> clears the chat.</p>
   </div>
   <section class="chatcard">
     <h2>Ask Ada</h2>
@@ -305,6 +305,7 @@
     if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === " ") { e.preventDefault(); playBtn.click(); }
     else if (e.key === "r" || e.key === "R") { document.getElementById("again").click(); }
+    else if ((e.key === "c" || e.key === "C") && ws && ws.readyState === 1) { ws.send(JSON.stringify({ cmd: "clear" })); }
     else if (e.key === "/") { e.preventDefault(); askBox.focus(); }
     else if (/^[1-9]$/.test(e.key)) {
       const chip = scene.querySelector(`.chip[data-n="${e.key}"]`);
@@ -363,7 +364,7 @@
     e.preventDefault();
     const text = askBox.value.trim();
     if (!text || !ws || ws.readyState !== 1) return;
-    if (text.toLowerCase() === "/clear") { ws.send(JSON.stringify({ cmd: "clear" })); askBox.value = ""; return; }
+    if (["/c", "/clear"].includes(text.toLowerCase())) { ws.send(JSON.stringify({ cmd: "clear" })); askBox.value = ""; return; }
     clearHint();
     const q = document.createElement("div"); q.className = "q"; q.textContent = text;
     chat.appendChild(q); pending.push(startThinking());
