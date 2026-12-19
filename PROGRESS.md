@@ -870,6 +870,12 @@ predictions-first style from the XOR / carry-chain projects.
   5 points, the noise on 42 frames).
 - **Pass rule:** ≥ 27.2% → HELD. Score the bench test once per checkpoint kept (milestone), plus the old 9 videos and
   ElectroCom61 as usual. Report per clip; a gain only on b01 does not count as broad.
+- **Change before training (2026-12-18, 23:50, before any score):** to run overnight, Claude reviewed round 2 fast and
+  kept only the 30 pictures whose parts could all be boxed from the sheets (c2fixes_01); 91 dropped, mostly for many
+  small parts. So this run is P-37a: 30 new checked pictures (not 150), repeat 5, on top of kinds_commons as
+  kinds_commons2. Prediction and pass rule unchanged (≥ 27.2%); with a fifth of the planned pictures a MISS is the
+  likelier outcome, and a gain under 5 points is inside the noise. Boxes were read from 520 px tiles, so they are a
+  few % loose; Bank glanced, full spot-check after the run.
 
 ### K-30 Bench test v1: sources and frame rule (D57; written 2026-12-18 before any frame was seen)
 - **Sources:** 6 Wikimedia Commons clips by 6 creators, listed with license and link in
