@@ -63,6 +63,14 @@ def smooth_box(old: Box, new: Box, alpha: float) -> Box:
     return Box(k(old.x, new.x), k(old.y, new.y), k(old.w, new.w), k(old.h, new.h))
 
 
+def smooth_box(old: Box, new: Box, alpha: float) -> Box:
+    """Move a shown box part of the way toward the new detection (alpha 1.0 = jump, 0.4 = calm). K-31."""
+    if alpha >= 1.0:
+        return new
+    k = lambda a, b: a + alpha * (b - a)
+    return Box(k(old.x, new.x), k(old.y, new.y), k(old.w, new.w), k(old.h, new.h))
+
+
 def box_iou(a: Box, b: Box) -> float:
     iw = max(0.0, min(a.x + a.w, b.x + b.w) - max(a.x, b.x))
     ih = max(0.0, min(a.y + a.h, b.y + b.h) - max(a.y, b.y))
