@@ -56,14 +56,6 @@ class FakeTracker(Tracker):
 
 
 def smooth_box(old: Box, new: Box, alpha: float) -> Box:
-    """Move a shown box part of the way toward the new detection (alpha 1.0 = jump, 0.4 = calm)."""
-    if alpha >= 1.0:
-        return new
-    k = lambda a, b: a + alpha * (b - a)
-    return Box(k(old.x, new.x), k(old.y, new.y), k(old.w, new.w), k(old.h, new.h))
-
-
-def smooth_box(old: Box, new: Box, alpha: float) -> Box:
     """Move a shown box part of the way toward the new detection (alpha 1.0 = jump, 0.4 = calm). K-31."""
     if alpha >= 1.0:
         return new
