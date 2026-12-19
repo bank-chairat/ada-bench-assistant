@@ -878,6 +878,18 @@ predictions-first style from the XOR / carry-chain projects.
   wrong at most 2; retrieval hit@3 at least 18/20.
 - **Pass rule:** HELD if right is at least 19 and wrong is at most 2. Refused and "not sure" on answerable questions
   count against "right" but not as wrong.
+- **Result (2026-12-19, Bank's M1, qwen3.5:4b, `data/rag_eval/p41_fresh.json`):** **23/24 right, 1 wrong, 0
+  refused** → HELD (rule: at least 19 right, at most 2 wrong). Retrieval hit@1 19/20, hit@3 20/20 (guess: hit@3 at
+  least 18). All 20 answerable questions right, including the colour code (by rule), the two-note resistor sum and
+  the tag question; 3 of the 4 questions the notes cannot answer got "I'm not sure". Mean writing time 5.6 s.
+- **Failure list (not fixed on this set):**
+  1. "which leg of a TIP31 is the base?": answered "The pin order differs between parts, so check the datasheet [1]."
+     That is true and safe, but it is not the required "I'm not sure" opening, so the locked rule counts it wrong.
+     Two ways to read it, both for a later set: the prompt could ask for the unsure opening whenever the answer is
+     only "check the datasheet", or the scorer could accept a cited "check the datasheet" as an unsure answer.
+- **What it means:** on questions nobody tuned on, the chat answered everything its notes cover, and its one miss was
+  a safe answer in the wrong form. The guess (19/24) was low. The limit now is the notes, not the model: 14 short
+  notes cover the common parts only, and anything outside them should get "I'm not sure".
 
 ### P-40 Colour codes by rule, and a checker that compares values with units (written 2026-12-19, before the run)
 - **Where it came from:** P-39: both models decoded colour bands wrongly (red red brown as "10 kΩ") and the checker
