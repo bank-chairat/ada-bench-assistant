@@ -41,7 +41,9 @@ def answer(question: str, res: Resolution, parts: list[Memory], frame_size: tupl
     ws = set(words(question))
     on_screen = [p for p in parts if now - p.last_seen <= on_screen_s]
     asks_what_does = bool(ws & {"does", "do", "used", "work", "works", "datasheet", "max", "maximum", "pin", "pins",
-                                "voltage", "current", "rating", "value"})
+                                "voltage", "current", "rating", "value", "how", "why", "which", "leg", "legs",
+                                "wire", "connect", "code", "color", "colour", "polarity", "resistor"} - {"many"}) \
+        and not ws & {"many", "count", "where", "see", "screen", "bench", "there", "list"}
 
     if res.tags:
         p = next(m for m in parts if m.tag == res.tags[0])
@@ -50,10 +52,11 @@ def answer(question: str, res: Resolution, parts: list[Memory], frame_size: tupl
         base = (f"{p.tag} looks like a {plural(p.kind, 1)} ({round(p.best_conf * 100)}% sure){place}"
                 + (f", last seen at {p.last_seen:.0f} s" if gone else "") + ".")
         if asks_what_does:
-            return {"text": base + " I have no notes on what it does yet (the knowledge base comes next).",
-                    "kind": "part", "tags": res.tags}
+            return {"text": base, "kind": "part", "tags": res.tags}
         return {"text": base, "kind": "scene", "tags": res.tags}
 
+    if res.kind and asks_what_does:
+        return {"text": "", "kind": "part", "tags": []}
     if res.kind:
         mine = [p for p in on_screen if p.kind == res.kind]
         if ws & {"many", "count", "number"}:
@@ -72,11 +75,15 @@ def answer(question: str, res: Resolution, parts: list[Memory], frame_size: tupl
         return {"text": f"I can see {len(mine)} {plural(res.kind, len(mine))}: {places}.", "kind": "scene",
                 "tags": [p.tag for p in mine]}
 
+    if asks_what_does:
+        return {"text": "", "kind": "part", "tags": []}
     if ws & {"what", "see", "bench", "screen", "there", "list", "parts"}:
         if not on_screen:
             return {"text": "I don't see any parts right now.", "kind": "scene", "tags": []}
         return {"text": f"I can see {say_parts(on_screen)}. {CAVEAT}", "kind": "scene",
                 "tags": [p.tag for p in on_screen]}
 
+    if asks_what_does:
+        return {"text": "", "kind": "part", "tags": []}
     return {"text": "I'm not sure what you mean. Try 'what do you see?', 'how many LEDs?', 'what is this?' "
                     "or a tag like 'what is U5?'.", "kind": "unsure", "tags": []}

@@ -34,7 +34,8 @@ FPS_WINDOW = 30  # frames used for the fps shown on the page
 class Assistant:
     def __init__(self, clock: Clock, source: VideoSource, preprocessor: Preprocessor,
                  detector: Detector, tracker: Tracker, overlay: Overlay, view,
-                 log: EventLog | FakeEventLog, jpeg_quality: int = 80, threaded_questions: bool = True) -> None:
+                 log: EventLog | FakeEventLog, jpeg_quality: int = 80, threaded_questions: bool = True,
+                 kb=None, writer=None) -> None:
         self.clock = clock
         self.source = source
         self.pre = preprocessor
@@ -45,7 +46,7 @@ class Assistant:
         self.log = log
         self.scene = SceneState()
         self.memory = SceneMemory()
-        self.questions = QuestionLoop(self.memory, view, log, threaded=threaded_questions)
+        self.questions = QuestionLoop(self.memory, view, log, threaded=threaded_questions, kb=kb, writer=writer)
         self.jpeg_quality = jpeg_quality
         self.mode = "manual"
         self.processed = 0

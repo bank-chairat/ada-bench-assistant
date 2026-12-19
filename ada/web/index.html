@@ -23,6 +23,7 @@
   #chat .q { color: #555; margin-top: 8px; }
   #chat .a { background: #eef3ff; border-radius: 6px; padding: 6px 8px; margin-top: 3px; }
   #askform { display: flex; gap: 6px; }
+  #chat .src { color: #777; font-size: 12px; margin-top: 4px; }
   #ask { flex: 1; font-size: 14px; padding: 6px 8px; }
   .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #c33; margin-right: 6px; }
   .dot.on { background: #2a2; }
@@ -94,6 +95,12 @@
       chat.innerHTML = ""; scene.innerHTML = "";
     } else if (msg.type === "answer") {
       const a = document.createElement("div"); a.className = "a"; a.textContent = msg.text;
+      if (msg.sources && msg.sources.length) {
+        const s = document.createElement("div"); s.className = "src";
+        s.textContent = "Sources (Ada's notes, not yet checked against datasheets): " +
+                        msg.sources.map(x => `[${x.n}] ${x.source}`).join("  ");
+        a.appendChild(s);
+      }
       chat.appendChild(a); chat.scrollTop = chat.scrollHeight;
     } else if (msg.type === "scene") {
       scene.innerHTML = "";

@@ -37,6 +37,9 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--overlay", choices=("grouped", "full"), default="grouped", help="grouped = D46; full = every label")
     p.add_argument("--tracker", choices=("iou", "fake"), default="iou", help="iou = D45 tracker; fake = M1 stand-in")
     p.add_argument("--smooth", type=float, default=0.4, help="box smoothing: 1.0 = raw boxes, lower = calmer (K-31)")
+    p.add_argument("--rag", action="store_true", help="answer part questions from notes with a local model (D58, D59)")
+    p.add_argument("--llm", default="qwen3.5:4b", help="Ollama model that writes answers (D59)")
+    p.add_argument("--embed", default="nomic-embed-text", help="Ollama embedding model (D59)")
     p.add_argument("--port", type=int, default=8765)
     p.add_argument("--log", default=None, help="log file (default: data/logs/run_<time>.jsonl)")
     p.add_argument("--exit-at-end", action="store_true", help="quit when the video ends")
@@ -57,9 +60,18 @@ def main(argv=None) -> None:
             detector=args.weights or "fake", conf=args.conf, crop_bars=not args.no_crop_bars,
             device=(detector.device if args.weights else None), delay_ms=args.delay_ms, tracker=args.tracker, overlay=args.overlay, headless=args.headless)
 
+    kb = writer = None
+    if args.rag:
+        from ada.knowledge_base import KnowledgeBase, OllamaEmbedder
+        from ada.rag_writer import OllamaWriter
+        print("Loading the knowledge base (first run embeds the notes; needs Ollama running)...")
+        kb = KnowledgeBase(OllamaEmbedder(args.embed), cache_path="data/kb_cache.json")
+        writer = OllamaWriter(args.llm)
+        print(f"Knowledge base: {len(kb.chunks)} chunks; answers by {args.llm}")
     ada = Assistant(clock=clock, source=source, preprocessor=Preprocessor(),
                     detector=detector, tracker=IouTracker(alpha=args.smooth) if args.tracker == "iou" else FakeTracker(),
-                    overlay=Overlay(mode=args.overlay), view=view, log=log)
+                    overlay=Overlay(mode=args.overlay), view=view, log=log,
+                    kb=kb, writer=writer)
     view.start()
     try:
         if not args.headless:

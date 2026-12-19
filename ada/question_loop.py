@@ -10,14 +10,16 @@ import queue
 import threading
 import time
 
-from ada import answer_writer
+from ada import answer_writer, rag_writer
 from ada.part_resolver import resolve
 from ada.scene_memory import SceneMemory
 
 
 class QuestionLoop:
-    def __init__(self, memory: SceneMemory, view, log, threaded: bool = True) -> None:
+    def __init__(self, memory: SceneMemory, view, log, threaded: bool = True, kb=None, writer=None) -> None:
+        """kb + writer: step 2 (RAG) for questions about what a part does; without them Ada says it has no notes."""
         self.memory, self.view, self.log = memory, view, log
+        self.kb, self.writer = kb, writer
         self._q: queue.Queue = queue.Queue()
         self._generation = 0          # bumped by flush(); answers from an older generation are thrown away
         self._thread = threading.Thread(target=self._run, daemon=True) if threaded else None
@@ -49,10 +51,56 @@ class QuestionLoop:
         start = time.monotonic()
         res = resolve(text, parts, size, t)
         ans = answer_writer.answer(text, res, parts, size, t)
+        rag = None
+        if ans["kind"] == "part":
+            if self.kb is not None and self.writer is not None:
+                ans, rag = self._rag(text, res, parts, ans)
+            elif not ans["text"]:
+                ans = dict(ans, text="I have no notes to answer that yet (the knowledge base is off).")
         ms = round((time.monotonic() - start) * 1000, 2)
         if generation != self._generation:
             return
         self.log.log("question", t=round(t, 3), text=text, resolve={"tags": res.tags, "kind": res.kind,
-                     "reason": res.reason}, answer=ans, ms=ms)
+                     "reason": res.reason}, answer=ans, rag=rag, ms=ms)
         self.view.publish_json({"type": "answer", "question": text, "text": ans["text"], "tags": ans["tags"],
-                                "t": round(t, 2)})
+                                "sources": ans.get("sources", []), "t": round(t, 2)})
+
+    def _rag(self, text, res, parts, ans):
+        """Retrieve -> write -> check (D13). Returns the answer and a log record of every stage."""
+        kind = res.kind
+        part_line = "not identified"
+        query = text
+        if res.tags:
+            p = next(m for m in parts if m.tag == res.tags[0])
+            kind = p.kind
+            part_line = f"{p.tag}, detected as a {p.kind} ({round(p.best_conf * 100)}% sure)"
+            query = text.replace(p.tag, p.kind).replace(p.tag.lower(), p.kind)
+        elif kind:
+            part_line = f"a {kind} (from the question)"
+        rec = {"query": query, "kind": kind}
+        t0 = time.monotonic()
+        try:
+            hits = self.kb.search(query, k=3, kind=kind)
+        except Exception as e:  # Ollama not running, etc.
+            rec["error"] = f"search: {e}"
+            return dict(ans, text="My knowledge base is offline (is Ollama running?)."), rec
+        rec["retrieved"] = [{"source": c.source, "score": round(s, 3)} for s, c in hits]
+        rec["search_ms"] = round((time.monotonic() - t0) * 1000, 1)
+        passages = [c.text for _, c in hits]
+        prompt = rag_writer.build_prompt(text, part_line, passages)
+        t1 = time.monotonic()
+        try:
+            raw = self.writer.write(prompt)
+        except Exception as e:
+            rec["error"] = f"write: {e}"
+            return dict(ans, text="The language model is offline (is Ollama running?)."), rec
+        rec["write_ms"] = round((time.monotonic() - t1) * 1000, 1)
+        ok, why = rag_writer.check(raw, passages, text)
+        rec.update(raw=raw, check=why)
+        prefix = f"{ans['text']} " if ans["text"] else ""
+        if ok:
+            final = prefix + raw
+        else:
+            final = prefix + "I'm not sure: my draft answer had something my notes don't back up."
+        sources = [{"n": i + 1, "source": c.source} for i, (_, c) in enumerate(hits)]
+        return dict(ans, text=final, sources=sources), rec
