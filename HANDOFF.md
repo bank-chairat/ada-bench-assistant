@@ -26,3 +26,13 @@ prelabel.py fix accepts addf (boxes as fractions). Work in ~/ada; run Python ins
 No claims without a measurement or a cited source. Bank runs commands and pushes himself. Downloads are
 untrusted (own folder, python -I, no third-party code, our own weights only, weights_only=True). No dashes in
 documents. No placeholders in pasted commands. No cloud model APIs (the goal is to learn).
+
+## Where we stopped (2026-12-18, late)
+- K-30 done: bench test v1 locked (42 frames, 667 parts). commons_s e15 22.2%, YOLOE e0 21.4%, pilot_all e10 7.2%.
+  Training pictures that look like bench work are the lever, not the model.
+- P-37 written (target bench test >= 27.2%). Round 2 Commons: 121 pictures fetched into data/commons2/train
+  (79 uploaders, none in the round 1 Commons test), drafted with commons_s e15, 14 review sheets in
+  data/commons2/sheets_review. Two downloads were cut short ("Premature end of JPEG file"): drop them at review.
+- Next: attach the sheets (about 5 at a time), Claude writes c2fixes_NN.txt, apply with
+  `python -I tools/prelabel.py fix data/commons2/train c2fixes_NN.txt`, Bank spot-checks, then build on top of
+  kinds_commons and train like commons_s (YOLO11s, 25 epochs), score with --bench-test data/bench_v1.
