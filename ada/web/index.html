@@ -32,6 +32,7 @@
 <header>
   <h1>Ada</h1>
   <button id="play">Pause</button>
+  <button id="again">Play again</button>
   <select id="mode">
     <option value="manual">Manual</option>
     <option value="scripted">Scripted test</option>
@@ -89,6 +90,8 @@
                           (msg.ended ? " · ended" : "");
       paused = msg.paused;
       playBtn.textContent = paused ? "Play" : "Pause";
+    } else if (msg.type === "reset") {
+      chat.innerHTML = ""; scene.innerHTML = "";
     } else if (msg.type === "answer") {
       const a = document.createElement("div"); a.className = "a"; a.textContent = msg.text;
       chat.appendChild(a); chat.scrollTop = chat.scrollHeight;
@@ -103,6 +106,7 @@
   }
   connect();
 
+  document.getElementById("again").onclick = () => ws.send(JSON.stringify({ cmd: "restart" }));
   playBtn.onclick = () => ws.send(JSON.stringify({ cmd: paused ? "play" : "pause" }));
   const chat = document.getElementById("chat");
   document.getElementById("askform").onsubmit = (e) => {

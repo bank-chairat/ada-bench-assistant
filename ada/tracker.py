@@ -42,6 +42,9 @@ class FakeTracker(Tracker):
     def __init__(self) -> None:
         self._first_seen: dict[str, float] = {}
 
+    def reset(self) -> None:
+        self._first_seen = {}
+
     def update(self, detections: Sequence[Detection], t: float) -> tuple[Track, ...]:
         counts: dict[str, int] = {}
         tracks = []
@@ -146,6 +149,10 @@ class IouTracker(Tracker):
         self._parts: list[Track] = []          # shown parts
         self._cands: list[dict] = []           # candidates: kind, cls, box, conf, first, last, hits
         self._next: dict[str, int] = {}
+
+    def reset(self) -> None:
+        """Forget every part and start tag numbers from 1 again (Play again)."""
+        self._parts, self._cands, self._next = [], [], {}
 
     def _new_tag(self, kind: str) -> str:
         letter = tag_letter(kind)

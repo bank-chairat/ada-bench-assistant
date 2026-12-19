@@ -89,6 +89,14 @@ class VideoFile(VideoSource):
     def start(self) -> None:
         self._clock.start()
 
+    def restart(self) -> None:
+        """Play again from the first frame ("Play again" button); counters start over."""
+        self._cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+        self._last_index, self._local, self._offset = -1, -1, 0
+        self._last_frame, self._ended = None, False
+        self._delivered = self._dropped = 0
+        self._clock.start()
+
     def newest(self) -> Optional[Frame]:
         if self._ended:
             return None

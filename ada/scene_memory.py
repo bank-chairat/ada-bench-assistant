@@ -42,6 +42,10 @@ class SceneMemory:
                 else:
                     self._parts[tr.tag] = replace(old, last_seen=t, best_conf=max(old.best_conf, tr.conf), box=tr.box)
 
+    def clear(self) -> None:
+        with self._lock:
+            self._parts = {}
+
     def snapshot(self) -> tuple[list[Memory], tuple[int, int]]:
         with self._lock:
             return list(self._parts.values()), self.frame_size

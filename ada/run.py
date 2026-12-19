@@ -39,7 +39,6 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--smooth", type=float, default=0.4, help="box smoothing: 1.0 = raw boxes, lower = calmer (K-31)")
     p.add_argument("--port", type=int, default=8765)
     p.add_argument("--log", default=None, help="log file (default: data/logs/run_<time>.jsonl)")
-    p.add_argument("--loop", action="store_true", help="play the video again and again (for trying questions)")
     p.add_argument("--exit-at-end", action="store_true", help="quit when the video ends")
     return p.parse_args(argv)
 
@@ -49,7 +48,7 @@ def main(argv=None) -> None:
     log_path = args.log or f"data/logs/run_{datetime.now():%Y%m%d_%H%M%S}.jsonl"
 
     clock = RealClock()
-    source = VideoFile(args.video, clock, loop=args.loop)
+    source = VideoFile(args.video, clock)
     view = NullView() if args.headless else WebView(port=args.port)
     log = EventLog(log_path)
     detector = (YoloDetector(args.weights, conf=args.conf, device=args.device, crop_bars=not args.no_crop_bars) if args.weights
@@ -67,14 +66,13 @@ def main(argv=None) -> None:
             print(f"Open {view.url} in your browser. The video starts when the page connects.")
             view.wait_for_client()
             print("Page connected, starting video.")
-        ada.run()
+        keep = not args.headless and not args.exit_at_end
+        if keep:
+            print("At the end the page keeps the last frame; press 'Play again' to restart. Ctrl+C to quit.")
+        ada.run(keep_alive=keep)
         log.close()
         print(f"\nLog: {log_path}")
         print(f"Speed report:  python -m tools.scorer {log_path}")
-        if not args.headless and not args.exit_at_end:
-            print("\nVideo ended. The page keeps the last frame. Ctrl+C to quit.")
-            while True:
-                time.sleep(1)
     except KeyboardInterrupt:
         pass
     finally:

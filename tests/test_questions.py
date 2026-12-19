@@ -78,5 +78,18 @@ class TestLoop(unittest.TestCase):
         self.assertEqual(log.events[-1]["event"], "question")
 
 
+class TestFlush(unittest.TestCase):
+    def test_flush_drops_old_answers_and_memory_clears(self):
+        view, log = FakeWebView(), FakeEventLog()
+        m = scene()
+        loop = QuestionLoop(m, view, log, threaded=False)
+        item = ("how many LEDs", 10.0, *m.snapshot(), 0)
+        loop.flush()
+        loop._answer(*item)            # asked before Play again: thrown away
+        self.assertEqual(view.messages, [])
+        m.clear()
+        self.assertEqual(m.snapshot()[0], [])
+
+
 if __name__ == "__main__":
     unittest.main()

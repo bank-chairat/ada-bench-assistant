@@ -52,6 +52,7 @@ class Assistant:
         self._recent: deque[float] = deque(maxlen=FPS_WINDOW)
         self._last_status = -1e9
         self._last_tracks: tuple = ()
+        self._end_reported = False
 
     # ---- control -------------------------------------------------------------------------
 
@@ -68,11 +69,28 @@ class Assistant:
                 self.clock.resume()
             elif name == "mode" and cmd.get("value") in ("manual", "scripted"):
                 self.mode = cmd["value"]
+            elif name == "restart":
+                self.restart()
             elif name == "ask" and str(cmd.get("text", "")).strip():
                 self.questions.ask(str(cmd["text"]), self.clock.now())
             else:
                 continue
             self.log.log("command", t=round(self.clock.now(), 4), cmd=cmd)
+
+    def restart(self) -> None:
+        """Play again: video from the start, and Ada forgets everything (parts, tags, questions, chat)."""
+        self.questions.flush()
+        self.source.restart()
+        if hasattr(self.tracker, "reset"):
+            self.tracker.reset()
+        self.memory.clear()
+        self.scene = SceneState()
+        self._last_tracks = ()
+        self._recent.clear()
+        self._end_reported = False
+        self.log.log("restart", t=0.0)
+        self.view.publish_json({"type": "reset"})
+        self._maybe_status(force=True)
 
     @property
     def fps(self) -> float:
@@ -92,7 +110,9 @@ class Assistant:
         with timer.stage("read"):
             frame = self.source.newest()
         if frame is None:
-            self._maybe_status(force=self.source.ended)
+            ended_now = self.source.ended and not self._end_reported
+            self._end_reported = self._end_reported or self.source.ended
+            self._maybe_status(force=ended_now)
             return False
 
         with timer.stage("pre"):
@@ -145,10 +165,11 @@ class Assistant:
 
     # ---- whole run ----------------------------------------------------------------------------
 
-    def run(self, idle_sleep_s: float = 0.002, paused_sleep_s: float = 0.03) -> None:
-        """Process frames until the source ends."""
+    def run(self, idle_sleep_s: float = 0.002, paused_sleep_s: float = 0.03, keep_alive: bool = False) -> None:
+        """Process frames until the source ends. keep_alive: stay up after the end, so "Play again" still works
+        (stopped with Ctrl+C)."""
         self.start()
-        while not self.source.ended:
+        while keep_alive or not self.source.ended:
             got_new = self.step()
             if not got_new:
                 time.sleep(paused_sleep_s if self.clock.paused else idle_sleep_s)
