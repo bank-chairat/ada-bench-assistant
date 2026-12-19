@@ -53,10 +53,12 @@ class VideoFile(VideoSource):
     path             the video file
     clock            gives the current video time (RealClock to run, FakeClock to test)
     edited_segments  (start_s, end_s) pairs marked as edits; frames inside get edited=True
+    loop             start again from the first frame at the end; time keeps counting up, so the tracker and the
+                     scene memory see one long video (for trying questions, not for scoring)
     """
 
     def __init__(self, path: str, clock: Clock,
-                 edited_segments: Sequence[tuple[float, float]] = ()) -> None:
+                 edited_segments: Sequence[tuple[float, float]] = (), loop: bool = False) -> None:
         self._cap = cv2.VideoCapture(path)
         if not self._cap.isOpened():
             raise FileNotFoundError(f"Can't open video: {path}")
@@ -71,6 +73,18 @@ class VideoFile(VideoSource):
         self._delivered = 0
         self._dropped = 0
         self._ended = False
+        self._loop = loop
+        self._offset = 0        # frames played in earlier laps (loop)
+        self._local = -1        # frame index inside the file
+
+    def _rewind(self) -> bool:
+        """Loop: back to the first frame. False when not looping (the video has ended)."""
+        if not self._loop or self._local < 0:
+            return False
+        self._offset += self._local + 1
+        self._local = -1
+        self._cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+        return True
 
     def start(self) -> None:
         self._clock.start()
@@ -89,22 +103,25 @@ class VideoFile(VideoSource):
         target = int(self._clock.now() * self.fps + 1e-9)
         if target <= self._last_index:
             return None
-        if self.frame_count > 0 and target >= self.frame_count:
-            self._ended = True
-            return None
-
-        while self._last_index < target - 1:
-            if not self._cap.grab():
+        while True:
+            local_target = target - self._offset
+            if self.frame_count > 0 and local_target >= self.frame_count:
+                if self._rewind():
+                    continue
                 self._ended = True
                 return None
-            self._last_index += 1
-            self._dropped += 1
-
-        ok, image = self._cap.read()
-        if not ok:
+            while self._local < local_target - 1 and self._cap.grab():
+                self._local += 1
+                self._dropped += 1
+            ok, image = (False, None) if self._local < local_target - 1 else self._cap.read()
+            if ok:
+                break
+            if self._rewind():
+                continue
             self._ended = True
             return None
-        self._last_index += 1
+        self._local += 1
+        self._last_index = self._offset + self._local
 
         t = self._last_index / self.fps
         frame = Frame(t=t, index=self._last_index, image=image, edited=self._in_edit(t))
