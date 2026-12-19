@@ -122,6 +122,39 @@ def _worked(text: str, allowed: set[str]) -> set[str]:
     return out
 
 
+# A number with a unit, like "10 kΩ", "1 kohm", "20 mA", "100 nF". The prefix is what bare number matching misses:
+# "10" is in the note's "10 x 100 = 1000 ohm", but "10 kΩ" is not (P-39).
+QTY = re.compile(r"(\d+(?:[.,]\d+)*)\s?(p|n|u|µ|μ|m|k|K|M)?\s?(ohms?|Ω|F|V|A|H|Hz|W)(?![A-Za-z])")
+PREFIX = {None: 1, "p": 1e-12, "n": 1e-9, "u": 1e-6, "µ": 1e-6, "μ": 1e-6, "m": 1e-3, "k": 1e3, "K": 1e3, "M": 1e6}
+
+
+def _qtys(text: str) -> list[tuple[str, str | None, str, float]]:
+    """(number, prefix, unit, value in base units) for every number with a unit."""
+    out = []
+    for n, p, u in QTY.findall(text):
+        if re.fullmatch(r"\d{1,3}(,\d{3})+", n):     # 100,000 is one hundred thousand, as in _nums
+            n = n.replace(",", "")
+        unit = "ohm" if u.lower().startswith("ohm") or u == "Ω" else u
+        out.append((n, p or None, unit, _num(n) * PREFIX[p or None]))
+    return out
+
+
+def _unit_slips(answer: str, source: str, allowed: set[str]) -> list[str]:
+    """Values in the answer whose size is not backed up. A value passes if a passage (or the question) has the same
+    value in the same unit, whatever the prefix (1000 ohm = 1 kohm), or if it has no prefix and its bare number is
+    allowed (the note lists "330" in a row of values that ends in "ohm"). A prefix that makes a passage number
+    1000 times bigger or smaller ("10" to "10 kΩ") is the slip this catches."""
+    have = {(u, round(v, 15)) for _, _, u, v in _qtys(source)}
+    bad = []
+    for n, p, u, v in _qtys(answer):
+        if (u, round(v, 15)) in have:
+            continue
+        if p is None and n.replace(",", ".") in {a.replace(",", ".") for a in allowed}:
+            continue
+        bad.append(f"{n} {p or ''}{u}".replace("  ", " "))
+    return bad
+
+
 def _scaled(n: str, allowed: set[str]) -> bool:
     """10 nF = 10000 pF, 0.02 A = 20 mA: a factor of 1000 from an allowed number is a unit change, not a new fact."""
     try:
@@ -142,6 +175,9 @@ def check(answer: str, passages: list[str], question: str = "") -> tuple[bool, s
     bad = [n for n in _nums(re.sub(r"\[\d+\]", "", answer)) if n not in allowed and not _scaled(n, allowed)]
     if bad:
         return False, f"numbers not in the passages: {', '.join(bad)}"
+    bad_units = _unit_slips(re.sub(r"\[\d+\]", "", answer), " ".join(passages) + " " + question, allowed)
+    if bad_units:
+        return False, f"values not in the passages: {', '.join(bad_units)}"
     if answer.startswith("I'm not sure"):
         return True, "unsure"
     if not cited or any(c < 1 or c > len(passages) for c in cited):

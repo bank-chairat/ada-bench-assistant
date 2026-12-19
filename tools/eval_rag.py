@@ -19,6 +19,7 @@ import json
 import os
 import time
 
+from ada import colour_code
 from ada.knowledge_base import KnowledgeBase, OllamaEmbedder
 from ada.rag_writer import OllamaWriter, build_prompt, check
 
@@ -85,7 +86,15 @@ def main():
         row = {"q": item["q"], "want": want, "got": got, "scores": [round(s, 3) for s, _ in hits], "hit1": r1, "hit3": r3}
         mark = "-" if not want else ("1" if r1 else ("3" if r3 else "x"))
         line = f"{n:2d} ret {mark}"
-        if writer:
+        decoded = colour_code.decode(item["q"])
+        if writer and decoded:               # the app answers colour bands by rule (P-40); score that answer
+            raw, why = decoded, "rule"
+            write_s.append(0.0)
+            verdict = "right" if facts_ok(raw, item["facts"]) else "wrong"
+            counts[verdict] += 1
+            row.update(raw=raw, verdict=verdict, check=why, write_s=0.0)
+            line += f"  {verdict:7s}  rule  "
+        elif writer:
             passages = [c.text for _, c in hits]
             t = time.monotonic()
             raw = writer.write(prompt_for(item, passages))

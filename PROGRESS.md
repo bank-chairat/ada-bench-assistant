@@ -866,6 +866,24 @@ predictions-first style from the XOR / carry-chain projects.
 - **Guess:** boxes look calm at 0.4 without visibly lagging when the camera moves. Judged by Bank's eye on a
   non-test video (the bench test clips are not used for tuning).
 
+### P-40 Colour codes by rule, and a checker that compares values with units (written 2026-12-19, before the run)
+- **Where it came from:** P-39: both models decoded colour bands wrongly (red red brown as "10 kΩ") and the checker
+  passed it, because the bare number 10 is in the note's worked example.
+- **Changes:**
+  - `ada/colour_code.py` decodes 3, 4 and 5 band resistors by rule (digits, multiplier including gold and silver,
+    tolerance), and refuses anything that is not a valid resistor (starts with black, gold as a digit, fewer than
+    3 bands). The app and `tools.eval_rag` answer colour band questions with it, citing the colour code note; the
+    language model never sees them.
+  - The checker also reads numbers with units (ohm, Ω, F, V, A, H, Hz, W and the prefixes p n u m k M). A value
+    passes if a passage or the question has the same value in the same unit whatever the prefix (1 kohm = 1000 ohm),
+    or if it has no prefix and its bare number is allowed. A prefix that turns a passage number into a new value
+    ("10" into "10 kΩ") is refused.
+- **Run:** `tools.eval_rag` with qwen3.5:4b on set 1 (25) and the hard set (18), as in P-39.
+- **Prediction (a guess):** both colour questions right (by rule); over all 43, at least 42 right and 0 wrong; the
+  stricter checker refuses at most 1 answer that was right in P-39.
+- **Pass rule:** HELD if wrong is 0, right is at least 42, and both colour questions are right. If the checker refuses
+  2 or more answers that were right in P-39, the value check is too strict and is loosened before anything else.
+
 ### P-39 Is the small model (qwen3.5:2b) good enough for chat answers? (written 2026-12-19, before the run)
 - **Where it came from:** warm timings measured on Bank's M1 on 2026-12-18 (second run of the same prompt): the 4B
   took 11.2 s, the 2B 3.2 s. A 3 s answer feels like a conversation at the bench; 11 s does not. The question is what the 2B costs in

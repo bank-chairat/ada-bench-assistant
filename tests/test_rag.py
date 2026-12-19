@@ -199,5 +199,50 @@ class TestLatestConfidence(unittest.TestCase):
         self.assertEqual((p.best_conf, p.conf), (0.87, 0.83))
 
 
+class TestColourCode(unittest.TestCase):
+    def test_decodes_bands_exactly(self):
+        from ada.colour_code import decode
+        self.assertIn("= 220 ohm", decode("red red brown, what value is that?"))
+        self.assertIn("= 1 kohm", decode("what does brown black red gold mean on a resistor?"))
+        self.assertIn("Tolerance 5%", decode("brown black red gold"))
+        self.assertIn("= 47 kohm", decode("yellow violet orange gold"))
+        self.assertIn("= 10 kohm", decode("brown black black red brown"))     # five bands: three digits
+        self.assertIn("= 3.3 ohm", decode("orange orange gold"))              # gold as a multiplier
+        self.assertIn("[1]", decode("red red brown"))
+
+    def test_not_a_colour_code(self):
+        from ada.colour_code import decode
+        self.assertIsNone(decode("the red LED and the green one"))
+        self.assertIsNone(decode("red and green"))                 # two colours are not a resistor
+        self.assertIsNone(decode("black brown red gold"))          # starts with black: read from the wrong end
+        self.assertIsNone(decode("gold red red brown"))            # gold is never a digit
+
+    def test_question_loop_uses_the_rule_not_the_model(self):
+        class Boom:
+            def write(self, prompt, on_text=None):
+                raise AssertionError("the language model must not answer colour codes")
+        view = FakeWebView()
+        loop = QuestionLoop(SceneMemory(), view, FakeEventLog(), threaded=False, kb=KnowledgeBase(FakeEmbedder()), writer=Boom())
+        loop._answer("red red brown, what value is that?", 1.0, [], (640, 360))
+        msg = view.messages[-1]
+        self.assertIn("220 ohm", msg["text"])
+        self.assertEqual(msg["sources"], [{"n": 1, "source": "resistor.md#Colour code"}])
+
+
+class TestUnitSlips(unittest.TestCase):
+    NOTE = ("Example: brown black red gold = 10 x 100 = 1000 ohm (1 kohm), 5%. Standard values: 100, 220, 330, "
+            "820 ohm, then 1 kohm, 1.2 kohm and so on.")
+
+    def test_prefix_slip_is_caught(self):
+        self.assertFalse(check("Red red brown is 10 kΩ [1].", [self.NOTE])[0])     # P-39: "10" is there, "10 k" is not
+
+    def test_same_value_other_prefix_passes(self):
+        self.assertTrue(check("It is 1 kohm [1].", [self.NOTE])[0])
+        self.assertTrue(check("It is 1000 Ω [1].", [self.NOTE])[0])
+        self.assertTrue(check("Use 330 ohm [1].", [self.NOTE])[0])                 # listed bare, unit at the end
+        self.assertTrue(check("Use 1.2 kohm [1].", [self.NOTE])[0])
+        self.assertTrue(check("Keep it under 20 mA [1].", ["An LED takes about 0.02 A."])[0])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -10,7 +10,7 @@ import queue
 import threading
 import time
 
-from ada import answer_writer, rag_writer
+from ada import answer_writer, colour_code, rag_writer
 from ada.part_resolver import resolve
 from ada.scene_memory import SceneMemory
 
@@ -54,7 +54,10 @@ class QuestionLoop:
         res = resolve(text, parts, size, t)
         ans = answer_writer.answer(text, res, parts, size, t)
         rag = None
-        if ans["kind"] == "part":
+        decoded = colour_code.decode(text)
+        if decoded:                      # colour bands: exact by rule, never by the language model (P-40)
+            ans = {"text": decoded, "kind": "rule", "tags": [], "sources": [{"n": 1, "source": colour_code.SOURCE}]}
+        elif ans["kind"] == "part":
             if self.kb is not None and self.writer is not None:
                 ans, rag = self._rag(text, res, parts, ans, qid)
             elif not ans["text"]:
