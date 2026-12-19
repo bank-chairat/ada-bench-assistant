@@ -143,6 +143,7 @@ class Assistant:
             self._last_tracks = tracks
             self.scene.set(Scene(t=frame.t, tracks=tracks))
             self.memory.update(tracks, frame.t, (frame.image.shape[1], frame.image.shape[0]), image=frame.image)
+            self.questions.prelook(tracks, frame.image)
         with timer.stage("draw"):
             image = self.overlay.draw(frame.image, tracks)
         with timer.stage("encode"):

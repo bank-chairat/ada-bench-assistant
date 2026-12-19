@@ -18,6 +18,6 @@
     {"q": "what's the max voltage on C3?", "tag": "C3", "kind": "capacitor", "source": null, "facts": []},
     {"q": "is D6 a 3 mm or a 5 mm LED?", "tag": "D6", "kind": "LED", "source": null, "facts": []},
     {"q": "how many hours will two AA batteries last?", "kind": "battery", "source": null, "facts": []},
-    {"q": "how do I wire a 16x2 LCD?", "kind": "board/module", "source": null, "facts": []}
+    {"q": "how do I wire a 16x2 LCD?", "kind": "board/module", "source": "board.md#16x2 LCD", "facts": ["RS", "D4"]}
   ]
 }

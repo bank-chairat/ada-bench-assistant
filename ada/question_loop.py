@@ -56,6 +56,14 @@ class QuestionLoop:
         while True:
             self._answer(*self._q.get())
 
+    def prelook(self, tracks, image) -> None:
+        """New boards and chips get looked at in the background, before anyone asks (cheap when nothing is new)."""
+        if self.identifier is None or not hasattr(self.identifier, "prelook"):
+            return
+        for tr in tracks:
+            if not tr.held and tr.conf >= 0.5 and self.identifier.wants(tr.tag, tr.kind):
+                self.identifier.prelook(tr.tag, tr.kind, image, tr.box)
+
     def forget_names(self) -> None:
         if self.identifier:
             self.identifier.clear()

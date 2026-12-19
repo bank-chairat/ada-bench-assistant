@@ -12,7 +12,9 @@ from __future__ import annotations
 
 import base64
 import json
+import queue
 import re
+import threading
 import urllib.request
 
 import cv2
@@ -100,24 +102,90 @@ class FakeVision:
 
 
 class Identifier:
-    """Names a part once per tag and remembers it (a part keeps its tag while it is on screen); cleared on restart."""
+    """Names a part once per tag and remembers it (a part keeps its tag while it is on screen); cleared on restart.
 
-    def __init__(self, vision) -> None:
+    Looks can start in the background as soon as a board or chip appears (prelook), so the name is usually ready
+    before anyone asks. A question about a part whose look is still running waits for that look instead of asking
+    again. A restart bumps the generation, so a look that started before it cannot store a name under a reused tag."""
+
+    WAIT_S = 30.0     # how long a question waits for a look that is already running
+
+    def __init__(self, vision, background: bool = True) -> None:
         self.vision = vision
         self._names: dict[str, str | None] = {}
+        self._pending: dict[str, threading.Event] = {}
+        self._lock = threading.Lock()
+        self._gen = 0
+        self._jobs: queue.Queue | None = queue.Queue() if background else None
+        if background:
+            threading.Thread(target=self._worker, daemon=True).start()
+
+    def wants(self, tag: str, kind: str) -> bool:
+        with self._lock:
+            return kind in CHOICES and tag not in self._names and tag not in self._pending
+
+    def prelook(self, tag: str, kind: str, image, box) -> bool:
+        """Start a look in the background. True if one was started."""
+        if self._jobs is None:
+            return False
+        jpeg = crop_jpeg(image, box)
+        with self._lock:
+            if jpeg is None or kind not in CHOICES or tag in self._names or tag in self._pending:
+                return False
+            self._pending[tag] = threading.Event()
+            gen = self._gen
+        self._jobs.put((tag, kind, jpeg, gen))
+        return True
+
+    def _worker(self) -> None:
+        while True:
+            tag, kind, jpeg, gen = self._jobs.get()
+            self._look(tag, kind, jpeg, gen)
+
+    def _look(self, tag, kind, jpeg, gen) -> str:
+        try:
+            reply = self.vision.ask(prompt_for(kind), jpeg)
+            name = parse(reply, kind)
+        except Exception as e:           # vision model offline: no name, and a later question may try again
+            reply, name = f"error: {e}", None
+        with self._lock:
+            ev = self._pending.pop(tag, None)
+            if gen == self._gen and not reply.startswith("error"):
+                self._names[tag] = name
+        if ev:
+            ev.set()
+        return reply
 
     def name(self, tag: str, kind: str, image, box) -> tuple[str | None, str]:
-        """(name or None, how: cached | asked | 'reply' | skipped reason)."""
+        """(name or None, how: cached | waited | asked: reply | skipped reason)."""
         if kind not in CHOICES:
             return None, "kind has no list"
-        if tag in self._names:
-            return self._names[tag], "cached"
+        with self._lock:
+            if tag in self._names:
+                return self._names[tag], "cached"
+            ev = self._pending.get(tag)
+        if ev is not None:                       # a background look is running: wait for it
+            ev.wait(self.WAIT_S)
+            with self._lock:
+                if tag in self._names:
+                    return self._names[tag], "waited"
+            return None, "waited, no name"
         jpeg = crop_jpeg(image, box)
         if jpeg is None:
             return None, "no picture"
-        reply = self.vision.ask(prompt_for(kind), jpeg)
-        self._names[tag] = parse(reply, kind)
-        return self._names[tag], f"asked: {reply.strip()[:60]}"
+        with self._lock:
+            self._pending[tag] = threading.Event()
+            gen = self._gen
+        reply = self._look(tag, kind, jpeg, gen)
+        if reply.startswith("error"):
+            raise OSError(reply)
+        with self._lock:
+            return self._names.get(tag), f"asked: {reply.strip()[:60]}"
 
     def clear(self) -> None:
-        self._names = {}
+        with self._lock:
+            self._gen += 1
+            self._names = {}
+            for ev in self._pending.values():
+                ev.set()
+            self._pending = {}

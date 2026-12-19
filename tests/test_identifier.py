@@ -95,6 +95,62 @@ class TestLoopLooks(unittest.TestCase):
         self.assertTrue(log.events[-1]["rag"]["look"]["how"].startswith("error"))
 
 
+class TestBackgroundLook(unittest.TestCase):
+    def slow(self, reply="Arduino Uno"):
+        import threading
+
+        class Slow:
+            def __init__(self):
+                self.go, self.calls = threading.Event(), 0
+
+            def ask(self, prompt, jpeg):
+                self.calls += 1
+                self.go.wait(5)
+                return reply
+        return Slow()
+
+    def test_question_waits_for_the_running_look_instead_of_asking_again(self):
+        import threading
+        v = self.slow()
+        ident = Identifier(v)
+        img = np.zeros((360, 640, 3), np.uint8)
+        self.assertTrue(ident.prelook("A1", "board/module", img, Box(10, 10, 200, 100)))
+        self.assertFalse(ident.wants("A1", "board/module"))           # already being looked at
+        out = {}
+        t = threading.Thread(target=lambda: out.update(r=ident.name("A1", "board/module", img, Box(10, 10, 200, 100))))
+        t.start()
+        v.go.set()
+        t.join(5)
+        self.assertEqual(out["r"], ("Arduino Uno", "waited"))
+        self.assertEqual(v.calls, 1)
+        self.assertEqual(ident.name("A1", "board/module", img, Box(10, 10, 200, 100)), ("Arduino Uno", "cached"))
+
+    def test_restart_drops_a_look_that_started_before_it(self):
+        import time
+        v = self.slow()
+        ident = Identifier(v)
+        img = np.zeros((360, 640, 3), np.uint8)
+        ident.prelook("A1", "board/module", img, Box(10, 10, 200, 100))
+        time.sleep(0.05)
+        ident.clear()                         # Play again: A1 may be a different part now
+        v.go.set()
+        time.sleep(0.2)
+        self.assertTrue(ident.wants("A1", "board/module"))           # nothing stored from the old run
+
+    def test_loop_starts_looks_for_new_boards_only(self):
+        v = FakeVision("Arduino Uno")
+        ident = Identifier(v, background=False)
+        started = []
+        ident.prelook = lambda tag, kind, image, box: started.append(tag) or True
+        loop = QuestionLoop(SceneMemory(), FakeWebView(), FakeEventLog(), threaded=False, identifier=ident)
+        img = np.zeros((360, 640, 3), np.uint8)
+        tracks = [Track(tag="A1", kind="board/module", cls="b", box=Box(10, 10, 200, 100), conf=0.9, first_seen=0, last_seen=0),
+                  Track(tag="R1", kind="resistor", cls="r", box=Box(300, 10, 40, 10), conf=0.9, first_seen=0, last_seen=0),
+                  Track(tag="U2", kind="chip", cls="c", box=Box(300, 100, 60, 40), conf=0.3, first_seen=0, last_seen=0)]
+        loop.prelook(tracks, img)
+        self.assertEqual(started, ["A1"])     # resistors have no list; U2 is too unsure to look at
+
+
 class TestIntro(unittest.TestCase):
     def test_plain_words_no_percent(self):
         from ada.answer_writer import intro

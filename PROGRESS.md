@@ -866,6 +866,29 @@ predictions-first style from the XOR / carry-chain projects.
 - **Guess:** boxes look calm at 0.4 without visibly lagging when the camera moves. Judged by Bank's eye on a
   non-test video (the bench test clips are not used for tuning).
 
+### K-35 Look in the background, and notes for six more common parts (written 2026-12-19, before the run)
+- **Background look:** when a board or chip is first tracked (detector at least 0.5 sure), Ada starts the look at
+  once on its own thread, so the name is usually ready before anyone asks. A question about a part whose look is
+  still running waits for that look (up to 30 s) instead of asking again. Play again bumps a generation number, so a
+  look that started before it cannot store a name under a reused tag. Unit tests cover the wait, the restart and
+  which tracks are looked at.
+- **New notes** (each fact checked against the sources listed in `catalog/notes/README.md` before writing):
+  board.md gets "16x2 LCD", "I2C LCD backpack", "Ultrasonic sensor (HC-SR04)", "Temperature and humidity sensor
+  (DHT11)" and "Relay modules"; a new other.md has "Voltage regulator (7805)". 27 chunks become 33.
+- **Tuning set change:** "how do I wire a 16x2 LCD?" in the hard set was a question the notes could not answer
+  (right meant "I'm not sure"). The notes now answer it, so its expected source becomes board.md#16x2 LCD with the
+  facts RS and D4.
+
+### P-44 Do the new notes answer questions about them, without hurting the old ones? (written 2026-12-19, before the run)
+- **Set:** `catalog/rag_questions_notes2.json`, 12 questions written and locked before any answer (sha256 starts
+  d01e26e17ba53604): 10 the new notes answer, 2 they do not (BMP280 address, A4988 current limit).
+- **Runs:** qwen3.5:4b on the new set (once), and on set 1 and the hard set as a regression check (6 more chunks
+  compete in retrieval now).
+- **Prediction (a guess):** new set at least 10/12 right and at most 1 wrong; retrieval hit@3 at least 9/10; set 1
+  plus hard set at least 42/43 right and 0 wrong.
+- **Pass rule:** HELD if all three hold. If the old sets lose right answers, retrieval is checked first (did a new
+  chunk push out the right one?) before any note is changed.
+
 ### K-33 Natural answers: no percentages, one opening line, the exact part's own note (written 2026-12-19, before the check)
 - **Where it came from:** Bank, after the first live answer with the look ("A1 looks like a board (91% sure) at the
   bottom middle. It looks like an Arduino Uno. It runs the uploaded program using an ATmega328P microcontroller [2]."):
