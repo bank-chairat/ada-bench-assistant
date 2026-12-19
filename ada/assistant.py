@@ -21,6 +21,8 @@ from ada.event_log import EventLog, FakeEventLog, StageTimer
 from ada.overlay import Overlay
 from ada.preprocessor import Preprocessor
 from ada.records import Scene
+from ada.question_loop import QuestionLoop
+from ada.scene_memory import SceneMemory
 from ada.scene_state import SceneState
 from ada.tracker import Tracker
 from ada.video_source import VideoSource
@@ -32,7 +34,7 @@ FPS_WINDOW = 30  # frames used for the fps shown on the page
 class Assistant:
     def __init__(self, clock: Clock, source: VideoSource, preprocessor: Preprocessor,
                  detector: Detector, tracker: Tracker, overlay: Overlay, view,
-                 log: EventLog | FakeEventLog, jpeg_quality: int = 80) -> None:
+                 log: EventLog | FakeEventLog, jpeg_quality: int = 80, threaded_questions: bool = True) -> None:
         self.clock = clock
         self.source = source
         self.pre = preprocessor
@@ -42,6 +44,8 @@ class Assistant:
         self.view = view
         self.log = log
         self.scene = SceneState()
+        self.memory = SceneMemory()
+        self.questions = QuestionLoop(self.memory, view, log, threaded=threaded_questions)
         self.jpeg_quality = jpeg_quality
         self.mode = "manual"
         self.processed = 0
@@ -64,6 +68,8 @@ class Assistant:
                 self.clock.resume()
             elif name == "mode" and cmd.get("value") in ("manual", "scripted"):
                 self.mode = cmd["value"]
+            elif name == "ask" and str(cmd.get("text", "")).strip():
+                self.questions.ask(str(cmd["text"]), self.clock.now())
             else:
                 continue
             self.log.log("command", t=round(self.clock.now(), 4), cmd=cmd)
@@ -100,6 +106,7 @@ class Assistant:
                 tracks = self.tracker.update(detections, frame.t)
             self._last_tracks = tracks
             self.scene.set(Scene(t=frame.t, tracks=tracks))
+            self.memory.update(tracks, frame.t, (frame.image.shape[1], frame.image.shape[0]))
         with timer.stage("draw"):
             image = self.overlay.draw(frame.image, tracks)
         with timer.stage("encode"):

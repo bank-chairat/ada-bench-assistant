@@ -84,3 +84,14 @@ Status: ⬜ not started · 🟨 in progress · ✅ notes written
 
 ## Entries
 *(Finished entries go here, L-01 first.)*
+
+### Talking to Ada (D58)
+| ID | Topic | What I'll be able to do | Status |
+|---|---|---|---|
+| L-40 | The slow loop | Explain why answers run in their own thread and why the scene is frozen at the moment asked | ⬜ |
+| L-41 | Resolving references | Turn "this", "U5" and "the chip" into a specific part, and log why | ⬜ |
+| L-42 | Chunking documents | Split notes and datasheets into passages that keep their source and page | ⬜ |
+| L-43 | Embeddings and similarity search | Turn text into vectors and find the passages closest to a question | ⬜ |
+| L-44 | RAG prompting | Give a small model only retrieved passages and make it cite them | ⬜ |
+| L-45 | Grounding checks | Catch numbers and claims that are not in the passages and answer "I'm not sure" | ⬜ |
+| L-46 | Evaluating RAG | Score retrieval and answers separately, so a wrong answer can be blamed on the right stage | ⬜ |
