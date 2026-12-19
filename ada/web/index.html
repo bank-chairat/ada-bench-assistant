@@ -85,16 +85,18 @@
   .partslabel .count { color: var(--muted); font-size: var(--t-small); }
   .pagebtns { display: flex; }
   .pagebtns .iconbtn { width: 40px; height: 40px; }
-  #scene { height: 100%; min-height: 0; display: grid; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, 40px); grid-auto-columns: max-content;
-           gap: 6px 8px; overflow-x: auto; overflow-y: hidden; scroll-behavior: smooth; scrollbar-width: none; align-content: start; }
+  /* chips in an even grid, read left to right like text; ‹ › move a page of rows at a time */
+  #scene { height: 100%; min-height: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); grid-auto-rows: 40px;
+           gap: 6px 8px; overflow: hidden; scroll-behavior: smooth; align-content: start; }
   #scene::-webkit-scrollbar { display: none; }
-  #scene .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 0 8px 0 13px; height: 40px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; }
+  #scene .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 0 8px 0 13px; height: 40px; display: flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; min-width: 0; }
+  #scene .chip kbd { margin-left: auto; }
   #scene .chip:hover { border-color: var(--ink); }
   #scene .chip b, #chat .tag { font-weight: 400; letter-spacing: 0.06em; }
   #scene .chip .k { color: var(--muted); font-size: var(--t-small); }
   #scene .chip.unsure { border-style: dashed; }
   #scene .chip.unsure b { color: var(--muted); }
-  #scene .empty { color: var(--muted); align-self: center; }
+  #scene .empty { color: var(--muted); align-self: center; grid-column: 1 / -1; }
 
   /* chat */
   .chatcard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; min-height: 0; }
@@ -309,7 +311,7 @@
         chip.onclick = () => askAbout(tr.tag);
         scene.appendChild(chip);
       }
-      pager();
+      layout();
     }
   }
   connect();
@@ -333,18 +335,27 @@
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
                   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   const CHAT = { min: 300, max: 720, close: 220 }, VIDEO_MIN_W = 480;
+  const ROW = 46;   // one row of chips: 40 px chip + 6 px gap
   const PARTS = { min: 56, share: 0.4 };   // one row tall at least; at most 40% of the video column
   const chatP = { open: store.get("ada-chat") !== "closed", w: Number(store.get("ada-chat-w")) || 360 };
-  const partsP = { h: Number(store.get("ada-parts-h2")) || PARTS.min };
+  const partsP = { want: Number(store.get("ada-parts-h2")) || PARTS.min, h: PARTS.min };
   function layout() {
     body.classList.toggle("no-chat", !chatP.open);
     document.getElementById("showchat").setAttribute("aria-pressed", chatP.open);
     mainEl.style.setProperty("--cw", (chatP.open ? chatP.w : 0) + "px");
     const maxH = Math.max(PARTS.min, centerEl.clientHeight * PARTS.share);
     partsP.h = Math.min(Math.max(partsP.h, PARTS.min), maxH);
+    // whole rows only (14 px padding + 2 px border), never more rows than fit in 40%, never more than the parts need
+    const chips = scene.querySelectorAll(".chip").length;
+    const cols = Math.max(1, Math.floor((scene.clientWidth + 8) / (156 + 8)));
+    const needed = Math.max(1, Math.ceil(chips / cols));
+    const fit = Math.max(1, Math.floor((maxH - 16 + 6) / ROW));
+    partsP.want = partsP.want || partsP.h;
+    const rows = Math.max(1, Math.min(Math.round((partsP.want - 16 + 6) / ROW), fit, needed));
+    partsP.h = 16 + rows * ROW - 6;
     partsCard.style.setProperty("--ph", partsP.h + "px");
     store.set("ada-chat", chatP.open ? "open" : "closed"); store.set("ada-chat-w", Math.round(chatP.w));
-    store.set("ada-parts-h2", Math.round(partsP.h));
+    store.set("ada-parts-h2", Math.round(partsP.want));
     pager();
   }
   function setChat(open) { chatP.open = open; layout(); }
@@ -367,30 +378,31 @@
     chatP.open = true; chatP.w = Math.max(CHAT.min, Math.min(w, CHAT.max, r.width - 48 - VIDEO_MIN_W));
   });
   onDrag(gParts, "h", (ev, r) => {
-    partsP.h = r.bottom - ev.clientY - 7;
+    partsP.want = r.bottom - ev.clientY - 7;
   });
   gChat.addEventListener("dblclick", () => setChat(!chatP.open));
-  gParts.addEventListener("dblclick", () => { partsP.h = partsP.h > PARTS.min + 4 ? PARTS.min : 9999; layout(); });
+  gParts.addEventListener("dblclick", () => { partsP.want = partsP.h > PARTS.min + 4 ? PARTS.min : 9999; layout(); });
   gChat.addEventListener("keydown", (e) => {
     if (e.key === "Enter") setChat(!chatP.open);
     else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation();
       chatP.open = true; chatP.w = Math.max(CHAT.min, Math.min(chatP.w + (e.key === "ArrowLeft" ? 24 : -24), CHAT.max)); layout(); }
   });
   gParts.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") { partsP.h = partsP.h > PARTS.min + 4 ? PARTS.min : 9999; layout(); }
+    if (e.key === "Enter") { partsP.want = partsP.h > PARTS.min + 4 ? PARTS.min : 9999; layout(); }
     else if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); e.stopPropagation();
-      partsP.h += e.key === "ArrowUp" ? 46 : -46; layout(); }
+      partsP.want = partsP.h + (e.key === "ArrowUp" ? 46 : -46); layout(); }
   });
   // ‹ › paging: one page is the visible width of the strip
   const prevB = document.getElementById("prevparts"), nextB = document.getElementById("nextparts");
   function pager() {
-    const over = scene.scrollWidth > scene.clientWidth + 2;
+    const over = scene.scrollHeight > scene.clientHeight + 2;
     prevB.hidden = nextB.hidden = !over;
-    prevB.disabled = scene.scrollLeft <= 2;
-    nextB.disabled = scene.scrollLeft + scene.clientWidth >= scene.scrollWidth - 2;
+    prevB.disabled = scene.scrollTop <= 2;
+    nextB.disabled = scene.scrollTop + scene.clientHeight >= scene.scrollHeight - 2;
   }
-  prevB.onclick = () => { scene.scrollLeft -= scene.clientWidth * 0.9; };
-  nextB.onclick = () => { scene.scrollLeft += scene.clientWidth * 0.9; };
+  const pageStep = () => Math.max(ROW, Math.floor((scene.clientHeight + 6) / ROW) * ROW);
+  prevB.onclick = () => { scene.scrollTop -= pageStep(); };
+  nextB.onclick = () => { scene.scrollTop += pageStep(); };
   scene.addEventListener("scroll", pager);
   window.addEventListener("resize", layout);
   // controls: hide 2.5 s after the mouse stops while the video plays; always shown when paused or ended
