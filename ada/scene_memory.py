@@ -21,6 +21,7 @@ class Memory:
     last_seen: float
     best_conf: float
     box: Box
+    conf: float = 0.0      # how sure in the latest frame: the number the parts strip shows
 
 
 class SceneMemory:
@@ -38,9 +39,10 @@ class SceneMemory:
                     continue
                 old = self._parts.get(tr.tag)
                 if old is None:
-                    self._parts[tr.tag] = Memory(tr.tag, tr.kind, t, t, tr.conf, tr.box)
+                    self._parts[tr.tag] = Memory(tr.tag, tr.kind, t, t, tr.conf, tr.box, tr.conf)
                 else:
-                    self._parts[tr.tag] = replace(old, last_seen=t, best_conf=max(old.best_conf, tr.conf), box=tr.box)
+                    self._parts[tr.tag] = replace(old, last_seen=t, best_conf=max(old.best_conf, tr.conf), box=tr.box,
+                                                  conf=tr.conf)
 
     def clear(self) -> None:
         with self._lock:

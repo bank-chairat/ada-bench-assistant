@@ -86,7 +86,7 @@ class QuestionLoop:
         if res.tags:
             p = next(m for m in parts if m.tag == res.tags[0])
             kind = p.kind
-            part_line = f"{p.tag}, detected as a {p.kind} ({round(p.best_conf * 100)}% sure)"
+            part_line = f"{p.tag}, detected as a {p.kind} ({round((p.conf or p.best_conf) * 100)}% sure)"
             query = text.replace(p.tag, p.kind).replace(p.tag.lower(), p.kind)
         elif kind:
             part_line = f"a {kind} (from the question)"
@@ -118,5 +118,5 @@ class QuestionLoop:
             final = prefix + raw
         else:
             final = prefix + "I'm not sure: my draft answer had something my notes don't back up."
-        sources = [{"n": i + 1, "source": c.source} for i, (_, c) in enumerate(hits)]
+        sources = rag_writer.cited_sources(raw if ok else "", [c.source for _, c in hits])
         return dict(ans, text=final, sources=sources), rec

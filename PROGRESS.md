@@ -866,6 +866,22 @@ predictions-first style from the XOR / carry-chain projects.
 - **Guess:** boxes look calm at 0.4 without visibly lagging when the camera moves. Judged by Bank's eye on a
   non-test video (the bench test clips are not used for tuning).
 
+### P-39 Is the small model (qwen3.5:2b) good enough for chat answers? (written 2026-12-19, before the run)
+- **Where it came from:** warm timings measured on Bank's M1 on 2026-12-18 (second run of the same prompt): the 4B
+  took 11.2 s, the 2B 3.2 s. A 3 s answer feels like a conversation at the bench; 11 s does not. The question is what the 2B costs in
+  right answers.
+- **Changes in the same patch (both models get them, so the comparison stays fair):** the prompt now tells the model
+  not to say again what the part is (the page already says it); answers quote the latest confidence, the number the
+  parts strip shows, not the best one; the page lists only the sources the answer cites.
+- **Run:** `tools.eval_rag` on set 1 (25 questions) and the hard set (18), once with qwen3.5:4b and once with
+  qwen3.5:2b, same notes, same retrieval (nomic-embed-text, top 3), temperature 0.1. These question sets are not
+  a test set in the D25 sense: they were used to tune the checker and the notes (23/25 and 12/18 before those fixes).
+- **Prediction (a guess):** 4B right at least 22/25 and 13/18. 2B within 3 right answers of the 4B over all 43
+  questions, with mean writing time at most 60% of the 4B's.
+- **Pass rule:** the 2B becomes the default for `ada.run --llm` only if, over all 43 questions, its right answers are
+  at least the 4B's minus 2 AND its wrong answers (passed the checker but missed a fact) are no more than the 4B's.
+  Otherwise the 4B stays. Refused and "not sure" are counted but do not decide: they are safe failures.
+
 ### P-38 Do carefully labeled dense Commons pictures raise the bench test? (written 2026-12-19, before any training)
 - **Where it came from:** P-37a missed (19.9%, inside the noise). Its 30 pictures were the easy scenes, boxed from
   520 px tiles. Its own conclusion: the next try needs the dense pictures labeled on full-size images.

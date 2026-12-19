@@ -17,7 +17,15 @@ SYSTEM = ("You are Ada, a bench assistant for electronics. Answer the user's que
           "in general, start with exactly: I'm not sure, that depends on the exact part and my notes don't give it. "
           "Then you may add one cited sentence from the passages that still helps. Do not add facts or numbers "
           "that are not in the passages. Short tags such as A1, U5 or D6 are names Ada gave to parts it sees on the "
-          "bench: the line 'Part on the bench' says what that tag is, so answer about that kind of part.")
+          "bench: the line 'Part on the bench' says what that tag is, so answer about that kind of part. The user already sees 'D1 looks like an LED': do not say again what the "
+          "part is, start straight with the answer.")
+
+
+def cited_sources(answer: str, sources: list[str]) -> list[dict]:
+    """Only the passages the answer cites, with their own numbers, so [3] in the text still means the third passage.
+    A 'not sure' answer (or one the checker refused) cites nothing and gets no sources."""
+    used = sorted({int(n) for n in re.findall(r"\[(\d+)\]", answer) if 1 <= int(n) <= len(sources)})
+    return [{"n": n, "source": sources[n - 1]} for n in used]
 
 
 def build_prompt(question: str, part_line: str, passages: list[str]) -> str:

@@ -177,5 +177,27 @@ class TestEval(unittest.TestCase):
         self.assertEqual(judge(uncovered, "It is 600 mA [1].", p)[0], "wrong")
 
 
+class TestCitedSources(unittest.TestCase):
+    def test_only_cited_passages_keep_their_numbers(self):
+        from ada.rag_writer import cited_sources
+        src = ["LED.md#What it does", "LED.md#Which leg is which", "resistor.md#What it does"]
+        self.assertEqual(cited_sources("The long leg is the anode [2]. Use a resistor [3][2].", src),
+                         [{"n": 2, "source": src[1]}, {"n": 3, "source": src[2]}])
+        self.assertEqual(cited_sources("I'm not sure, my notes don't cover that.", src), [])
+        self.assertEqual(cited_sources("See [7].", src), [])
+
+
+class TestLatestConfidence(unittest.TestCase):
+    def test_memory_keeps_latest_and_best(self):
+        from ada.records import Box, Track
+        from ada.scene_memory import SceneMemory
+        m = SceneMemory()
+        for t, c in ((1.0, 0.87), (2.0, 0.83)):
+            m.update([Track(tag="A1", kind="board/module", cls="board/module", box=Box(0, 0, 10, 10), conf=c,
+                            first_seen=1.0, last_seen=t)], t, (640, 360))
+        p = m.snapshot()[0][0]
+        self.assertEqual((p.best_conf, p.conf), (0.87, 0.83))
+
+
 if __name__ == "__main__":
     unittest.main()

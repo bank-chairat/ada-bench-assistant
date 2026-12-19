@@ -49,7 +49,7 @@ def answer(question: str, res: Resolution, parts: list[Memory], frame_size: tupl
         p = next(m for m in parts if m.tag == res.tags[0])
         gone = now - p.last_seen > on_screen_s
         place = "" if gone else f" at the {where(p, frame_size)}"
-        base = (f"{p.tag} looks like a {plural(p.kind, 1)} ({round(p.best_conf * 100)}% sure){place}"
+        base = (f"{p.tag} looks like a {plural(p.kind, 1)} ({round((p.conf or p.best_conf) * 100)}% sure){place}"
                 + (f", last seen at {p.last_seen:.0f} s" if gone else "") + ".")
         if asks_what_does:
             return {"text": base, "kind": "part", "tags": res.tags}
