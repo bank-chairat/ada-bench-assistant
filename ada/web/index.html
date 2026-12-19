@@ -93,7 +93,7 @@
   #chat .draft { color: var(--muted); background: none; border: 1px dashed var(--line); }
   #chat .draft .checking { font-size: var(--t-small); margin-top: 4px; }
   #chat .foot { display: flex; align-items: flex-start; gap: 6px; margin-top: 8px; font-size: var(--t-small); color: var(--muted); line-height: 1.45; }
-  #chat .foot details { margin-right: auto; }
+  #chat .foot details { flex: 1; min-width: 0; }   /* take the whole row, so the note is not squeezed beside the thumbs */
   #chat .foot summary { cursor: pointer; padding: 8px 0; }
   #chat .foot .srclist { margin: 4px 0 0; padding: 0; list-style: none; }
   #chat .foot .srclist .why { margin-top: 6px; color: var(--muted); }
@@ -152,7 +152,7 @@
     <div id="scene"><span class="empty">No parts yet</span></div>
     <p class="keys">Keys: <kbd>Space</kbd> pause or play, <kbd>R</kbd> play again, <kbd>1</kbd> to <kbd>9</kbd> ask about a part,
       <kbd>/</kbd> type a question, <kbd>Esc</kbd> leave the box.
-      In the box, <kbd>/2</kbd> then <kbd>Space</kbd> types part 2's name.</p>
+      In the box, <kbd>/2</kbd> then <kbd>Space</kbd> types part 2's name, and <kbd>/clear</kbd> then <kbd>Enter</kbd> empties the chat.</p>
   </div>
   <section class="chatcard">
     <h2>Ask Ada</h2>
@@ -210,6 +210,10 @@
       paused = msg.paused;
       playBtn.querySelector(".lbl").textContent = paused ? "Play" : "Pause";
       state.textContent = msg.ended ? "Ended" : (paused ? "Paused" : "Live");
+    } else if (msg.type === "clear") {
+      // /clear: chat only; the video and the parts list carry on
+      pending.forEach(stopThinking); pending.length = 0;
+      chat.innerHTML = '<p class="hint">Chat cleared.</p>';
     } else if (msg.type === "reset") {
       chat.innerHTML = ""; scene.innerHTML = '<span class="empty">No parts yet</span>';
       pending.forEach(stopThinking); pending.length = 0;
@@ -355,6 +359,7 @@
     e.preventDefault();
     const text = askBox.value.trim();
     if (!text || !ws || ws.readyState !== 1) return;
+    if (text.toLowerCase() === "/clear") { ws.send(JSON.stringify({ cmd: "clear" })); askBox.value = ""; return; }
     clearHint();
     const q = document.createElement("div"); q.className = "q"; q.textContent = text;
     chat.appendChild(q); pending.push(startThinking());

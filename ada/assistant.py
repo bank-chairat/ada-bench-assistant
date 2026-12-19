@@ -72,6 +72,8 @@ class Assistant:
                 self.mode = cmd["value"]
             elif name == "restart":
                 self.restart()
+            elif name == "clear":
+                self.clear_chat()
             elif name == "ask" and str(cmd.get("text", "")).strip():
                 self.questions.ask(str(cmd["text"]), self.clock.now())
             elif name == "rate" and cmd.get("value") in ("up", "down") and isinstance(cmd.get("qid"), int):
@@ -97,6 +99,12 @@ class Assistant:
         self.log.log("restart", t=0.0)
         self.view.publish_json({"type": "reset"})
         self._maybe_status(force=True)
+
+    def clear_chat(self) -> None:
+        """/clear: empty the chat and drop questions still waiting; the video, parts and tags carry on."""
+        self.questions.flush()
+        self.log.log("clear_chat", t=round(self.clock.now(), 4))
+        self.view.publish_json({"type": "clear"})
 
     @property
     def fps(self) -> float:

@@ -71,6 +71,16 @@ class TestAssistant(unittest.TestCase):
         self.ada.step()
         self.assertEqual(self.frames_logged()[-1]["dropped_total"], 4)
 
+    def test_clear_empties_chat_but_keeps_video_and_parts(self):
+        self.ada.step()
+        parts_before = self.ada.memory.snapshot()[0]
+        self.view._pending = [{"cmd": "clear"}]
+        self.ada.handle_commands()
+        self.assertEqual(self.view.messages[-1], {"type": "clear"})
+        self.assertNotIn({"type": "reset"}, self.view.messages)
+        self.assertEqual(self.ada.memory.snapshot()[0], parts_before)
+        self.assertTrue(any(e["event"] == "clear_chat" for e in self.log.events))
+
     def test_scene_state_updated(self):
         self.ada.step()
         snap = self.ada.scene.snapshot()
