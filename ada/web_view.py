@@ -113,7 +113,9 @@ class WebView:
         await runner.cleanup()
 
     async def _index(self, request: web.Request) -> web.FileResponse:
-        return web.FileResponse(os.path.join(self.web_dir, "index.html"))
+        resp = web.FileResponse(os.path.join(self.web_dir, "index.html"))
+        resp.headers["Cache-Control"] = "no-store"   # always load the newest page after an update
+        return resp
 
     async def _websocket(self, request: web.Request) -> web.WebSocketResponse:
         ws = web.WebSocketResponse()
