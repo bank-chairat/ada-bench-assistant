@@ -858,6 +858,19 @@ predictions-first style from the XOR / carry-chain projects.
 - **Not yet checked:** other archive.org leads from K-12 (arduino_uno, intro-ardu-nano, serial_buttons, HamNation,
   Ben Heck).
 
+### P-37 Do more bench-style Commons pictures raise the bench test? (written 2026-12-18 before any search)
+- **Where it came from:** K-30: 84 checked Commons pictures took the bench test from 7.2% to 22.2%; the model choice
+  did not matter (YOLOE 21.4%).
+- **Setup:** a second Commons round in `data/commons2` (new numbers), skipping every title of round one and every
+  bench test creator (`tools/commons_search.py --skip`, built in). Pick photos of real circuits on a desk
+  (breadboard, perfboard, kit boards), label with drafts plus Claude's fixes, Bank spot-checks, only checked pictures
+  train. Same model and settings as commons_s (YOLO11s, 25 epochs), built on top of kinds_commons. Target: at least
+  150 new checked pictures, so about 230 Commons pictures in all.
+- **Prediction (a guess):** best checkpoint on the locked bench test named right **≥ 27.2%** (commons_s 22.2% plus
+  5 points, the noise on 42 frames).
+- **Pass rule:** ≥ 27.2% → HELD. Score the bench test once per checkpoint kept (milestone), plus the old 9 videos and
+  ElectroCom61 as usual. Report per clip; a gain only on b01 does not count as broad.
+
 ### K-30 Bench test v1: sources and frame rule (D57; written 2026-12-18 before any frame was seen)
 - **Sources:** 6 Wikimedia Commons clips by 6 creators, listed with license and link in
   `experiments/bench_test_v1/sources.csv`. Kept only if the clip's first frame shows a real circuit being built or

@@ -9,6 +9,11 @@ and each file's license and author are recorded next to it.
         --category "Breadboards" --category "Arduino (hardware)" --max 300
    Writes data/commons/candidates.csv, data/commons/thumbs/NNNN.jpg, data/commons/sheets/sheet_XX.jpg
 
+   For a second round use a NEW folder (numbers restart at 0) and skip what earlier rounds and the tests hold:
+    python -I tools/commons_search.py search data/commons2 --skip data/commons/candidates.csv --query "breadboard circuit"
+   Titles in every --skip CSV are left out. Creators of the locked bench test (experiments/bench_test_v1/sources.csv)
+   are always left out, so the bench test stays free of training creators (K-30).
+
 2) Download full files for the numbers you picked:
     python -I tools/commons_search.py fetch data/commons --pick 3,7,12-20
    Writes data/commons/files/NNNN.<ext> and NNNN.json (title, license, author, page link).
@@ -27,6 +32,7 @@ import urllib.request
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "AdaBenchAssistant/0.1 (student research project; https://github.com/bank-chairat)"
 KEEP_MIME = ("image/jpeg", "image/png", "video/webm", "video/ogg")
+BENCH_SOURCES = "experiments/bench_test_v1/sources.csv"
 FIELDS = ["n", "title", "mime", "width", "height", "size", "license", "artist", "page", "url", "thumb"]
 
 
@@ -59,8 +65,28 @@ def pages(gen_params, limit):
         params.update(data["continue"])
 
 
+def skip_lists(skip_files, bench=BENCH_SOURCES):
+    """Titles from earlier rounds' candidates.csv files, and lower-case creator names of the bench test."""
+    titles, creators = set(), set()
+    for path in skip_files:
+        with open(path, encoding="utf-8") as fh:
+            titles |= {r["title"] for r in csv.DictReader(fh) if r.get("title")}
+    if os.path.exists(bench):
+        with open(bench, encoding="utf-8") as fh:
+            creators = {r["creator"].strip().lower() for r in csv.DictReader(fh) if r.get("creator")}
+    return titles, creators
+
+
+def blocked(artist, creators):
+    a = artist.lower()
+    return any(c and c in a for c in creators)
+
+
 def search(args):
     seen, rows = set(), []
+    skip_titles, creators = skip_lists(args.skip)
+    if os.path.exists(os.path.join(args.out, "candidates.csv")):
+        raise SystemExit(f"{args.out}/candidates.csv exists; use a new folder for a new round (numbers restart at 0).")
     gens = [{"generator": "search", "gsrsearch": q, "gsrnamespace": "6", "gsrlimit": "50"} for q in args.query]
     gens += [{"generator": "categorymembers", "gcmtitle": "Category:" + c, "gcmtype": "file", "gcmlimit": "50"}
              for c in args.category]
@@ -68,6 +94,8 @@ def search(args):
         for title, ii in pages(g, args.max):
             md = ii.get("extmetadata", {})
             lic = clean(md.get("LicenseShortName", {}).get("value", ""))
+            if title in skip_titles or blocked(clean(md.get("Artist", {}).get("value", "")), creators):
+                continue
             if title in seen or ii.get("mime") not in KEEP_MIME or ii.get("width", 0) < args.min_width:
                 continue
             if "nd" in lic.lower().replace("-", " ").split() or not lic:
@@ -159,6 +187,7 @@ def main():
     ap.add_argument("--max", type=int, default=300)
     ap.add_argument("--min-width", type=int, default=640)
     ap.add_argument("--pick", default="")
+    ap.add_argument("--skip", action="append", default=[], help="candidates.csv of an earlier round (titles to skip)")
     args = ap.parse_args()
     search(args) if args.cmd == "search" else fetch(args)
 
