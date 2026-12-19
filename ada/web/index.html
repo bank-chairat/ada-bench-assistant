@@ -18,6 +18,7 @@
     --font: "Plex Sans", -apple-system, system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html { font-size: 16px; }
   body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--text); font-size: var(--t-body); line-height: 1.5;
          font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
@@ -43,49 +44,61 @@
   .seg button[aria-checked="true"] { background: var(--soft); color: var(--text); }
   #stats { font-variant-numeric: tabular-nums; }
 
-  /* layout, desktop: parts | handle | video | handle | chat. Drag a handle to resize a panel; drag it far enough in and the
-     panel closes; drag from the edge to open it again. The video's size depends only on the window and the two panels. */
-  main { --pw: 220px; --cw: 360px; display: grid; grid-template-columns: var(--pw) 16px minmax(0, 1fr) 16px var(--cw);
-         padding: 16px; height: 100vh; height: 100dvh; }
-  .partscard { grid-column: 1; grid-row: 1; } #gutter-left { grid-column: 2; grid-row: 1; } .center { grid-column: 3; grid-row: 1; }
-  #gutter-right { grid-column: 4; grid-row: 1; } .chatcard { grid-column: 5; grid-row: 1; }
-  body.no-parts .partscard, body.no-chat .chatcard { display: none; }
-  .gutter { position: relative; cursor: col-resize; touch-action: none; outline: none; }
-  .gutter::after { content: ""; position: absolute; top: 12px; bottom: 12px; left: 7px; width: 2px; border-radius: 2px; background: transparent; transition: background .1s; }
-  .gutter:hover::after, .gutter:focus-visible::after, .gutter.dragging::after { background: #c4c4c4; }
-  body.resizing { cursor: col-resize; user-select: none; }
+  /* layout: video | handle | chat. The video is the main thing: it takes all the space the chat and the parts strip leave.
+     Drag the handle left of the chat to resize it (far right closes it, from the edge opens it).
+     Drag the line above the parts strip up to make it taller (at most 40% of the column) or down to fold it. */
+  main { --cw: 360px; display: grid; grid-template-columns: minmax(0, 1fr) 16px var(--cw); padding: 16px; height: 100vh; height: 100dvh; }
+  .center { grid-column: 1; grid-row: 1; } #gutter-chat { grid-column: 2; grid-row: 1; } .chatcard { grid-column: 3; grid-row: 1; }
+  body.no-chat .chatcard { display: none; }
+  .gutter { position: relative; touch-action: none; outline: none; }
+  .gutter.v { cursor: col-resize; }
+  .gutter.v::after { content: ""; position: absolute; top: 12px; bottom: 12px; left: 7px; width: 2px; border-radius: 2px; background: transparent; transition: background .1s; }
+  .gutter.h { cursor: row-resize; height: 14px; flex: none; margin: -2px 0 -2px; }
+  .gutter.h::after { content: ""; position: absolute; left: 50%; top: 5px; width: 48px; height: 4px; margin-left: -24px; border-radius: 2px; background: #dcdcdc; transition: background .1s; }
+  .gutter:hover::after, .gutter:focus-visible::after, .gutter.dragging::after { background: #b8b8b8; }
+  body.resizing { user-select: none; } body.resizing.v { cursor: col-resize; } body.resizing.h { cursor: row-resize; }
   body.resizing #video img { pointer-events: none; }
-  .center { display: flex; flex-direction: column; gap: 12px; min-height: 0; min-width: 0; }
-  #video { flex: 1 1 auto; min-height: 200px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .center { display: flex; flex-direction: column; gap: 10px; min-height: 0; min-width: 0; }
+  #video { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
   #video img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; border-radius: 12px; }
   #video .waiting { color: var(--muted); }
-  .controls { display: flex; align-items: center; gap: 8px; }
+  .controls { display: flex; align-items: center; gap: 8px; flex: none; }
   .controls #state { margin-left: auto; margin-right: 4px; color: var(--muted); font-size: var(--t-small); }
   .iconbtn { width: 44px; height: 44px; border: 0; background: none; border-radius: 10px; color: var(--muted); cursor: pointer;
              display: flex; align-items: center; justify-content: center; flex: none; }
   .iconbtn .icon { width: 18px; height: 18px; }
-  .iconbtn:hover { color: var(--text); background: var(--soft); }
+  .iconbtn:hover:not(:disabled) { color: var(--text); background: var(--soft); }
+  .iconbtn:disabled { opacity: .3; cursor: default; }
   .iconbtn.toggle[aria-pressed="true"] { color: var(--text); }
-  #partsopen, .grab, #backdrop { display: none; }
+  /* small screens: not designed yet */
+  #mobile-note { display: none; }
+  @media (max-width: 760px) {
+    main { display: none; }
+    #mobile-note { display: flex; height: 100vh; height: 100dvh; align-items: center; justify-content: center; padding: 24px; text-align: center; color: var(--muted); }
+  }
   .controls details.more summary { color: var(--muted); }
   kbd { font: inherit; font-size: var(--t-small); color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; line-height: 1.5; }
   #scene .chip kbd { margin-left: 8px; }
-  /* parts panel: one block per kind, the list scrolls inside the panel if a bench has very many parts */
-  .partscard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
-  .cardhead { display: flex; align-items: center; padding: 6px 6px 6px 16px; border-bottom: 1px solid var(--line); min-height: 57px; }
-  .cardhead h2 { font-size: var(--t-h2); font-weight: 400; margin: 0; letter-spacing: -0.01em; white-space: nowrap; }
-  .cardhead .count { color: var(--muted); font-size: var(--t-small); margin-left: 8px; margin-right: auto; }
-  .partsbody { flex: 1; overflow-y: auto; padding: 12px 14px 14px; min-height: 0; }
-  .parthint { color: var(--muted); font-size: var(--t-small); margin: 0 0 12px; }
-  #scene { display: flex; flex-direction: column; gap: 14px; }
-  #scene .group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  #scene .kind { width: 100%; color: var(--muted); font-size: var(--t-small); }
-  #scene .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 0 8px 0 14px; min-height: 40px; display: inline-flex; align-items: center; cursor: pointer; font-size: var(--t-body); }
+  /* parts strip under the video: chips fill top to bottom, then left to right; ‹ › page through what does not fit */
+  .partscard { --ph: 108px; height: var(--ph); flex: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+               display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+  .partscard.folded { height: auto; }
+  .partscard.folded #scene { display: none; }
+  .cardhead { display: flex; align-items: center; gap: 8px; padding: 2px 4px 0 14px; flex: none; }
+  .cardhead h2 { font-size: var(--t-body); font-weight: 400; margin: 0; white-space: nowrap; }
+  .cardhead .count { color: var(--muted); font-size: var(--t-small); }
+  .cardhead .parthint { color: var(--muted); font-size: var(--t-small); margin: 0 auto 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cardhead .iconbtn { width: 40px; height: 40px; }
+  #scene { flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, 44px); grid-auto-columns: max-content;
+           gap: 6px 8px; padding: 2px 14px 12px; overflow-x: auto; overflow-y: hidden; scroll-behavior: smooth; scrollbar-width: none; align-content: start; }
+  #scene::-webkit-scrollbar { display: none; }
+  #scene .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 0 8px 0 14px; height: 44px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; }
   #scene .chip:hover { border-color: var(--ink); }
   #scene .chip b, #chat .tag { font-weight: 400; letter-spacing: 0.06em; }
-  #scene .chip b { margin-right: 5px; }
-  #scene .chip.unsure { border-style: dashed; color: var(--muted); }
-  #scene .empty { color: var(--muted); }
+  #scene .chip .k { color: var(--muted); font-size: var(--t-small); }
+  #scene .chip.unsure { border-style: dashed; }
+  #scene .chip.unsure b { color: var(--muted); }
+  #scene .empty { color: var(--muted); align-self: center; }
 
   /* chat */
   .chatcard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; min-height: 0; }
@@ -140,59 +153,13 @@
   #send:hover { background: #3a3a3a; }
   #send .icon { width: 18px; height: 18px; stroke-width: 1.8; }
 
-  /* phone: one hand. Video fixed at the top, chat fills the middle, question box at the bottom where the thumb is.
-     Parts open as a sheet from the bottom; tapping a part fills in the question and closes the sheet. */
-  @media (max-width: 760px) {
-    body { overflow: hidden; }
-    main { display: flex; flex-direction: column; padding: 0; height: 100vh; height: 100dvh; }
-    .gutter, .iconbtn.toggle, #closechat, kbd { display: none; }
-    .center { flex: none; padding: 8px 8px 0; gap: 4px; }
-    #video { flex: none; min-height: 0; aspect-ratio: 16 / 9; max-height: 42dvh; }
-    #video img { border-radius: 10px; }
-    .controls .btn { min-height: 44px; padding: 0 14px; }
-    details.more .panel { top: 50px; bottom: auto; }
-    body.no-chat .chatcard, body.no-parts .partscard { display: flex; }
-    .chatcard { flex: 1; min-height: 0; margin-top: 8px; border-radius: 16px 16px 0 0; border-bottom: 0; }
-    .chathead { min-height: 0; padding: 4px 4px 4px 16px; }
-    .chatcard h2 { font-size: var(--t-body); color: var(--muted); }
-    #chat { padding: 12px; }
-    #askform { padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
-    #partsopen { display: inline-flex; flex: none; padding: 0 12px; min-height: 48px; gap: 6px; }
-    #partsopen .n { color: var(--muted); font-size: var(--t-small); }
-    #ask { font-size: 16px; }   /* 16 px stops iPhone zooming into the box */
-    /* parts sheet */
-    .partscard { position: fixed; left: 0; right: 0; bottom: 0; max-height: 78dvh; z-index: 20; border-radius: 16px 16px 0 0;
-                 transform: translateY(105%); transition: transform .2s ease; box-shadow: 0 -8px 30px rgba(0,0,0,.12); }
-    body.sheet-open .partscard { transform: none; }
-    #backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 19; }
-    body.sheet-open #backdrop { display: block; }
-    .grab { display: block; width: 40px; height: 4px; border-radius: 2px; background: #cfcfcf; margin: 8px auto 0; }
-    .cardhead { border-bottom: 0; touch-action: none; }
-    .partsbody { padding: 0 16px calc(16px + env(safe-area-inset-bottom)); }
-    #scene .chip { min-height: 44px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .partscard { transition: none; } }
 </style>
 </head>
 <body>
 <main id="main">
-  <aside class="partscard" id="parts" aria-label="Parts on screen">
-    <div class="grab"></div>
-    <div class="cardhead" id="partshead">
-      <h2>Parts</h2><span class="count" id="partcount"></span>
-      <button class="iconbtn" id="closeparts" type="button" aria-label="Close parts" title="Close parts"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
-    <div class="partsbody">
-      <p class="parthint" id="parthint">Click one, or press its number. Dashed means Ada is unsure.</p>
-      <div id="scene"><span class="empty">No parts yet</span></div>
-    </div>
-  </aside>
-  <div class="gutter" id="gutter-left" role="separator" aria-orientation="vertical" aria-label="Resize the parts panel" tabindex="0"
-       title="Drag to resize, double click to open or close"></div>
   <div class="center">
     <div id="video"><span class="waiting">Waiting for video…</span></div>
     <div class="controls">
-      <button class="iconbtn toggle" id="showparts" type="button" aria-pressed="true" aria-label="Parts panel" title="Parts panel"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
       <button class="btn" id="play"><span class="lbl">Pause</span><kbd>Space</kbd></button>
       <button class="btn" id="again">Play again<kbd>R</kbd></button>
       <span id="state">Connecting</span>
@@ -209,22 +176,32 @@
       </details>
       <button class="iconbtn toggle" id="showchat" type="button" aria-pressed="true" aria-label="Chat panel" title="Chat panel"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
     </div>
+    <div class="gutter h" id="gutter-parts" role="separator" aria-orientation="horizontal" aria-label="Resize the parts strip" tabindex="0"
+         title="Drag up for more rows, down to fold. Double click to fold or open."></div>
+    <section class="partscard" id="parts" aria-label="Parts on screen">
+      <div class="cardhead">
+        <h2>Parts</h2><span class="count" id="partcount"></span>
+        <p class="parthint">Click one, or press its number. Dashed means Ada is unsure.</p>
+        <button class="iconbtn" id="prevparts" type="button" aria-label="Previous parts" title="Previous parts"><svg class="icon" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="iconbtn" id="nextparts" type="button" aria-label="More parts" title="More parts"><svg class="icon" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div id="scene"><span class="empty">No parts yet</span></div>
+    </section>
   </div>
-  <div class="gutter" id="gutter-right" role="separator" aria-orientation="vertical" aria-label="Resize the chat panel" tabindex="0"
+  <div class="gutter v" id="gutter-chat" role="separator" aria-orientation="vertical" aria-label="Resize the chat panel" tabindex="0"
        title="Drag to resize, double click to open or close"></div>
   <section class="chatcard" id="chatcard">
     <div class="chathead"><h2>Ask Ada</h2><button class="btn" id="clearchat" type="button">Clear chat<kbd>C</kbd></button>
       <button class="iconbtn" id="closechat" type="button" aria-label="Close chat" title="Close chat"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div id="chat"><p class="hint">Ask about the bench or a part, like<br>"What do you see?" or "What does D2 do?"</p></div>
     <form id="askform">
-      <button class="btn" id="partsopen" type="button" aria-label="Show parts">Parts <span class="n" id="partcount2"></span></button>
       <div class="askwrap"><input id="ask" autocomplete="off" placeholder="Ask a question…">
         <button id="askclear" type="button" aria-label="Clear what you typed" title="Clear what you typed (Esc)"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <button id="send" aria-label="Ask" title="Ask"><svg class="icon" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
     </form>
   </section>
 </main>
-<div id="backdrop"></div>
+<p id="mobile-note">Mobile view is in development.<br>Please open Ada on a wider screen.</p>
 <script>
   const video = document.getElementById("video");
   const stats = document.getElementById("stats");
@@ -328,31 +305,25 @@
       for (const t of msg.tracks) if (!numberOf.has(t.tag)) {
         let n = 1; const used = new Set(numberOf.values()); while (used.has(n)) n++; numberOf.set(t.tag, n);
       }
-      for (const id of ["partcount", "partcount2"]) document.getElementById(id).textContent = msg.tracks.length ? msg.tracks.length : "";
+      document.getElementById("partcount").textContent = msg.tracks.length ? msg.tracks.length : "";
       const tracks = [...msg.tracks].sort((a, b) => numberOf.get(a.tag) - numberOf.get(b.tag));
-      const groups = new Map();       // kind -> its tracks, kinds in order of their lowest number
+      // grouped by kind (kinds in order of their lowest number), then by number
+      const firstOf = new Map();
+      for (const tr of tracks) { const k = kindOf(tr); if (!firstOf.has(k)) firstOf.set(k, numberOf.get(tr.tag)); }
+      tracks.sort((a, b) => firstOf.get(kindOf(a)) - firstOf.get(kindOf(b)) || numberOf.get(a.tag) - numberOf.get(b.tag));
       for (const tr of tracks) {
-        const kind = tr.label.startsWith(tr.tag) ? tr.label.slice(tr.tag.length).replace(/^[\s·:-]+/, "") : tr.label;
-        if (!groups.has(kind)) groups.set(kind, []);
-        groups.get(kind).push(tr);
+        const kind = kindOf(tr), n = numberOf.get(tr.tag), pct = Math.round(tr.conf * 100);
+        const chip = document.createElement("button"); chip.className = "chip" + (tr.conf < 0.5 ? " unsure" : ""); chip.type = "button";
+        const b = document.createElement("b"); b.textContent = tr.tag;
+        const k = document.createElement("span"); k.className = "k"; k.textContent = kind === "board/module" ? "board" : kind;
+        const kb = document.createElement("kbd"); kb.textContent = n;
+        chip.append(b, k, kb);
+        chip.title = `${tr.tag}, ${kind}, ${pct}% sure. Click to ask what it does.`;
+        chip.dataset.n = n;
+        chip.onclick = () => askAbout(tr.tag);
+        scene.appendChild(chip);
       }
-      for (const [kind, list] of groups) {
-        const row = document.createElement("div"); row.className = "group";
-        const name = document.createElement("span"); name.className = "kind"; name.textContent = kindName(kind, list.length);
-        row.appendChild(name);
-        for (const tr of list) {
-          const n = numberOf.get(tr.tag), pct = Math.round(tr.conf * 100);
-          const chip = document.createElement("button"); chip.className = "chip" + (tr.conf < 0.5 ? " unsure" : ""); chip.type = "button";
-          const b = document.createElement("b"); b.textContent = tr.tag;
-          const k = document.createElement("kbd"); k.textContent = n;
-          chip.append(b, k);
-          chip.title = `${tr.tag}, ${kind}, ${pct}% sure. Click to ask what it does.`;
-          chip.dataset.n = n;
-          chip.onclick = () => askAbout(tr.tag);
-          row.appendChild(chip);
-        }
-        scene.appendChild(row);
-      }
+      pager();
     }
   }
   connect();
@@ -369,80 +340,77 @@
     const tag = tagOf(Number(m[2])); if (!tag) return;
     askBox.value = v.slice(0, m.index) + m[1] + tag + " ";
   });
-  // ---- Panels. Desktop: drag handles resize, drag far in closes, drag from the edge opens; widths remembered.
-  //      Phone: parts is a bottom sheet; chat is always shown. ----
+  // ---- Chat panel (drag to resize, far right closes, from the edge opens) and parts strip (drag up for more rows,
+  //      down to fold). Sizes are remembered in this browser if it allows. The video always keeps most of the space. ----
   const body = document.body, mainEl = document.getElementById("main"), partsCard = document.getElementById("parts");
-  const phone = window.matchMedia("(max-width: 760px)");
+  const centerEl = document.querySelector(".center");
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
                   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-  const LIM = { parts: { min: 170, max: 480, close: 110 }, chat: { min: 300, max: 720, close: 220 } };
-  const VIDEO_MIN = 320;
-  const panel = {
-    parts: { open: store.get("ada-parts") ? store.get("ada-parts") === "open" : innerWidth >= 1100, w: Number(store.get("ada-parts-w")) || 220 },
-    chat:  { open: store.get("ada-chat") !== "closed", w: Number(store.get("ada-chat-w")) || 360 },
-  };
+  const CHAT = { min: 300, max: 720, close: 220 }, VIDEO_MIN_W = 480;
+  const PARTS = { min: 108, fold: 76, share: 0.4 };   // one row tall at least; at most 40% of the video column
+  const chatP = { open: store.get("ada-chat") !== "closed", w: Number(store.get("ada-chat-w")) || 360 };
+  const partsP = { folded: store.get("ada-parts-folded") === "yes", h: Number(store.get("ada-parts-h")) || PARTS.min };
   function layout() {
-    for (const which of ["parts", "chat"]) {
-      body.classList.toggle("no-" + which, !panel[which].open);
-      document.getElementById("show" + which).setAttribute("aria-pressed", panel[which].open);
-      store.set("ada-" + which, panel[which].open ? "open" : "closed");
-      store.set("ada-" + which + "-w", Math.round(panel[which].w));
-    }
-    mainEl.style.setProperty("--pw", (panel.parts.open ? panel.parts.w : 0) + "px");
-    mainEl.style.setProperty("--cw", (panel.chat.open ? panel.chat.w : 0) + "px");
+    body.classList.toggle("no-chat", !chatP.open);
+    document.getElementById("showchat").setAttribute("aria-pressed", chatP.open);
+    mainEl.style.setProperty("--cw", (chatP.open ? chatP.w : 0) + "px");
+    const maxH = Math.max(PARTS.min, centerEl.clientHeight * PARTS.share);
+    partsP.h = Math.min(Math.max(partsP.h, PARTS.min), maxH);
+    partsCard.classList.toggle("folded", partsP.folded);
+    partsCard.style.setProperty("--ph", partsP.h + "px");
+    store.set("ada-chat", chatP.open ? "open" : "closed"); store.set("ada-chat-w", Math.round(chatP.w));
+    store.set("ada-parts-folded", partsP.folded ? "yes" : "no"); store.set("ada-parts-h", Math.round(partsP.h));
+    pager();
   }
-  function setPanel(which, open) { panel[which].open = open; layout(); }
-  layout();
-  for (const which of ["parts", "chat"]) {
-    document.getElementById("show" + which).onclick = () => setPanel(which, !panel[which].open);
-    document.getElementById("close" + which).onclick = () => phone.matches && which === "parts" ? sheet(false) : setPanel(which, false);
-  }
-  function dragHandle(el, which) {
-    const other = which === "parts" ? "chat" : "parts";
+  function setChat(open) { chatP.open = open; layout(); }
+  document.getElementById("showchat").onclick = () => setChat(!chatP.open);
+  document.getElementById("closechat").onclick = () => setChat(false);
+  function onDrag(el, dir, move) {
     el.addEventListener("pointerdown", (e) => {
-      if (phone.matches) return;
-      el.setPointerCapture(e.pointerId); el.classList.add("dragging"); body.classList.add("resizing");
-      const r = mainEl.getBoundingClientRect();
-      const move = (ev) => {
-        const w = which === "parts" ? ev.clientX - r.left - 16 - 8 : r.right - 16 - 8 - ev.clientX;
-        if (w < LIM[which].close) { panel[which].open = false; }
-        else {
-          const room = r.width - 32 - 32 - (panel[other].open ? panel[other].w : 0) - VIDEO_MIN;
-          panel[which].open = true;
-          panel[which].w = Math.max(LIM[which].min, Math.min(w, LIM[which].max, room));
-        }
-        layout();
-      };
-      const up = () => { el.classList.remove("dragging"); body.classList.remove("resizing");
-                         el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); };
-      el.addEventListener("pointermove", move); el.addEventListener("pointerup", up);
-    });
-    el.addEventListener("dblclick", () => setPanel(which, !panel[which].open));
-    el.addEventListener("keydown", (e) => {     // keyboard: arrows resize, Enter opens or closes
-      const grow = which === "parts" ? "ArrowRight" : "ArrowLeft", shrink = which === "parts" ? "ArrowLeft" : "ArrowRight";
-      if (e.key === "Enter") { setPanel(which, !panel[which].open); }
-      else if (e.key === grow || e.key === shrink) {
-        e.preventDefault(); e.stopPropagation();
-        panel[which].open = true;
-        panel[which].w = Math.max(LIM[which].min, Math.min(panel[which].w + (e.key === grow ? 24 : -24), LIM[which].max));
-        layout();
-      }
+      el.setPointerCapture(e.pointerId); el.classList.add("dragging"); body.classList.add("resizing", dir);
+      const r = (dir === "v" ? mainEl : centerEl).getBoundingClientRect();
+      const mv = (ev) => { move(ev, r); layout(); };
+      const up = () => { el.classList.remove("dragging"); body.classList.remove("resizing", dir);
+                         el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); };
+      el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up);
     });
   }
-  dragHandle(document.getElementById("gutter-left"), "parts");
-  dragHandle(document.getElementById("gutter-right"), "chat");
-  // phone: parts sheet
-  function sheet(open) { body.classList.toggle("sheet-open", open); }
-  document.getElementById("partsopen").onclick = () => sheet(true);
-  document.getElementById("backdrop").onclick = () => sheet(false);
-  (function swipeDown() {   // drag the sheet's top down to close it
-    const head = document.getElementById("partshead"); let y0 = null;
-    head.addEventListener("pointerdown", (e) => { if (phone.matches) y0 = e.clientY; });
-    head.addEventListener("pointerup", (e) => { if (y0 !== null && e.clientY - y0 > 50) sheet(false); y0 = null; });
-  })();
-  const syncHint = () => { document.getElementById("parthint").textContent = phone.matches
-      ? "Tap a part to ask about it. Dashed means Ada is unsure." : "Click one, or press its number. Dashed means Ada is unsure."; };
-  syncHint(); phone.addEventListener("change", () => { syncHint(); sheet(false); });
+  const gChat = document.getElementById("gutter-chat"), gParts = document.getElementById("gutter-parts");
+  onDrag(gChat, "v", (ev, r) => {
+    const w = r.right - 16 - 8 - ev.clientX;
+    if (w < CHAT.close) { chatP.open = false; return; }
+    chatP.open = true; chatP.w = Math.max(CHAT.min, Math.min(w, CHAT.max, r.width - 48 - VIDEO_MIN_W));
+  });
+  onDrag(gParts, "h", (ev, r) => {
+    const h = r.bottom - ev.clientY - 7;
+    if (h < PARTS.fold) { partsP.folded = true; return; }
+    partsP.folded = false; partsP.h = h;
+  });
+  gChat.addEventListener("dblclick", () => setChat(!chatP.open));
+  gParts.addEventListener("dblclick", () => { partsP.folded = !partsP.folded; layout(); });
+  gChat.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") setChat(!chatP.open);
+    else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation();
+      chatP.open = true; chatP.w = Math.max(CHAT.min, Math.min(chatP.w + (e.key === "ArrowLeft" ? 24 : -24), CHAT.max)); layout(); }
+  });
+  gParts.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { partsP.folded = !partsP.folded; layout(); }
+    else if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); e.stopPropagation();
+      partsP.folded = false; partsP.h += e.key === "ArrowUp" ? 50 : -50; layout(); }
+  });
+  // ‹ › paging: one page is the visible width of the strip
+  const prevB = document.getElementById("prevparts"), nextB = document.getElementById("nextparts");
+  function pager() {
+    const over = scene.scrollWidth > scene.clientWidth + 2 && !partsP.folded;
+    prevB.hidden = nextB.hidden = !over;
+    prevB.disabled = scene.scrollLeft <= 2;
+    nextB.disabled = scene.scrollLeft + scene.clientWidth >= scene.scrollWidth - 2;
+  }
+  prevB.onclick = () => { scene.scrollLeft -= scene.clientWidth * 0.9; };
+  nextB.onclick = () => { scene.scrollLeft += scene.clientWidth * 0.9; };
+  scene.addEventListener("scroll", pager);
+  window.addEventListener("resize", layout);
+  layout();
   function clearChat() { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ cmd: "clear" })); }
   document.getElementById("clearchat").onclick = clearChat;
   const askWrap = askBox.parentElement;
@@ -455,19 +423,12 @@
     digits = "";
     if (chip) chip.click();
   }
-  // "LED" x 5 -> "LEDs"; "switch" x 1 -> "Switch"
-  function kindName(kind, n) {
-    const names = { "board/module": ["Board", "Boards"], "switch": ["Switch", "Switches"], "LED": ["LED", "LEDs"], "other": ["Other", "Other"] };
-    if (names[kind]) return names[kind][n > 1 ? 1 : 0];
-    const cap = kind.charAt(0).toUpperCase() + kind.slice(1);
-    return n > 1 ? cap + "s" : cap;
-  }
-  function askAbout(tag) { askBox.value = `what does ${tag} do?`; syncAskClear(); if (phone.matches) sheet(false); askBox.focus(); }
+  const kindOf = (tr) => tr.label.startsWith(tr.tag) ? tr.label.slice(tr.tag.length).replace(/^[\s·:-]+/, "") : tr.label;
+  function askAbout(tag) { askBox.value = `what does ${tag} do?`; syncAskClear(); askBox.focus(); }
   // Keys for quick control. Ignored while typing, except Esc, which leaves the box.
   document.addEventListener("keydown", (e) => {
     const typing = e.target.tagName === "INPUT";
     // Esc in the box: first empties what you typed, then (box already empty) leaves the box
-    if (e.key === "Escape" && body.classList.contains("sheet-open")) { sheet(false); return; }
     if (e.key === "Escape" && typing) { if (e.target.value) { e.target.value = ""; syncAskClear(); } else e.target.blur(); return; }
     if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === " ") { e.preventDefault(); playBtn.click(); }
