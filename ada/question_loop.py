@@ -56,7 +56,7 @@ class QuestionLoop:
         rag = None
         if ans["kind"] == "part":
             if self.kb is not None and self.writer is not None:
-                ans, rag = self._rag(text, res, parts, ans)
+                ans, rag = self._rag(text, res, parts, ans, qid)
             elif not ans["text"]:
                 ans = dict(ans, text="I have no notes to answer that yet (the knowledge base is off).")
         ms = round((time.monotonic() - start) * 1000, 2)
@@ -67,7 +67,18 @@ class QuestionLoop:
         self.view.publish_json({"type": "answer", "qid": qid, "question": text, "text": ans["text"], "tags": ans["tags"],
                                 "sources": ans.get("sources", []), "t": round(t, 2)})
 
-    def _rag(self, text, res, parts, ans):
+    def _drafter(self, qid: int):
+        """Send the answer-so-far to the page at most every 0.3 s, marked as a draft (not yet checked)."""
+        last = [0.0]
+
+        def on_text(text: str) -> None:
+            now = time.monotonic()
+            if now - last[0] >= 0.3:
+                last[0] = now
+                self.view.publish_json({"type": "draft", "qid": qid, "text": text})
+        return on_text
+
+    def _rag(self, text, res, parts, ans, qid: int = 0):
         """Retrieve -> write -> check (D13). Returns the answer and a log record of every stage."""
         kind = res.kind
         part_line = "not identified"
@@ -95,7 +106,7 @@ class QuestionLoop:
         prompt = rag_writer.build_prompt(asked, part_line, passages)
         t1 = time.monotonic()
         try:
-            raw = self.writer.write(prompt)
+            raw = self.writer.write(prompt, on_text=self._drafter(qid))
         except Exception as e:
             rec["error"] = f"write: {e}"
             return dict(ans, text="The language model is offline (is Ollama running?)."), rec

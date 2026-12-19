@@ -25,17 +25,34 @@ def build_prompt(question: str, part_line: str, passages: list[str]) -> str:
     return f"Part on the bench: {part_line}\n\nPassages:\n{numbered}\n\nQuestion: {question}"
 
 
+# Keep the model in memory between questions; loading it from disk again costs 10 to 40 s on an 8 GB Mac.
+KEEP_ALIVE = "30m"
+
+
 class OllamaWriter:
     def __init__(self, model: str = "qwen3.5:4b", url: str = "http://127.0.0.1:11434", timeout: float = 120):
         self.model, self.url, self.timeout = model, url, timeout
 
-    def write(self, prompt: str) -> str:
-        body = {"model": self.model, "stream": False, "think": False, "options": {"temperature": 0.1, "num_ctx": 4096},
+    def write(self, prompt: str, on_text=None) -> str:
+        """The whole answer. on_text(text_so_far) is called as words arrive (streaming), so the page can show a
+        draft while the model is still writing; the checker still sees only the finished answer."""
+        body = {"model": self.model, "stream": True, "think": False, "keep_alive": KEEP_ALIVE,
+                "options": {"temperature": 0.1, "num_ctx": 4096},
                 "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]}
         req = urllib.request.Request(f"{self.url}/api/chat", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
+        text = ""
         with urllib.request.urlopen(req, timeout=self.timeout) as r:
-            return tidy(json.load(r)["message"]["content"].strip())
+            for line in r:                      # one JSON object per line
+                if not line.strip():
+                    continue
+                part = json.loads(line)
+                text += part.get("message", {}).get("content", "")
+                if on_text and not part.get("done"):
+                    on_text(text)
+                if part.get("done"):
+                    break
+        return tidy(text.strip())
 
 
 UNSURE = "I'm not sure"
@@ -56,7 +73,7 @@ def tidy(answer: str) -> str:
 class FakeWriter:
     """Answers with the first sentence of passage 1 and cites it (tests, and a no-model baseline)."""
 
-    def write(self, prompt: str) -> str:
+    def write(self, prompt: str, on_text=None) -> str:
         m = re.search(r"^\[1\] (.+?[.!?])(\s|$)", prompt, re.M)
         return f"{m.group(1)} [1]" if m else "I'm not sure, my notes don't cover that."
 

@@ -54,7 +54,7 @@ class OllamaEmbedder:
         self.model, self.url, self.timeout = model, url, timeout
 
     def embed(self, texts: list[str]) -> list[list[float]]:
-        req = urllib.request.Request(f"{self.url}/api/embed", data=json.dumps({"model": self.model, "input": texts}).encode(),
+        req = urllib.request.Request(f"{self.url}/api/embed", data=json.dumps({"model": self.model, "input": texts, "keep_alive": "30m"}).encode(),
                                      headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=self.timeout) as r:
             return json.load(r)["embeddings"]

@@ -106,6 +106,35 @@ class TestLoop(unittest.TestCase):
         self.assertIn("offline", view.messages[-1]["text"])
 
 
+class TestStreaming(unittest.TestCase):
+    def test_ollama_writer_streams_and_returns_whole_answer(self):
+        import json
+        import threading
+        from http.server import BaseHTTPRequestHandler, HTTPServer
+        from ada.rag_writer import OllamaWriter
+
+        class H(BaseHTTPRequestHandler):
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                assert body["stream"] is True and body["keep_alive"]
+                self.send_response(200)
+                self.end_headers()
+                for piece in ["The longer ", "leg is the anode [1]."]:
+                    self.wfile.write((json.dumps({"message": {"content": piece}, "done": False}) + "\n").encode())
+                self.wfile.write((json.dumps({"message": {"content": ""}, "done": True}) + "\n").encode())
+
+            def log_message(self, *a):
+                pass
+
+        srv = HTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        seen = []
+        out = OllamaWriter(url=f"http://127.0.0.1:{srv.server_port}").write("q", on_text=seen.append)
+        srv.shutdown()
+        self.assertEqual(out, "The longer leg is the anode [1].")
+        self.assertEqual(seen, ["The longer ", "The longer leg is the anode [1]."])
+
+
 class TestRatings(unittest.TestCase):
     def test_question_id_on_answer_and_rating_read_back(self):
         from ada.event_log import EventLog

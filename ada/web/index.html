@@ -25,6 +25,8 @@
   #askform { display: flex; gap: 6px; }
   #chat .src { color: #777; font-size: 12px; margin-top: 4px; }
   #chat .thinking { color: #777; font-style: italic; }
+  #chat .draft { color: #555; font-style: normal; }
+  #chat .draft .checking { color: #999; font-size: 12px; font-style: italic; }
   #chat .rate { margin-top: 4px; }
   #chat .rate button { border: 1px solid #ccc; background: #fff; border-radius: 4px; cursor: pointer; padding: 0 6px; }
   #chat .rate button.on { background: #dfe8ff; border-color: #88a; }
@@ -102,7 +104,9 @@
       chat.innerHTML = ""; scene.innerHTML = "";
       pending.forEach(stopThinking); pending.length = 0;
     } else if (msg.type === "answer") {
-      const wait = pending.shift();
+      let i = pending.findIndex(p => p.qid === msg.qid);
+      if (i < 0) i = 0;
+      const wait = pending.splice(i, 1)[0];
       if (wait) stopThinking(wait);
       const a = document.createElement("div"); a.className = "a"; a.textContent = msg.text;
       if (msg.sources && msg.sources.length) {
@@ -114,6 +118,17 @@
       if (msg.qid) a.appendChild(rateButtons(msg.qid));
       if (wait) wait.el.replaceWith(a); else chat.appendChild(a);
       chat.scrollTop = chat.scrollHeight;
+    } else if (msg.type === "draft") {
+      // The model's answer so far: shown greyed until the checker has passed the finished answer.
+      const w = pending.find(p => p.qid === msg.qid) || pending[0];
+      if (w) {
+        stopThinking(w); w.qid = msg.qid;
+        w.el.className = "a draft";
+        w.el.textContent = msg.text;
+        const c = document.createElement("div"); c.className = "checking"; c.textContent = "writing, not checked yet";
+        w.el.appendChild(c);
+        chat.scrollTop = chat.scrollHeight;
+      }
     } else if (msg.type === "scene") {
       scene.innerHTML = "";
       for (const tr of msg.tracks) {
