@@ -35,7 +35,22 @@ class OllamaWriter:
         req = urllib.request.Request(f"{self.url}/api/chat", data=json.dumps(body).encode(),
                                      headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=self.timeout) as r:
-            return json.load(r)["message"]["content"].strip()
+            return tidy(json.load(r)["message"]["content"].strip())
+
+
+UNSURE = "I'm not sure"
+
+
+def tidy(answer: str) -> str:
+    """If the model says it is not sure somewhere after a preamble, move that sentence to the front: the user should
+    read "not sure" first, and the checker treats an answer that starts with it as unsure."""
+    i = answer.find(UNSURE)
+    if i <= 0:
+        return answer
+    end = answer.find(".", i)
+    end = len(answer) if end < 0 else end + 1
+    rest = (answer[:i] + answer[end:]).strip()
+    return answer[i:end].strip() + (" " + rest if rest else "")
 
 
 class FakeWriter:
@@ -54,12 +69,49 @@ def _nums(text: str) -> list[str]:
     return [n.replace(",", "") if re.fullmatch(r"\d{1,3}(,\d{3})+", n) else n for n in NUM.findall(text)]
 
 
+def _num(s: str) -> float:
+    return float(s.replace(",", "."))
+
+
+ARITH = re.compile(r"([\d.,()+\-*/x× ]*\d[\d.,()+\-*/x× ]*)\s*(?:=|≈)\s*(\d+(?:[.,]\d+)*)")
+
+
+def _worked(text: str, allowed: set[str]) -> set[str]:
+    """Numbers the answer worked out in the open, like "(9 - 3) / 0.02 = 300": accepted when every number on the
+    left is allowed and the sum really gives the right side (within 2%)."""
+    out = set()
+    for expr, result in ARITH.findall(text):
+        expr = expr.strip()
+        if "**" in expr or not re.search(r"[+\-*/x×]", expr) or any(n not in allowed and not _scaled(n, allowed) for n in _nums(expr)):
+            continue
+        try:
+            val = eval(re.sub(r"[x×]", "*", expr.replace(",", "")), {"__builtins__": {}}, {})
+        except Exception:
+            continue
+        r = _num(result.replace(",", "") if re.fullmatch(r"\d{1,3}(,\d{3})+", result) else result)
+        if isinstance(val, (int, float)) and val and abs(val - r) <= 0.02 * abs(val):
+            out.add(result.replace(",", "") if re.fullmatch(r"\d{1,3}(,\d{3})+", result) else result)
+    return out
+
+
+def _scaled(n: str, allowed: set[str]) -> bool:
+    """10 nF = 10000 pF, 0.02 A = 20 mA: a factor of 1000 from an allowed number is a unit change, not a new fact."""
+    try:
+        v = _num(n)
+        vals = {_num(a) for a in allowed}
+    except ValueError:
+        return False
+    return any(abs(v - a * f) <= 1e-9 * max(v, 1) for a in vals for f in (1000, 0.001))
+
+
 def check(answer: str, passages: list[str], question: str = "") -> tuple[bool, str]:
-    """(ok, reason). Every number in the answer must appear in a passage or the question; a citation is required
-    unless the model said it is not sure. An unsure answer may add help, and its numbers are checked too."""
+    """(ok, reason). Every number in the answer must appear in a passage or the question, be a unit change of one
+    (x1000), or be worked out in the answer from such numbers. A citation is required unless the model said it is not
+    sure. An unsure answer may add help, and its numbers are checked too."""
     allowed = set(_nums(" ".join(passages) + " " + question))
+    allowed |= _worked(re.sub(r"\[\d+\]", "", answer), allowed)
     cited = {int(n) for n in re.findall(r"\[(\d+)\]", answer)}
-    bad = [n for n in _nums(re.sub(r"\[\d+\]", "", answer)) if n not in allowed]
+    bad = [n for n in _nums(re.sub(r"\[\d+\]", "", answer)) if n not in allowed and not _scaled(n, allowed)]
     if bad:
         return False, f"numbers not in the passages: {', '.join(bad)}"
     if answer.startswith("I'm not sure"):

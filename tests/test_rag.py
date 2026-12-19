@@ -57,6 +57,23 @@ class TestCheck(unittest.TestCase):
         self.assertEqual(check(ok, p, q), (True, "unsure"))
         self.assertFalse(check("I'm not sure, but it is about 600 mA [1].", p, q)[0])
 
+    def test_worked_out_number_ok(self):
+        p = ["Forward voltage: blue about 3 to 3.4 V.", "R = (supply voltage - LED forward voltage) / LED current, 20 mA."]
+        q = "what resistor before a blue LED on 9 V?"
+        self.assertEqual(check("R = (9 - 3) / 0.02 = 300 ohm [1][2].", p, q), (True, "ok"))
+        self.assertFalse(check("R = (9 - 3) / 0.02 = 450 ohm [1][2].", p, q)[0])   # sum is wrong
+        self.assertFalse(check("R = (9 - 7) / 0.02 = 100 ohm [1][2].", p, q)[0])   # 7 is not in the notes
+
+    def test_unit_change_ok(self):
+        self.assertEqual(check("103 is 10 nF, which is 10000 pF [1].", ["103 = 10 nF"]), (True, "ok"))
+
+    def test_tidy_moves_unsure_first(self):
+        from ada.rag_writer import tidy
+        t = tidy("The notes give no size [1]. I'm not sure, my notes don't cover that. Check the datasheet.")
+        self.assertTrue(t.startswith("I'm not sure, my notes don't cover that."))
+        self.assertIn("The notes give no size [1].", t)
+        self.assertEqual(tidy("Plain answer [1]."), "Plain answer [1].")
+
     def test_unsure_allowed(self):
         self.assertTrue(check("I'm not sure, my notes don't cover that.", self.P)[0])
 
