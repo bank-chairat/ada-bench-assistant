@@ -24,6 +24,9 @@
   #chat .a { background: #eef3ff; border-radius: 6px; padding: 6px 8px; margin-top: 3px; }
   #askform { display: flex; gap: 6px; }
   #chat .src { color: #777; font-size: 12px; margin-top: 4px; }
+  #chat .thinking { color: #777; font-style: italic; }
+  #chat .thinking .dots::after { content: ""; animation: dots 1.2s steps(4) infinite; }
+  @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
   #ask { flex: 1; font-size: 14px; padding: 6px 8px; }
   .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #c33; margin-right: 6px; }
   .dot.on { background: #2a2; }
@@ -93,7 +96,10 @@
       playBtn.textContent = paused ? "Play" : "Pause";
     } else if (msg.type === "reset") {
       chat.innerHTML = ""; scene.innerHTML = "";
+      pending.forEach(stopThinking); pending.length = 0;
     } else if (msg.type === "answer") {
+      const wait = pending.shift();
+      if (wait) stopThinking(wait);
       const a = document.createElement("div"); a.className = "a"; a.textContent = msg.text;
       if (msg.sources && msg.sources.length) {
         const s = document.createElement("div"); s.className = "src";
@@ -101,7 +107,8 @@
                         msg.sources.map(x => `[${x.n}] ${x.source}`).join("  ");
         a.appendChild(s);
       }
-      chat.appendChild(a); chat.scrollTop = chat.scrollHeight;
+      if (wait) wait.el.replaceWith(a); else chat.appendChild(a);
+      chat.scrollTop = chat.scrollHeight;
     } else if (msg.type === "scene") {
       scene.innerHTML = "";
       for (const tr of msg.tracks) {
@@ -116,12 +123,25 @@
   document.getElementById("again").onclick = () => ws.send(JSON.stringify({ cmd: "restart" }));
   playBtn.onclick = () => ws.send(JSON.stringify({ cmd: paused ? "play" : "pause" }));
   const chat = document.getElementById("chat");
+  // One "thinking" line per question, in order; each answer replaces the oldest one (answers come back in order).
+  const pending = [];
+  function startThinking() {
+    const el = document.createElement("div"); el.className = "a thinking";
+    const t0 = Date.now();
+    const draw = () => { el.innerHTML = `Ada is thinking<span class="dots"></span> ${Math.floor((Date.now() - t0) / 1000)} s`; };
+    draw();
+    const w = { el, timer: setInterval(draw, 1000) };
+    chat.appendChild(el); chat.scrollTop = chat.scrollHeight;
+    return w;
+  }
+  function stopThinking(w) { clearInterval(w.timer); }
   document.getElementById("askform").onsubmit = (e) => {
     e.preventDefault();
     const box = document.getElementById("ask"), text = box.value.trim();
     if (!text || !ws || ws.readyState !== 1) return;
     const q = document.createElement("div"); q.className = "q"; q.textContent = "You: " + text;
-    chat.appendChild(q); ws.send(JSON.stringify({ cmd: "ask", text })); box.value = "";
+    chat.appendChild(q); pending.push(startThinking());
+    ws.send(JSON.stringify({ cmd: "ask", text })); box.value = "";
   };
   mode.onchange = () => ws.send(JSON.stringify({ cmd: "mode", value: mode.value }));
 </script>

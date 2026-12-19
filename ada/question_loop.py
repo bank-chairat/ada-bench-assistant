@@ -87,7 +87,10 @@ class QuestionLoop:
         rec["retrieved"] = [{"source": c.source, "score": round(s, 3)} for s, c in hits]
         rec["search_ms"] = round((time.monotonic() - t0) * 1000, 1)
         passages = [c.text for _, c in hits]
-        prompt = rag_writer.build_prompt(text, part_line, passages)
+        asked = text
+        if res.tags:
+            asked = text.replace(p.tag, f"{p.tag} (the {p.kind})", 1)
+        prompt = rag_writer.build_prompt(asked, part_line, passages)
         t1 = time.monotonic()
         try:
             raw = self.writer.write(prompt)

@@ -13,7 +13,8 @@ import urllib.request
 SYSTEM = ("You are Ada, a bench assistant for electronics. Answer the user's question in at most three short "
           "sentences, using ONLY the numbered passages. Cite the passages you used like [1]. If the passages do not "
           "contain the answer, say exactly: I'm not sure, my notes don't cover that. Do not add facts or numbers "
-          "that are not in the passages.")
+          "that are not in the passages. Short tags such as A1, U5 or D6 are names Ada gave to parts it sees on the "
+          "bench: the line 'Part on the bench' says what that tag is, so answer about that kind of part.")
 
 
 def build_prompt(question: str, part_line: str, passages: list[str]) -> str:
