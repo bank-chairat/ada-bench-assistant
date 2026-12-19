@@ -78,5 +78,27 @@ class TestLoop(unittest.TestCase):
         self.assertIn("offline", view.messages[-1]["text"])
 
 
+class TestEval(unittest.TestCase):
+    def test_questions_point_at_real_sections(self):
+        import json
+        from tools.eval_rag import QUESTIONS
+        sources = {c.source for c in load_chunks()}
+        for item in json.load(open(QUESTIONS, encoding="utf-8"))["questions"]:
+            for s in (item["source"] or "").split("|"):
+                if s:
+                    self.assertIn(s, sources, item["q"])
+
+    def test_judge(self):
+        from tools.eval_rag import judge
+        p = ["The longer leg is the anode (+)."]
+        item = {"q": "which leg is the anode", "source": "LED.md#x", "facts": ["longer"]}
+        self.assertEqual(judge(item, "The longer leg [1].", p)[0], "right")
+        self.assertEqual(judge(item, "The shorter leg [1].", p)[0], "wrong")
+        self.assertEqual(judge(item, "The longer leg, 5 mm [1].", p)[0], "refused")
+        uncovered = {"q": "x", "source": None, "facts": []}
+        self.assertEqual(judge(uncovered, "I'm not sure, my notes don't cover that.", p)[0], "right")
+        self.assertEqual(judge(uncovered, "It is 600 mA [1].", p)[0], "wrong")
+
+
 if __name__ == "__main__":
     unittest.main()
