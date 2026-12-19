@@ -6,11 +6,9 @@
 <title>Ada</title>
 <style>
   /* IBM Plex Sans (SIL OFL, fonts/OFL.txt). Its I has crossbars and its l and 1 have tails,
-     so part tags like IC1, R11 and C10 stay readable. One weight only: no bold anywhere. */
+     so part tags like IC1, R11 and C10 stay readable. One weight only and upright only: no bold, no italic. */
   @font-face { font-family: "Plex Sans"; src: url("/static/fonts/ibm-plex-sans-latin-standard-normal.woff2") format("woff2");
                font-weight: 100 700; font-style: normal; font-display: swap; }
-  @font-face { font-family: "Plex Sans"; src: url("/static/fonts/ibm-plex-sans-latin-standard-italic.woff2") format("woff2");
-               font-weight: 100 700; font-style: italic; font-display: swap; }
   :root {
     /* monotone: greys only; the video and the part boxes are the only colour on the page */
     --bg: #f5f5f5; --card: #fff; --line: #e3e3e3; --text: #1a1a1a; --muted: #6b6b6b;
@@ -24,50 +22,57 @@
   body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--text); font-size: var(--t-body); line-height: 1.5;
          font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
   button, input { font: inherit; color: inherit; }
+  em, i, cite { font-style: normal; }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
 
   /* top bar */
-  header { display: flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--card); border-bottom: 1px solid var(--line); }
+  header { display: flex; align-items: center; gap: 8px; padding: 8px 20px; background: var(--card); border-bottom: 1px solid var(--line); }
   header h1 { font-size: var(--t-brand); line-height: 1; margin: 0 18px 0 0; font-weight: 400; letter-spacing: -0.01em; }
-  .btn { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 14px; cursor: pointer; color: var(--text); }
+  .btn { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 0 16px; min-height: 44px; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; color: var(--text); }
   .btn:hover { background: var(--bg); }
   .btn:active { background: var(--soft); }
   #status { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: var(--t-small); }
   details.more { position: relative; }
-  details.more summary { list-style: none; cursor: pointer; padding: 4px 8px; border-radius: 6px; color: var(--muted); }
+  details.more summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; color: var(--muted); }
   details.more summary::-webkit-details-marker { display: none; }
   details.more summary:hover { background: var(--bg); }
-  details.more .panel { position: absolute; right: 0; top: 30px; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  details.more .panel { position: absolute; right: 0; top: 48px; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
                         padding: 12px; width: 230px; box-shadow: 0 6px 20px rgba(0,0,0,.08); z-index: 5; font-size: var(--t-small); color: var(--text); }
   .panel .lbl { display: block; color: var(--muted); margin: 10px 0 4px; }
   /* our own dropdown (no native select) */
   .dd { position: relative; }
   .dd > button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left;
-                 border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+                 border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 9px 10px; cursor: pointer; }
   .dd > button:hover { border-color: #c9c9c9; }
   .dd > button .icon { width: 14px; height: 14px; color: var(--muted); transition: transform .12s; }
   .dd.open > button .icon { transform: rotate(180deg); }
   .dd ul { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
            background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.08); z-index: 6; }
   .dd.open ul { display: block; }
-  .dd li { padding: 6px 8px; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-  .dd li:hover, .dd li.active { background: var(--soft); }
-  .dd li .icon { width: 14px; height: 14px; visibility: hidden; }
-  .dd li[aria-selected="true"] .icon { visibility: visible; }
+  .dd li { padding: 9px 10px; border-radius: 6px; cursor: pointer; color: var(--muted); }
+  .dd li:hover { color: var(--text); }
+  .dd li[aria-selected="true"] { color: var(--text); background: var(--soft); }
+  .dd li.active { outline: 1px solid var(--line); }
   #stats { font-variant-numeric: tabular-nums; }
 
   /* layout */
-  main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr); gap: 20px; padding: 20px; height: calc(100vh - 53px); }
+  main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr); gap: 20px; padding: 20px; height: calc(100vh - 61px); }
   .left { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
   #video { background: #e9e8e4; border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; }
   #video img { width: 100%; height: 100%; object-fit: contain; display: block; background: #111; }
   #video .waiting { color: var(--muted); }
+  .controls { display: flex; align-items: center; gap: 8px; }
+  .controls #state { margin-left: auto; color: var(--muted); font-size: var(--t-small); }
+  kbd { font: inherit; font-size: var(--t-small); color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; line-height: 1.5; }
+  #scene .chip kbd { margin-left: 10px; }
+  .keys { color: var(--muted); font-size: var(--t-small); margin-top: auto; }
+  .keys kbd { margin: 0 2px; }
   .parts-head { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 0; }
   .parts-head h2 { font-size: var(--t-h2); font-weight: 400; margin: 0; letter-spacing: -0.01em; }
   .parts-head span { color: var(--muted); font-size: var(--t-small); }
   #scene { display: flex; flex-wrap: wrap; gap: 8px; }
-  #scene .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 5px 12px; cursor: pointer; font-size: var(--t-body); }
+  #scene .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 0 16px; min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; font-size: var(--t-body); }
   #scene .chip:hover { border-color: var(--ink); }
   #scene .chip b, #chat .tag { font-weight: 400; letter-spacing: 0.06em; }
   #scene .chip b { margin-right: 5px; }
@@ -86,27 +91,28 @@
   #chat .thinking .dots::after { content: ""; animation: dots 1.2s steps(4) infinite; }
   @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
   #chat .draft { color: var(--muted); background: none; border: 1px dashed var(--line); }
-  #chat .draft .checking { font-size: var(--t-small); font-style: italic; margin-top: 4px; }
+  #chat .draft .checking { font-size: var(--t-small); margin-top: 4px; }
   #chat .foot { display: flex; align-items: flex-start; gap: 6px; margin-top: 8px; font-size: var(--t-small); color: var(--muted); line-height: 1.45; }
   #chat .foot details { margin-right: auto; }
-  #chat .foot summary { cursor: pointer; }
+  #chat .foot summary { cursor: pointer; padding: 8px 0; }
   #chat .foot .srclist { margin: 4px 0 0; padding: 0; list-style: none; }
-  #chat .foot .srclist .why { margin-top: 4px; font-style: italic; }
+  #chat .foot .srclist .why { margin-top: 6px; color: var(--muted); }
   #chat .rate { display: flex; align-items: center; gap: 2px; }
-  #chat .rate button { border: 0; background: none; border-radius: 6px; cursor: pointer; padding: 4px; color: var(--muted); }
+  #chat .rate button { border: 0; background: none; border-radius: 8px; cursor: pointer; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+  #chat .rate .icon { width: 18px; height: 18px; }
   #chat .rate button:hover { color: var(--ink); background: var(--card); }
   #chat .rate button.on { color: var(--ink); }
   #chat .rate button.on .icon { fill: currentColor; stroke: var(--soft); }
   #chat .rate .note { margin-left: 6px; }
   #chat .why-box { display: flex; gap: 6px; margin-top: 8px; }
-  #chat .why-box input { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; background: var(--card); outline: none; font-size: var(--t-small); }
+  #chat .why-box input { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; min-height: 40px; background: var(--card); outline: none; font-size: var(--t-small); }
   #chat .why-box input:focus { border-color: var(--ink); }
-  #chat .why-box button { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: var(--t-small); }
+  #chat .why-box button { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 0 14px; min-height: 40px; cursor: pointer; font-size: var(--t-small); }
   #chat .why-box button:hover { border-color: var(--ink); }
   #askform { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
-  #ask { flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; outline: none; }
+  #ask { flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; min-height: 48px; outline: none; }
   #ask:focus { border-color: var(--ink); }
-  #send { width: 42px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  #send { width: 48px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
   #send:hover { background: #3a3a3a; }
   #send .icon { width: 18px; height: 18px; stroke-width: 1.8; }
 
@@ -116,10 +122,7 @@
 <body>
 <header>
   <h1>Ada</h1>
-  <button class="btn" id="play">Pause</button>
-  <button class="btn" id="again">Play again</button>
   <div id="status">
-    <span id="state">Connecting</span>
     <details class="more">
       <summary title="Details">•••</summary>
       <div class="panel">
@@ -129,8 +132,8 @@
           <button type="button" aria-haspopup="listbox" aria-labelledby="mode-lbl"><span class="val">Manual</span>
             <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
           <ul role="listbox" aria-labelledby="mode-lbl">
-            <li role="option" data-value="manual" aria-selected="true">Manual <svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></li>
-            <li role="option" data-value="scripted" aria-selected="false">Scripted test <svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></li>
+            <li role="option" data-value="manual" aria-selected="true">Manual</li>
+            <li role="option" data-value="scripted" aria-selected="false">Scripted test</li>
           </ul>
         </div>
       </div>
@@ -140,8 +143,15 @@
 <main>
   <div class="left">
     <div id="video"><span class="waiting">Waiting for video…</span></div>
-    <div class="parts-head"><h2>Parts on screen</h2><span>Click one to ask about it</span></div>
+    <div class="controls">
+      <button class="btn" id="play"><span class="lbl">Pause</span><kbd>Space</kbd></button>
+      <button class="btn" id="again">Play again<kbd>R</kbd></button>
+      <span id="state">Connecting</span>
+    </div>
+    <div class="parts-head"><h2>Parts on screen</h2><span>Click one, or press its number, to ask about it</span></div>
     <div id="scene"><span class="empty">No parts yet</span></div>
+    <p class="keys">Keys: <kbd>Space</kbd> pause or play, <kbd>R</kbd> play again, <kbd>1</kbd> to <kbd>9</kbd> ask about a part,
+      <kbd>/</kbd> type a question, <kbd>Esc</kbd> leave the box</p>
   </div>
   <section class="chatcard">
     <h2>Ask Ada</h2>
@@ -197,7 +207,7 @@
       stats.textContent = `${msg.t.toFixed(1)} s in, ${msg.fps.toFixed(1)} frames a second, ${msg.dropped} dropped` +
                           (msg.ended ? ", video ended" : "");
       paused = msg.paused;
-      playBtn.textContent = paused ? "Play" : "Pause";
+      playBtn.querySelector(".lbl").textContent = paused ? "Play" : "Pause";
       state.textContent = msg.ended ? "Ended" : (paused ? "Paused" : "Live");
     } else if (msg.type === "reset") {
       chat.innerHTML = ""; scene.innerHTML = '<span class="empty">No parts yet</span>';
@@ -250,14 +260,32 @@
         const b = document.createElement("b"); b.textContent = tr.tag;
         const pct = document.createElement("span"); pct.className = "pct"; pct.textContent = `${Math.round(tr.conf * 100)}%`;
         chip.append(b, document.createTextNode(kind), pct);
+        const n = scene.children.length + 1;
+        if (n <= 9) { const k = document.createElement("kbd"); k.textContent = n; chip.appendChild(k); }
         chip.title = "Ask what it does";
-        chip.onclick = () => { askBox.value = `what does ${tr.tag} do?`; askBox.focus(); };
+        chip.onclick = () => askAbout(tr.tag);
         scene.appendChild(chip);
       }
     }
   }
   connect();
 
+  function askAbout(tag) { askBox.value = `what does ${tag} do?`; askBox.focus(); }
+  // Keys for quick control. Ignored while typing, except Esc, which leaves the box.
+  document.addEventListener("keydown", (e) => {
+    const typing = e.target.tagName === "INPUT";
+    if (e.key === "Escape" && typing) { e.target.blur(); return; }
+    if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === " ") { e.preventDefault(); playBtn.click(); }
+    else if (e.key === "r" || e.key === "R") { document.getElementById("again").click(); }
+    else if (e.key === "/") { e.preventDefault(); askBox.focus(); }
+    else if (/^[1-9]$/.test(e.key)) {
+      const chip = scene.querySelectorAll(".chip")[Number(e.key) - 1];
+      if (chip) { e.preventDefault(); chip.click(); }
+    }
+  });
+  // A focused button would also act on Space by itself; stop that so Space always means pause or play, once.
+  document.addEventListener("keyup", (e) => { if (e.key === " " && e.target.tagName === "BUTTON") e.preventDefault(); });
   document.getElementById("again").onclick = () => ws.send(JSON.stringify({ cmd: "restart" }));
   playBtn.onclick = () => ws.send(JSON.stringify({ cmd: paused ? "play" : "pause" }));
   // One "thinking" line per question, in order; each answer replaces the oldest one (answers come back in order).
