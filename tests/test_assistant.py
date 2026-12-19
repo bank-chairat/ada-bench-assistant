@@ -71,6 +71,21 @@ class TestAssistant(unittest.TestCase):
         self.ada.step()
         self.assertEqual(self.frames_logged()[-1]["dropped_total"], 4)
 
+    def test_question_after_the_video_ends_sees_the_last_frame(self):
+        # Bank, 2026-12-19: after "Ended" every part was "last seen at 20 s", because questions got the clock time
+        ada = Assistant(self.clock, self.source, Preprocessor(), FakeDetector(), FakeTracker(), Overlay(), self.view,
+                        self.log, threaded_questions=False)
+        ada.start()
+        while not self.source.ended:
+            self.clock.advance(0.1)
+            ada.step()
+        self.clock.advance(30.0)                       # time passes after the end
+        part = ada.memory.snapshot()[0][0]
+        self.view._pending = [{"cmd": "ask", "text": f"what is {part.tag}?"}]
+        ada.handle_commands()
+        answer = [m for m in self.view.messages if m.get("type") == "answer"][-1]["text"]
+        self.assertNotIn("last seen", answer)
+
     def test_clear_empties_chat_but_keeps_video_and_parts(self):
         self.ada.step()
         parts_before = self.ada.memory.snapshot()[0]

@@ -120,6 +120,11 @@ class Identifier:
         if background:
             threading.Thread(target=self._worker, daemon=True).start()
 
+    def known(self, tag: str) -> str | None:
+        """The name already found for this tag, if any (no look needed)."""
+        with self._lock:
+            return self._names.get(tag)
+
     def wants(self, tag: str, kind: str) -> bool:
         with self._lock:
             return kind in CHOICES and tag not in self._names and tag not in self._pending

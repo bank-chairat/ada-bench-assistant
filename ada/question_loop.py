@@ -117,6 +117,9 @@ class QuestionLoop:
                 except Exception as e:        # vision model offline: answer without the look
                     name, how = None, f"error: {e}"
                 look = {"name": name, "how": how, "ms": round((time.monotonic() - t_look) * 1000, 1)}
+            elif self.identifier is not None and hasattr(self.identifier, "known"):
+                name = self.identifier.known(p.tag)     # off screen: no new look, but a name found earlier still holds
+                look = {"name": name, "how": "known, part off screen", "ms": 0.0}
             what = name or p.kind
             sure = "fairly sure" if (p.conf or p.best_conf) >= answer_writer.UNSURE_BELOW else "not sure"
             part_line = f"{p.tag}, detected as a {p.kind} (the detector is {sure})"

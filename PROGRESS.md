@@ -866,6 +866,15 @@ predictions-first style from the XOR / carry-chain projects.
 - **Guess:** boxes look calm at 0.4 without visibly lagging when the camera moves. Judged by Bank's eye on a
   non-test video (the bench test clips are not used for tuning).
 
+### K-36 Questions after the video ends saw every part as gone (found live 2026-12-19)
+- **What happened:** live on clip 0022, the first "what does A1 do?" got the Uno answer. After the video ended, the
+  same question got "A1 looks like a board, last seen at 20 s" and the generic module note, with A1 still in the
+  last frame. Questions were stamped with the clock, which runs on after the end (and during a pause), so every part
+  was more than 1 s "old"; that also skipped the look, so the Uno name was lost.
+- **Fix:** a question gets the video time of the frame on screen. A name the look already found is kept even when the
+  part has left the screen (no new look without a picture). A unit test asks a question 30 s after the end; it fails
+  on the old code and passes now.
+
 ### P-45 Do wiring questions get every connection when they are allowed a few more lines? (written 2026-12-19, before the run)
 - **Where it came from:** P-44: "how do I wire a 16x2 LCD?" found the right note but the answer stopped after power and
   contrast, because the prompt asks for one or two short sentences.

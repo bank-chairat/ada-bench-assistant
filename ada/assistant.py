@@ -55,6 +55,7 @@ class Assistant:
         self._last_status = -1e9
         self._last_tracks: tuple = ()
         self._end_reported = False
+        self._shown_t: float | None = None    # video time of the newest frame on screen
 
     # ---- control -------------------------------------------------------------------------
 
@@ -76,7 +77,10 @@ class Assistant:
             elif name == "clear":
                 self.clear_chat()
             elif name == "ask" and str(cmd.get("text", "")).strip():
-                self.questions.ask(str(cmd["text"]), self.clock.now())
+                # the time of the frame on screen, not the clock: after the video ends (or while paused) the clock
+                # runs on, and parts in the last frame would look "gone" (Bank, 2026-12-19: "last seen at 20 s")
+                t_ask = self._shown_t if self._shown_t is not None else self.clock.now()
+                self.questions.ask(str(cmd["text"]), t_ask)
             elif name == "rate" and cmd.get("value") in ("up", "down") and isinstance(cmd.get("qid"), int):
                 # Thumbs up/down on an answer (D58): matched to the question by qid; read with tools/ratings.py
                 self.log.log("rating", qid=cmd["qid"], value=cmd["value"], note=str(cmd.get("note") or "")[:500])
@@ -95,6 +99,7 @@ class Assistant:
             self.tracker.reset()
         self.memory.clear()
         self.scene = SceneState()
+        self._shown_t = None
         self._last_tracks = ()
         self._recent.clear()
         self._end_reported = False
@@ -133,6 +138,7 @@ class Assistant:
 
         with timer.stage("pre"):
             frame = self.pre.process(frame)
+        self._shown_t = frame.t
         if frame.frozen:
             tracks = self._last_tracks
         else:
