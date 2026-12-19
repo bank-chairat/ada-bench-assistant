@@ -375,7 +375,8 @@
     e.preventDefault();
     const text = askBox.value.trim();
     if (!text || !ws || ws.readyState !== 1) return;
-    if (["/c", "/clear"].includes(text.toLowerCase())) { ws.send(JSON.stringify({ cmd: "clear" })); askBox.value = ""; return; }
+    // "/c" (or "/clear") at the end of the box clears the chat, and the box too, even after other words
+    if (/(^|\s)\/c(lear)?$/i.test(text)) { ws.send(JSON.stringify({ cmd: "clear" })); askBox.value = ""; return; }
     clearHint();
     const q = document.createElement("div"); q.className = "q"; q.textContent = text;
     chat.appendChild(q); pending.push(startThinking());
