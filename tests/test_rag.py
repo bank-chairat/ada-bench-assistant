@@ -46,6 +46,17 @@ class TestCheck(unittest.TestCase):
     def test_citation_required(self):
         self.assertFalse(check("It runs from 4.5 to 16 V.", self.P)[0])
 
+    def test_thousands_separator_same_number(self):
+        self.assertEqual(check("104 means 100,000 pF [1].", ["104 = 10 followed by 4 zeros pF = 100000 pF"]),
+                         (True, "ok"))
+
+    def test_unsure_help_is_checked_too(self):
+        p = ["Small TO-92 packages, such as 2N2222, switch small loads."]
+        q = "what is the maximum current of a 2N2222?"
+        ok = "I'm not sure, that depends on the exact part and my notes don't give it. It switches small loads [1]."
+        self.assertEqual(check(ok, p, q), (True, "unsure"))
+        self.assertFalse(check("I'm not sure, but it is about 600 mA [1].", p, q)[0])
+
     def test_unsure_allowed(self):
         self.assertTrue(check("I'm not sure, my notes don't cover that.", self.P)[0])
 

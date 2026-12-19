@@ -12,7 +12,10 @@ import urllib.request
 
 SYSTEM = ("You are Ada, a bench assistant for electronics. Answer the user's question in at most three short "
           "sentences, using ONLY the numbered passages. Cite the passages you used like [1]. If the passages do not "
-          "contain the answer, say exactly: I'm not sure, my notes don't cover that. Do not add facts or numbers "
+          "contain the answer, say exactly: I'm not sure, my notes don't cover that. If the question asks for a value of "
+          "one exact part (such as the maximum current of a 2N2222) and the passages only describe that kind of part "
+          "in general, start with exactly: I'm not sure, that depends on the exact part and my notes don't give it. "
+          "Then you may add one cited sentence from the passages that still helps. Do not add facts or numbers "
           "that are not in the passages. Short tags such as A1, U5 or D6 are names Ada gave to parts it sees on the "
           "bench: the line 'Part on the bench' says what that tag is, so answer about that kind of part.")
 
@@ -43,20 +46,24 @@ class FakeWriter:
         return f"{m.group(1)} [1]" if m else "I'm not sure, my notes don't cover that."
 
 
-NUM = re.compile(r"\d+(?:[.,]\d+)?")
+NUM = re.compile(r"\d+(?:[.,]\d+)*")
+
+
+def _nums(text: str) -> list[str]:
+    """Numbers in text; thousands separators dropped, so 100,000 and 100000 are the same number."""
+    return [n.replace(",", "") if re.fullmatch(r"\d{1,3}(,\d{3})+", n) else n for n in NUM.findall(text)]
 
 
 def check(answer: str, passages: list[str], question: str = "") -> tuple[bool, str]:
     """(ok, reason). Every number in the answer must appear in a passage or the question; a citation is required
-    unless the model said it is not sure."""
-    if answer.startswith("I'm not sure"):
-        return True, "unsure"
-    allowed = set(NUM.findall(" ".join(passages) + " " + question))
+    unless the model said it is not sure. An unsure answer may add help, and its numbers are checked too."""
+    allowed = set(_nums(" ".join(passages) + " " + question))
     cited = {int(n) for n in re.findall(r"\[(\d+)\]", answer)}
-    numbers = [n for n in NUM.findall(re.sub(r"\[\d+\]", "", answer))]
-    bad = [n for n in numbers if n not in allowed]
+    bad = [n for n in _nums(re.sub(r"\[\d+\]", "", answer)) if n not in allowed]
     if bad:
         return False, f"numbers not in the passages: {', '.join(bad)}"
+    if answer.startswith("I'm not sure"):
+        return True, "unsure"
     if not cited or any(c < 1 or c > len(passages) for c in cited):
         return False, "no valid citation"
     return True, "ok"
