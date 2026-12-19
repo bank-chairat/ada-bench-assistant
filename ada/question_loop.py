@@ -113,7 +113,8 @@ class QuestionLoop:
             sure = "fairly sure" if (p.conf or p.best_conf) >= answer_writer.UNSURE_BELOW else "not sure"
             part_line = f"{p.tag}, detected as a {p.kind} (the detector is {sure})"
             if name:
-                part_line += f"; a look at the picture says it is {article(name)} {name}"
+                part_line += (f"; a look at the picture says it is {article(name)} {name}, so answer from the "
+                              f"{name} passage first")
                 ans = dict(ans, text=answer_writer.intro(p, size, not on_screen, name))
             query = text.replace(p.tag, what).replace(p.tag.lower(), what)
         elif kind:

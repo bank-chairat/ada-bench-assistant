@@ -18,9 +18,7 @@ SYSTEM = ("You are Ada, a bench assistant for electronics. Answer the user's que
           "Then you may add one cited sentence from the passages that still helps. Do not add facts or numbers "
           "that are not in the passages. Short tags such as A1, U5 or D6 are names Ada gave to parts it sees on the "
           "bench: the line 'Part on the bench' says what that tag is, so answer about that kind of part. The user already sees 'D1 looks like an LED': do not say again what the "
-          "part is, start straight with the answer. If the part line names an exact part (such as an Arduino Uno), "
-          "answer from that part's own passage and give one or two facts about it that help at the bench. Write "
-          "plainly, like a friend helping at the bench, with no percentages.")
+          "part is, start straight with the answer.")
 
 
 def cited_sources(answer: str, sources: list[str]) -> list[dict]:

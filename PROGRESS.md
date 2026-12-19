@@ -878,6 +878,21 @@ predictions-first style from the XOR / carry-chain projects.
 - **Check:** the prompt changed, so set 1 and the hard set are rerun as a regression check (they are tuning sets, not
   a test; the locked P-41 set is not rerun). Guess: still at least 42 of 43 right and 0 wrong. If it drops, the prompt
   addition is taken back.
+- **Result (2026-12-19, Bank's M1):** set 1 25/25, hard 16/18 → **41/43, 1 wrong, 1 refused** → MISSED; the
+  prompt addition is taken back. Mean writing time 6.9 s and 6.3 s (P-40: 5.4 and 5.1). "Give one or two facts
+  that help" made the model say more: it answered "how do I wire a 16x2 LCD?" (not in the notes) instead of "I'm not
+  sure", and added a number to the blue LED answer that the checker refused. Live, the first answer with the look
+  was right: "A1 looks like an Arduino Uno, at the bottom middle. It runs your uploaded program using an ATmega328P
+  microcontroller [2]. It can be powered over USB or from 7 to 12 V on the barrel jack [1]."
+- **Kept:** the opening line without percentages and "fairly sure" / "not sure" in the part line (rules, covered by
+  unit tests; the eval sets never see them).
+
+### K-34 Use the named part's note, said only when the look names it (written 2026-12-19, before the check)
+- **Change:** the K-33 sentence is gone from the prompt. Instead, when the look names a part, the part line itself
+  ends with "so answer from the Arduino Uno passage first". Questions without a look get exactly the P-40 prompt.
+- **Check:** the eval sets have no look, so their prompts are byte for byte the P-40 ones; a rerun would only measure
+  the model's day to day noise, and is skipped. The check is live: "what does A1 do?" on clip 0022 should cite the
+  Arduino Uno passage. Source names on the page are now capitalised the same way (Board, Chip, LED).
 
 ### P-43 With places for look-alikes, does the look stop calling other boards "Arduino Uno"? (written 2026-12-19, before the run)
 - **Where it came from:** P-42 named every Uno right (44/44) but also called 7 of 50 other boards "Arduino Uno"

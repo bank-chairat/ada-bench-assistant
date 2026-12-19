@@ -264,7 +264,8 @@
           // "LED.md#Which leg is which" -> "[1] LED: Which leg is which"
           const [file, title] = x.source.split("#");
           const li = document.createElement("li");
-          li.textContent = `[${x.n}] ${file.replace(/\.md$/, "").replace(/^board$/, "Board")}: ${title || ""}`;
+          const note = file.replace(/\.md$/, "");
+          li.textContent = `[${x.n}] ${note.charAt(0).toUpperCase() + note.slice(1)}: ${title || ""}`;
           list.appendChild(li);
         }
         const why = document.createElement("li"); why.className = "why";
