@@ -12,8 +12,9 @@
   @font-face { font-family: "Plex Sans"; src: url("/static/fonts/ibm-plex-sans-latin-standard-italic.woff2") format("woff2");
                font-weight: 100 700; font-style: italic; font-display: swap; }
   :root {
-    --bg: #f7f7f5; --card: #fff; --line: #e6e5e1; --text: #1d1d1f; --muted: #6e6e73;
-    --accent: #2f6fed; --accent-soft: #eaf1ff; --you: #f0f0ee;
+    /* monotone: greys only; the video and the part boxes are the only colour on the page */
+    --bg: #f5f5f5; --card: #fff; --line: #e3e3e3; --text: #1a1a1a; --muted: #6b6b6b;
+    --ink: #1a1a1a; --soft: #f0f0f0; --hover: #f7f7f7;
     /* type scale: 16 px base, ratio 1.25 */
     --t-small: 0.8rem; --t-body: 1rem; --t-h2: 1.25rem; --t-brand: 1.5625rem;
     --font: "Plex Sans", -apple-system, system-ui, sans-serif;
@@ -22,26 +23,38 @@
   html { font-size: 16px; }
   body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--text); font-size: var(--t-body); line-height: 1.5;
          font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
-  button, select, input { font: inherit; }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
 
   /* top bar */
   header { display: flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--card); border-bottom: 1px solid var(--line); }
   header h1 { font-size: var(--t-brand); line-height: 1; margin: 0 18px 0 0; font-weight: 400; letter-spacing: -0.01em; }
   .btn { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 14px; cursor: pointer; color: var(--text); }
   .btn:hover { background: var(--bg); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn.primary:hover { filter: brightness(1.05); }
+  .btn:active { background: var(--soft); }
   #status { margin-left: auto; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: var(--t-small); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #d33; }
-  .dot.on { background: #2a9d4b; }
   details.more { position: relative; }
   details.more summary { list-style: none; cursor: pointer; padding: 4px 8px; border-radius: 6px; color: var(--muted); }
   details.more summary::-webkit-details-marker { display: none; }
   details.more summary:hover { background: var(--bg); }
   details.more .panel { position: absolute; right: 0; top: 30px; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
                         padding: 12px; width: 230px; box-shadow: 0 6px 20px rgba(0,0,0,.08); z-index: 5; font-size: var(--t-small); color: var(--text); }
-  .panel label { display: block; color: var(--muted); margin: 8px 0 4px; }
-  .panel select { width: 100%; padding: 4px; }
+  .panel .lbl { display: block; color: var(--muted); margin: 10px 0 4px; }
+  /* our own dropdown (no native select) */
+  .dd { position: relative; }
+  .dd > button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left;
+                 border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+  .dd > button:hover { border-color: #c9c9c9; }
+  .dd > button .icon { width: 14px; height: 14px; color: var(--muted); transition: transform .12s; }
+  .dd.open > button .icon { transform: rotate(180deg); }
+  .dd ul { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none;
+           background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.08); z-index: 6; }
+  .dd.open ul { display: block; }
+  .dd li { padding: 6px 8px; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+  .dd li:hover, .dd li.active { background: var(--soft); }
+  .dd li .icon { width: 14px; height: 14px; visibility: hidden; }
+  .dd li[aria-selected="true"] .icon { visibility: visible; }
   #stats { font-variant-numeric: tabular-nums; }
 
   /* layout */
@@ -55,7 +68,7 @@
   .parts-head span { color: var(--muted); font-size: var(--t-small); }
   #scene { display: flex; flex-wrap: wrap; gap: 8px; }
   #scene .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 5px 12px; cursor: pointer; font-size: var(--t-body); }
-  #scene .chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+  #scene .chip:hover { border-color: var(--ink); }
   #scene .chip b, #chat .tag { font-weight: 400; letter-spacing: 0.06em; }
   #scene .chip b { margin-right: 5px; }
   #scene .chip .pct { color: var(--muted); font-size: var(--t-small); margin-left: 5px; }
@@ -66,26 +79,36 @@
   .chatcard h2 { font-size: var(--t-h2); margin: 0; padding: 14px 18px; border-bottom: 1px solid var(--line); font-weight: 400; letter-spacing: -0.01em; }
   #chat { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
   #chat .hint { color: var(--muted); margin: auto; text-align: center; }
-  #chat .q { align-self: flex-end; background: var(--you); border-radius: 14px 14px 4px 14px; padding: 8px 13px; max-width: min(85%, 46ch); }
-  #chat .a { align-self: flex-start; background: var(--accent-soft); border-radius: 14px 14px 14px 4px; padding: 11px 14px; max-width: min(92%, 60ch);
+  #chat .q { align-self: flex-end; background: var(--ink); color: #fff; border-radius: 14px 14px 4px 14px; padding: 8px 13px; max-width: min(85%, 46ch); }
+  #chat .a { align-self: flex-start; background: var(--soft); border-radius: 14px 14px 14px 4px; padding: 11px 14px; max-width: min(92%, 60ch);
              line-height: 1.55; }
-  #chat .thinking { color: var(--muted); background: var(--bg); }
+  #chat .thinking { color: var(--muted); background: none; border: 1px dashed var(--line); }
   #chat .thinking .dots::after { content: ""; animation: dots 1.2s steps(4) infinite; }
   @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
-  #chat .draft { color: var(--muted); background: var(--bg); }
+  #chat .draft { color: var(--muted); background: none; border: 1px dashed var(--line); }
   #chat .draft .checking { font-size: var(--t-small); font-style: italic; margin-top: 4px; }
   #chat .foot { display: flex; align-items: flex-start; gap: 6px; margin-top: 8px; font-size: var(--t-small); color: var(--muted); line-height: 1.45; }
   #chat .foot details { margin-right: auto; }
   #chat .foot summary { cursor: pointer; }
   #chat .foot .srclist { margin: 4px 0 0; padding: 0; list-style: none; }
   #chat .foot .srclist .why { margin-top: 4px; font-style: italic; }
-  #chat .rate button { border: 1px solid transparent; background: none; border-radius: 6px; cursor: pointer; padding: 1px 5px; opacity: .55; }
-  #chat .rate button:hover { opacity: 1; border-color: var(--line); background: var(--card); }
-  #chat .rate button.on { opacity: 1; background: var(--card); border-color: var(--accent); }
-  #chat .rate .note { margin-left: 4px; }
+  #chat .rate { display: flex; align-items: center; gap: 2px; }
+  #chat .rate button { border: 0; background: none; border-radius: 6px; cursor: pointer; padding: 4px; color: var(--muted); }
+  #chat .rate button:hover { color: var(--ink); background: var(--card); }
+  #chat .rate button.on { color: var(--ink); }
+  #chat .rate button.on .icon { fill: currentColor; stroke: var(--soft); }
+  #chat .rate .note { margin-left: 6px; }
+  #chat .why-box { display: flex; gap: 6px; margin-top: 8px; }
+  #chat .why-box input { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 5px 9px; background: var(--card); outline: none; font-size: var(--t-small); }
+  #chat .why-box input:focus { border-color: var(--ink); }
+  #chat .why-box button { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: var(--t-small); }
+  #chat .why-box button:hover { border-color: var(--ink); }
   #askform { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
   #ask { flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; outline: none; }
-  #ask:focus { border-color: var(--accent); }
+  #ask:focus { border-color: var(--ink); }
+  #send { width: 42px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  #send:hover { background: #3a3a3a; }
+  #send .icon { width: 18px; height: 18px; stroke-width: 1.8; }
 
   @media (max-width: 900px) { main { grid-template-columns: 1fr; height: auto; } .chatcard { min-height: 420px; } }
 </style>
@@ -96,16 +119,20 @@
   <button class="btn" id="play">Pause</button>
   <button class="btn" id="again">Play again</button>
   <div id="status">
-    <span class="dot" id="dot"></span><span id="state">Connecting</span>
+    <span id="state">Connecting</span>
     <details class="more">
       <summary title="Details">•••</summary>
       <div class="panel">
         <div id="stats">connecting…</div>
-        <label for="mode">Mode</label>
-        <select id="mode">
-          <option value="manual">Manual</option>
-          <option value="scripted">Scripted test</option>
-        </select>
+        <span class="lbl" id="mode-lbl">Mode</span>
+        <div class="dd" id="mode">
+          <button type="button" aria-haspopup="listbox" aria-labelledby="mode-lbl"><span class="val">Manual</span>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <ul role="listbox" aria-labelledby="mode-lbl">
+            <li role="option" data-value="manual" aria-selected="true">Manual <svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></li>
+            <li role="option" data-value="scripted" aria-selected="false">Scripted test <svg class="icon" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></li>
+          </ul>
+        </div>
       </div>
     </details>
   </div>
@@ -118,10 +145,10 @@
   </div>
   <section class="chatcard">
     <h2>Ask Ada</h2>
-    <div id="chat"><p class="hint">Ask about the bench or a part.<br>"What do you see?" · "What does D2 do?"</p></div>
+    <div id="chat"><p class="hint">Ask about the bench or a part, like<br>"What do you see?" or "What does D2 do?"</p></div>
     <form id="askform">
       <input id="ask" autocomplete="off" placeholder="Ask a question…">
-      <button class="btn primary">Ask</button>
+      <button id="send" aria-label="Ask" title="Ask"><svg class="icon" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
     </form>
   </section>
 </main>
@@ -129,10 +156,14 @@
   const video = document.getElementById("video");
   const stats = document.getElementById("stats");
   const state = document.getElementById("state");
-  const dot = document.getElementById("dot");
   const scene = document.getElementById("scene");
   const playBtn = document.getElementById("play");
   const mode = document.getElementById("mode");
+  // Thumb icons: outline paths after Lucide (ISC licence), redrawn here as inline SVG.
+  const THUMB = {
+    up: '<path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>',
+    down: '<path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/>',
+  };
   const chat = document.getElementById("chat");
   const askBox = document.getElementById("ask");
   let img = null, lastUrl = null, paused = false;
@@ -141,9 +172,8 @@
   function connect() {
     ws = new WebSocket(`ws://${location.host}/ws`);
     ws.binaryType = "blob";
-    ws.onopen = () => { dot.classList.add("on"); state.textContent = "Connected"; stats.textContent = "connected"; };
+    ws.onopen = () => { state.textContent = "Connected"; stats.textContent = "connected"; };
     ws.onclose = () => {
-      dot.classList.remove("on");
       state.textContent = "Disconnected";
       stats.textContent = "disconnected, retrying…";
       setTimeout(connect, 1000);
@@ -246,16 +276,28 @@
   function rateButtons(qid) {
     const box = document.createElement("span"); box.className = "rate";
     const note = document.createElement("span"); note.className = "note";
-    for (const [value, label] of [["up", "\u{1F44D}"], ["down", "\u{1F44E}"]]) {
-      const b = document.createElement("button"); b.type = "button"; b.textContent = label;
-      b.title = value === "up" ? "Good answer" : "Bad answer";
+    const send = (b, value, text) => {
+      if (!ws || ws.readyState !== 1) return;
+      ws.send(JSON.stringify({ cmd: "rate", qid, value, note: text }));
+      box.querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+      note.textContent = text ? `noted: ${text}` : "noted";
+    };
+    for (const value of ["up", "down"]) {
+      const b = document.createElement("button"); b.type = "button";
+      b.innerHTML = `<svg class="icon" viewBox="0 0 24 24">${THUMB[value]}</svg>`;
+      b.title = value === "up" ? "Good answer" : "Bad answer"; b.setAttribute("aria-label", b.title);
       b.onclick = () => {
-        let text = "";
-        if (value === "down") text = (window.prompt("What was wrong? (optional)") || "").trim();
-        if (!ws || ws.readyState !== 1) return;
-        ws.send(JSON.stringify({ cmd: "rate", qid, value, note: text }));
-        box.querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on");
-        note.textContent = text ? `noted: ${text}` : "noted";
+        if (value === "up") return send(b, "up", "");
+        // our own small box instead of the browser's prompt: Enter or Send saves, Skip saves with no note
+        const answer = box.closest(".a"); if (answer.querySelector(".why-box")) return;
+        const row = document.createElement("form"); row.className = "why-box";
+        const inp = document.createElement("input"); inp.placeholder = "What was wrong? (optional)";
+        const ok = document.createElement("button"); ok.textContent = "Send";
+        const skip = document.createElement("button"); skip.type = "button"; skip.textContent = "Skip";
+        const done = (text) => { send(b, "down", text); row.remove(); };
+        row.onsubmit = (e) => { e.preventDefault(); done(inp.value.trim()); };
+        skip.onclick = () => done("");
+        row.append(inp, ok, skip); answer.appendChild(row); inp.focus();
       };
       box.appendChild(b);
     }
@@ -271,7 +313,27 @@
     chat.appendChild(q); pending.push(startThinking());
     ws.send(JSON.stringify({ cmd: "ask", text })); askBox.value = "";
   };
-  mode.onchange = () => ws.send(JSON.stringify({ cmd: "mode", value: mode.value }));
+  // Mode dropdown: click or Enter opens, arrows move, Enter picks, Escape or a click outside closes.
+  (function () {
+    const btn = mode.querySelector("button"), val = mode.querySelector(".val"), items = [...mode.querySelectorAll("li")];
+    let active = 0;
+    const open = (on) => { mode.classList.toggle("open", on); btn.setAttribute("aria-expanded", on);
+                           items.forEach((li, i) => li.classList.toggle("active", on && i === active)); };
+    const pick = (i) => {
+      items.forEach((li, j) => li.setAttribute("aria-selected", i === j));
+      val.textContent = items[i].textContent.trim(); open(false); btn.focus();
+      if (ws && ws.readyState === 1) ws.send(JSON.stringify({ cmd: "mode", value: items[i].dataset.value }));
+    };
+    btn.onclick = () => { active = items.findIndex(li => li.getAttribute("aria-selected") === "true"); open(!mode.classList.contains("open")); };
+    items.forEach((li, i) => { li.onclick = () => pick(i); li.onmouseenter = () => { active = i; open(true); }; });
+    mode.addEventListener("keydown", (e) => {
+      if (!mode.classList.contains("open")) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); active = (active + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length; open(true); }
+      else if (e.key === "Enter") { e.preventDefault(); pick(active); }
+      else if (e.key === "Escape") { open(false); btn.focus(); }
+    });
+    document.addEventListener("click", (e) => { if (!mode.contains(e.target)) open(false); });
+  })();
 </script>
 </body>
 </html>
