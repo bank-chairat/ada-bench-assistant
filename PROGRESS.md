@@ -876,6 +876,25 @@ predictions-first style from the XOR / carry-chain projects.
   kinds_commons2. Prediction and pass rule unchanged (≥ 27.2%); with a fifth of the planned pictures a MISS is the
   likelier outcome, and a gain under 5 points is inside the noise. Boxes were read from 520 px tiles, so they are a
   few % loose; Bank glanced, full spot-check after the run.
+- **Result (2026-12-19; commons2_s, YOLO11s, 25 epochs on Kaggle):** best bench test **19.9% at epoch 20** → MISSED
+  (rule ≥ 27.2%). Below commons_s epoch 15 (22.2%) but inside the ±5 noise: no measurable effect.
+
+  | checkpoint | bench test | invented/frame | precision | old 9 videos |
+  |---|---|---|---|---|
+  | epoch0 | 17.1% | 0.88 | 69.9% | 12.5% |
+  | epoch5 | 18.1% | 0.81 | 71.2% | 13.6% |
+  | epoch10 | 13.6% | 0.79 | 70.0% | 10.2% |
+  | epoch15 | 19.2% | 1.10 | 70.3% | 10.8% |
+  | epoch20 | 19.9% | 0.69 | 79.2% | 10.6% |
+  | best | 19.8% | 0.40 | 82.0% | 11.0% |
+
+  Swings between checkpoints (13.6 to 19.9) are as large as the gap being tested, so 42 frames cannot resolve
+  gains under about 5 points.
+- **What it means:** 30 simple pictures with loose boxes (read from 520 px tiles) add nothing measurable on top of
+  84 carefully checked ones. The fast review kept the easy scenes and dropped the dense ones, which are the scenes the
+  model fails on (b02 stays at 6 to 10%). Not a verdict against more Commons pictures: the next try needs the dense
+  pictures labeled on full-size images, like the bench test key, and more of them.
+
 
 ### K-30 Bench test v1: sources and frame rule (D57; written 2026-12-18 before any frame was seen)
 - **Sources:** 6 Wikimedia Commons clips by 6 creators, listed with license and link in
