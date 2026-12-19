@@ -81,7 +81,16 @@
 
   /* chat */
   .chatcard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; min-height: 0; }
-  .chatcard h2 { font-size: var(--t-h2); margin: 0; padding: 14px 18px; border-bottom: 1px solid var(--line); font-weight: 400; letter-spacing: -0.01em; }
+  .chathead { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 8px 18px; border-bottom: 1px solid var(--line); }
+  .chatcard h2 { font-size: var(--t-h2); margin: 0; font-weight: 400; letter-spacing: -0.01em; }
+  #clearchat { min-height: 40px; color: var(--muted); }
+  #clearchat:hover { color: var(--text); }
+  .askwrap { flex: 1; position: relative; display: flex; }
+  .askwrap #ask { padding-right: 44px; }
+  #askclear { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; background: none;
+              border-radius: 8px; color: var(--muted); cursor: pointer; display: none; align-items: center; justify-content: center; }
+  #askclear:hover { color: var(--text); background: var(--soft); }
+  .askwrap.has-text #askclear { display: flex; }
   #chat { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
   #chat .hint { color: var(--muted); margin: auto; text-align: center; }
   #chat .q { align-self: flex-end; background: var(--ink); color: #fff; border-radius: 14px 14px 4px 14px; padding: 8px 13px; max-width: min(85%, 46ch); }
@@ -155,14 +164,16 @@
     <div class="parts-head"><h2>Parts on screen</h2><span>Click one, or press its number, to ask about it</span></div>
     <div id="scene"><span class="empty">No parts yet</span></div>
     <p class="keys">Keys: <kbd>Space</kbd> pause or play, <kbd>R</kbd> play again, <kbd>C</kbd> clear the chat, a part's number (<kbd>2</kbd>, or <kbd>1</kbd><kbd>2</kbd> quickly for 12) asks about it,
-      <kbd>/</kbd> type a question, <kbd>Esc</kbd> leave the box.
+      <kbd>/</kbd> type a question, <kbd>Esc</kbd> empty the box (again to leave it).
       In the box, <kbd>/2</kbd> then <kbd>Space</kbd> types part 2's name, and <kbd>/c</kbd> then <kbd>Space</kbd> or <kbd>Enter</kbd> clears the chat.</p>
   </div>
   <section class="chatcard">
-    <h2>Ask Ada</h2>
+    <div class="chathead"><h2>Ask Ada</h2><button class="btn" id="clearchat" type="button">Clear chat<kbd>C</kbd></button></div>
     <div id="chat"><p class="hint">Ask about the bench or a part, like<br>"What do you see?" or "What does D2 do?"</p></div>
     <form id="askform">
-      <input id="ask" autocomplete="off" placeholder="Ask a question…">
+      <div class="askwrap"><input id="ask" autocomplete="off" placeholder="Ask a question…">
+        <button id="askclear" type="button" aria-label="Clear what you typed" title="Clear what you typed (Esc)">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <button id="send" aria-label="Ask" title="Ask"><svg class="icon" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
     </form>
   </section>
@@ -300,21 +311,28 @@
     const tag = tagOf(Number(m[2])); if (!tag) return;
     askBox.value = v.slice(0, m.index) + m[1] + tag + " ";
   });
+  function clearChat() { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ cmd: "clear" })); }
+  document.getElementById("clearchat").onclick = clearChat;
+  const askWrap = askBox.parentElement;
+  function syncAskClear() { askWrap.classList.toggle("has-text", askBox.value.length > 0); }
+  askBox.addEventListener("input", syncAskClear);
+  document.getElementById("askclear").onclick = () => { askBox.value = ""; syncAskClear(); askBox.focus(); };
   let digits = "", digitTimer = null;
   function pickDigits() {
     const chip = scene.querySelector(`.chip[data-n="${Number(digits)}"]`);
     digits = "";
     if (chip) chip.click();
   }
-  function askAbout(tag) { askBox.value = `what does ${tag} do?`; askBox.focus(); }
+  function askAbout(tag) { askBox.value = `what does ${tag} do?`; syncAskClear(); askBox.focus(); }
   // Keys for quick control. Ignored while typing, except Esc, which leaves the box.
   document.addEventListener("keydown", (e) => {
     const typing = e.target.tagName === "INPUT";
-    if (e.key === "Escape" && typing) { e.target.blur(); return; }
+    // Esc in the box: first empties what you typed, then (box already empty) leaves the box
+    if (e.key === "Escape" && typing) { if (e.target.value) { e.target.value = ""; syncAskClear(); } else e.target.blur(); return; }
     if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === " ") { e.preventDefault(); playBtn.click(); }
     else if (e.key === "r" || e.key === "R") { document.getElementById("again").click(); }
-    else if ((e.key === "c" || e.key === "C") && ws && ws.readyState === 1) { ws.send(JSON.stringify({ cmd: "clear" })); }
+    else if (e.key === "c" || e.key === "C") { clearChat(); }
     else if (e.key === "/") { e.preventDefault(); askBox.focus(); }
     else if (/^[0-9]$/.test(e.key)) {
       // Two digits typed quickly make one number (1 then 2 = 12). We only wait for a second digit
@@ -379,11 +397,11 @@
     const text = askBox.value.trim();
     if (!text || !ws || ws.readyState !== 1) return;
     // "/c" (or "/clear") at the end of the box clears the chat, and the box too, even after other words
-    if (/(^|\s)\/c(lear)?$/i.test(text)) { ws.send(JSON.stringify({ cmd: "clear" })); askBox.value = ""; return; }
+    if (/(^|\s)\/c(lear)?$/i.test(text)) { ws.send(JSON.stringify({ cmd: "clear" })); askBox.value = ""; syncAskClear(); return; }
     clearHint();
     const q = document.createElement("div"); q.className = "q"; q.textContent = text;
     chat.appendChild(q); pending.push(startThinking());
-    ws.send(JSON.stringify({ cmd: "ask", text })); askBox.value = "";
+    ws.send(JSON.stringify({ cmd: "ask", text })); askBox.value = ""; syncAskClear();
   };
   // Mode dropdown: click or Enter opens, arrows move, Enter picks, Escape or a click outside closes.
   (function () {
