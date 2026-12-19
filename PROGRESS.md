@@ -883,6 +883,11 @@ predictions-first style from the XOR / carry-chain projects.
 - **Pass rule:** the look stays on by default if both name rates hold. If more than 10% of the non-Uno crops are
   named "Arduino Uno", wrong names are worse than none, and the look goes off by default. Chips are reported but do
   not decide (few expected).
+- **Blind truth (2026-12-19, written before reading looks.csv):** `experiments/p42_look/truth.csv` (sha256 starts
+  cdebeb5c5b7ea6cb), judged from the 5 sheets. 114 boards: 44 clearly an Uno, 20 Uno-shaped with the model unreadable
+  (left out of both rates), 4 Duemilanove, 1 Mega, 1 Nano-like, 1 ESP32, 29 other modules or boards, 14 not a board
+  at all (wires, parts of a board). 36 chips: 20 ATmega328P, 4 other, 12 unreadable. The run stopped at 150 crops
+  after 315 pictures, so only Commons round 1 was looked at.
 
 ### P-41 How good is the chat on questions nobody tuned on? (written 2026-12-19, before the run)
 - **Where it came from:** P-40 reached 43/43, but on sets that were used to tune the checker and the notes. Before
