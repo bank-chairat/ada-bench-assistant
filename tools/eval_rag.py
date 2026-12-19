@@ -3,9 +3,11 @@
     python -m tools.eval_rag --no-llm            # retrieval only, a few seconds
     python -m tools.eval_rag                     # retrieval + answers with qwen3.5:4b
     python -m tools.eval_rag --llm qwen3.5:2b --tag q2b
+    python -m tools.eval_rag --questions catalog/rag_questions_hard.json --tag hard
 
 Retrieval and answers are scored separately, so a wrong answer can be traced to its cause:
   retrieval  hit@1 / hit@3: the expected note section is the first / among the top 3 passages
+             (for a question that needs two notes, "a&b", hit@3 means both are in the top 3)
   answer     right: checker passed, cites, and every expected fact appears (or says "not sure" when the notes
              do not cover it); refused: the checker turned it into "not sure"; wrong: anything else
 Writes every question's passages, raw answer and verdict to data/rag_eval/<tag>.json.
@@ -70,11 +72,14 @@ def main():
     for n, item in enumerate(items, 1):
         hits = kb.search(query_for(item), k=3, kind=item.get("kind"))
         got = [c.source for _, c in hits]
-        want = item["source"].split("|") if item["source"] else []
+        src = item["source"] or ""
+        need_all = "&" in src           # "a&b": the answer needs both notes, so both must be in the top 3
+        want = [s for s in src.replace("&", "|").split("|") if s]
         r1 = r3 = None
         if want:
             scored += 1
-            r1, r3 = got[0] in want, any(g in want for g in got)
+            r1 = got[0] in want
+            r3 = all(w in got for w in want) if need_all else any(g in want for g in got)
             hit1 += r1
             hit3 += r3
         row = {"q": item["q"], "want": want, "got": got, "scores": [round(s, 3) for s, _ in hits], "hit1": r1, "hit3": r3}

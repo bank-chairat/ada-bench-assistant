@@ -94,10 +94,11 @@ class TestEval(unittest.TestCase):
         import json
         from tools.eval_rag import QUESTIONS
         sources = {c.source for c in load_chunks()}
-        for item in json.load(open(QUESTIONS, encoding="utf-8"))["questions"]:
-            for s in (item["source"] or "").split("|"):
-                if s:
-                    self.assertIn(s, sources, item["q"])
+        for path in (QUESTIONS, QUESTIONS.replace(".json", "_hard.json")):
+            for item in json.load(open(path, encoding="utf-8"))["questions"]:
+                for s in (item["source"] or "").replace("&", "|").split("|"):
+                    if s:
+                        self.assertIn(s, sources, item["q"])
 
     def test_judge(self):
         from tools.eval_rag import judge

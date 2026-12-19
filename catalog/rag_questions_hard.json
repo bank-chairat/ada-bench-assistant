@@ -1,0 +1,23 @@
+{
+  "about": "Harder RAG questions (D58 step 6, set 2): bench phrasing unlike the notes, numbers Ada has to work out, questions that need two notes ('a&b': both must be in the top 3), and part-specific questions the notes cannot answer (source null: right means 'I'm not sure'). Written by Claude after the first set reached 25/25. Same fields as rag_questions.json.",
+  "questions": [
+    {"q": "is the long leg plus or minus?", "kind": "LED", "source": "LED.md#Which leg is which", "facts": ["anode|plus|+|positive"]},
+    {"q": "what does the flat side of the LED mean", "kind": "LED", "source": "LED.md#Which leg is which", "facts": ["cathode|minus|-|negative"]},
+    {"q": "my LED died the moment I plugged it in, why?", "kind": "LED", "source": "LED.md#What it does", "facts": ["resistor"]},
+    {"q": "how do I know which way round a cap goes", "kind": "capacitor", "source": "capacitor.md#Electrolytic capacitors", "facts": ["stripe|shorter"]},
+    {"q": "what's the little cap with 103 on it", "kind": "capacitor", "source": "capacitor.md#Ceramic capacitor codes", "facts": ["10 nF|10nF|10000 pF"]},
+    {"q": "red red brown, what value is that?", "kind": "resistor", "source": "resistor.md#Colour code", "facts": ["220"]},
+    {"q": "can I plug a motor straight into pin 9?", "kind": "motor", "source": "motor.md#DC motors|board.md#Arduino Uno", "facts": ["transistor|driver"]},
+    {"q": "which pins on the 555 are power and ground", "kind": "chip", "source": "chip.md#555 timer", "facts": ["8", "1"]},
+    {"q": "my button gives random readings when nobody presses it", "kind": "switch", "source": "switch.md#Reading a button", "facts": ["pull"]},
+    {"q": "where should the chip go on the breadboard", "kind": "chip", "source": "chip.md#Pin numbering|breadboard.md#How the holes are connected", "facts": ["gap|centre|center|middle"]},
+    {"q": "how fast does the uno run", "kind": "board/module", "source": "board.md#Arduino Uno", "facts": ["16"]},
+    {"q": "does a TIP120 driving a relay need anything extra?", "kind": "transistor", "source": "transistor.md#Motors and coils", "facts": ["diode"]},
+    {"q": "what resistor do I put before a blue LED on 9 V?", "kind": "LED", "source": "LED.md#Typical values&resistor.md#Resistor for an LED", "facts": ["280|290|300|330|560|580"]},
+    {"q": "will a 9 V battery run my motor for long?", "kind": "battery", "source": "battery.md#Common batteries", "facts": ["current"]},
+    {"q": "what's the max voltage on C3?", "tag": "C3", "kind": "capacitor", "source": null, "facts": []},
+    {"q": "is D6 a 3 mm or a 5 mm LED?", "tag": "D6", "kind": "LED", "source": null, "facts": []},
+    {"q": "how many hours will two AA batteries last?", "kind": "battery", "source": null, "facts": []},
+    {"q": "how do I wire a 16x2 LCD?", "kind": "board/module", "source": null, "facts": []}
+  ]
+}
