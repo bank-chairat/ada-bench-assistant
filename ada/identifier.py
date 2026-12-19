@@ -19,11 +19,19 @@ import cv2
 import numpy as np
 
 # kind -> names the model may choose. The last entries mean "no exact name": the answer then stays generic.
+# P-43: P-42 had no place for look-alikes, so a Duemilanove, a Mega, a motor driver and a Raspberry Pi were all called
+# "Arduino Uno". The list now has places for them, and the prompt says a wrong name is worse than "can't tell".
 CHOICES = {
-    "board/module": ["Arduino Uno", "Arduino Nano", "Arduino Mega", "ESP32 board", "sensor or display module"],
+    "board/module": ["Arduino Uno", "Arduino Nano", "Arduino Mega", "another Arduino board", "ESP32 board",
+                     "Raspberry Pi", "sensor, display or driver module", "shield or other board"],
     "chip": ["555 timer", "ATmega328P", "another chip"],
 }
-NO_NAME = {"sensor or display module", "another chip"}
+NO_NAME = {"another Arduino board", "sensor, display or driver module", "shield or other board", "another chip"}
+HINTS = {
+    "board/module": ("another Arduino board means an Arduino that is not an Uno, Nano or Mega, such as a Duemilanove, "
+                     "Leonardo, Micro or Pro Mini. Pick Arduino Uno only if UNO is printed on it or you are sure."),
+    "chip": "Pick a name only if you can read it on the chip.",
+}
 MARGIN = 0.10      # crop a little around the box, so the board's edge and printing are in the picture
 MAX_SIDE = 512     # the vision model does not need more, and smaller is faster
 
@@ -50,8 +58,8 @@ def prompt_for(kind: str) -> str:
     options = CHOICES[kind] + ["can't tell"]
     listed = "\n".join(f"- {o}" for o in options)
     return (f"This photo shows one electronics part that a detector called a {kind}. Which one of these is it?\n"
-            f"{listed}\nAnswer with exactly one line from the list and nothing else. If the printing or shape "
-            f"does not make it clear, answer: can't tell")
+            f"{listed}\n{HINTS[kind]} A wrong name is worse than no name. Answer with exactly one line from the "
+            f"list and nothing else. If the printing or shape does not make it clear, answer: can't tell")
 
 
 def parse(reply: str, kind: str) -> str | None:

@@ -866,6 +866,21 @@ predictions-first style from the XOR / carry-chain projects.
 - **Guess:** boxes look calm at 0.4 without visibly lagging when the camera moves. Judged by Bank's eye on a
   non-test video (the bench test clips are not used for tuning).
 
+### P-43 With places for look-alikes, does the look stop calling other boards "Arduino Uno"? (written 2026-12-19, before the run)
+- **Where it came from:** P-42 named every Uno right (44/44) but also called 7 of 50 other boards "Arduino Uno"
+  (3 Duemilanove, a Mega, a motor driver, a Raspberry Pi, part of a board). The list had no place for them.
+- **Change:** the board list is now Arduino Uno, Arduino Nano, Arduino Mega, another Arduino board, ESP32 board,
+  Raspberry Pi, "sensor, display or driver module", "shield or other board", or "can't tell". The prompt explains
+  "another Arduino board" (Duemilanove, Leonardo, Micro, Pro Mini), says to pick Arduino Uno only if UNO is printed
+  on it or the model is sure, and that a wrong name is worse than no name. "Another Arduino board", the module and the
+  shield choices give no name. Chips: the prompt says to name a chip only if the name can be read.
+- **Run:** `tools.look_test` with commons_s epoch 15 on Commons rounds 2 and 3 train pictures only (P-42 stopped in
+  round 1, so none of these crops was seen), at most 150 crops. Blind as before: Claude judges the sheets and commits
+  the truth list before reading looks.csv.
+- **Prediction (a guess):** Unos named "Arduino Uno" at least 75% (some will drop to "can't tell" with the stricter
+  prompt); other boards named "Arduino Uno" at most 10%; mean look time at most 8 s.
+- **Pass rule:** the same as P-42. If both name rates hold, the look goes back on by default; otherwise it stays off.
+
 ### P-42 Does a look at the picture name boards and chips correctly? (written 2026-12-19, before the run)
 - **Where it came from:** in the live view "what does A1 do?" got the generic module note for an Arduino Uno. The
   detector knows only kinds, and "board/module" covers an Uno and a sonar module alike.

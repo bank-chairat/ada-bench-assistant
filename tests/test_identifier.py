@@ -25,8 +25,10 @@ class TestParse(unittest.TestCase):
         self.assertEqual(parse("Arduino Uno", "board/module"), "Arduino Uno")
         self.assertEqual(parse("- Arduino Uno.", "board/module"), "Arduino Uno")
         self.assertIsNone(parse("can't tell", "board/module"))
-        self.assertIsNone(parse("sensor or display module", "board/module"))   # a choice that means no exact name
-        self.assertIsNone(parse("Raspberry Pi", "board/module"))               # not on the list
+        self.assertIsNone(parse("sensor, display or driver module", "board/module"))   # means no exact name
+        self.assertIsNone(parse("another Arduino board", "board/module"))     # a look-alike, not an Uno (P-43)
+        self.assertEqual(parse("Raspberry Pi", "board/module"), "Raspberry Pi")
+        self.assertIsNone(parse("Arduino Leonardo", "board/module"))           # not on the list
         self.assertIsNone(parse("555 timer", "board/module"))                  # on another kind's list
         self.assertEqual(parse("555 timer", "chip"), "555 timer")
 
