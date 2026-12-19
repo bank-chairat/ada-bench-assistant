@@ -888,6 +888,23 @@ predictions-first style from the XOR / carry-chain projects.
   (left out of both rates), 4 Duemilanove, 1 Mega, 1 Nano-like, 1 ESP32, 29 other modules or boards, 14 not a board
   at all (wires, parts of a board). 36 chips: 20 ATmega328P, 4 other, 12 unreadable. The run stopped at 150 crops
   after 315 pictures, so only Commons round 1 was looked at.
+- **Result (2026-12-19, names from `experiments/p42_look/looks.csv` scored against the blind truth):** MISSED on
+  wrong names → the look is now off by default (`ada.run --rag --look` turns it on).
+  - Unos named "Arduino Uno": **44/44 (100%)** (guess: at least 75%).
+  - Boards that are not an Uno named "Arduino Uno": **7/50 (14%)** (rule: at most 10%). They were 3 Duemilanove,
+    1 Mega, a red motor driver board, a Raspberry Pi, and one dark part of a board.
+  - Other wrong names: an Arduino Micro and a Duemilanove called "Arduino Nano"; a Nano-like board and a crop of
+    wires called "ESP32 board". The one ESP32 was named right.
+  - The 20 Uno-shaped boards whose model could not be read: 16 named "Arduino Uno", 3 "Arduino Nano", 1 no name.
+  - Chips (do not decide): 14 of 20 ATmega328P named right, 6 no name, none of the 4 other chips named; 2 Atmel chips
+    too blurry for the truth list were named ATmega328P.
+  - Look time: mean 3.1 s, max 4.8 s (guess: at most 8 s).
+- **What it means:** the model finds every Uno, but it also calls look-alikes "Arduino Uno", because the list gave it
+  nowhere else to put them: a Duemilanove or Mega is not a "sensor or display module", and nearly every blue board
+  went to the closest name. The pass rule was fixed before the run, so the look stays off even though 3 of the 7 are
+  Duemilanoves, which share the Uno's chip and pins.
+- **Next (a new prediction, judged on crops not used here):** add the missing places on the list ("another Arduino
+  board", "Raspberry Pi or other computer board") and test on Commons rounds 2 and 3, which this run never reached.
 
 ### P-41 How good is the chat on questions nobody tuned on? (written 2026-12-19, before the run)
 - **Where it came from:** P-40 reached 43/43, but on sets that were used to tune the checker and the notes. Before
