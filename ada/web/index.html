@@ -34,7 +34,7 @@
   details.more summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 10px; color: var(--muted); }
   details.more summary::-webkit-details-marker { display: none; }
   details.more summary:hover { background: var(--bg); }
-  details.more .panel { position: absolute; right: -6px; bottom: 52px; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  details.more .panel { position: absolute; right: -39px; bottom: 44px; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
                         padding: 12px; width: 260px; box-shadow: 0 6px 20px rgba(0,0,0,.08); z-index: 5; font-size: var(--t-small); color: var(--text); }
   .panel .lbl { display: block; color: var(--muted); margin: 10px 0 4px; }
   /* Mode: two choices side by side, the chosen one filled */
@@ -68,14 +68,13 @@
   body.fit #video img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; }
   #video .waiting { color: var(--muted); }
   /* controls float over the bottom of the video; hidden while it plays, back on mouse move, pause, or keyboard focus */
-  .controls { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px;
-              background: rgba(255,255,255,.94); border: 1px solid var(--line); border-radius: 14px; padding: 5px;
-              box-shadow: 0 6px 20px rgba(0,0,0,.12); transition: opacity .2s; z-index: 4; white-space: nowrap; }
-  .controls .btn { min-height: 40px; border-color: transparent; background: none; }
-  .controls .btn:hover { background: var(--soft); }
-  .controls .iconbtn { width: 40px; height: 40px; }
-  .controls details.more summary { width: 40px; height: 40px; }
-  .controls #state { margin: 0 6px; color: var(--muted); font-size: var(--t-small); min-width: 52px; text-align: center; }
+  .controls { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 2px;
+              background: rgba(255,255,255,.82); backdrop-filter: blur(6px); border-radius: 10px; padding: 3px;
+              transition: opacity .2s; z-index: 4; white-space: nowrap; }
+  .controls .iconbtn, .controls details.more summary { width: 34px; height: 34px; border-radius: 7px; }
+  .controls .iconbtn .icon { width: 16px; height: 16px; }
+  .controls #play .icon { fill: currentColor; stroke-width: 1.4; }
+  .controls #state { margin: 0 6px 0 8px; color: var(--muted); font-size: 0.75rem; }
   body.idle .controls:not(:focus-within):not(:has(details[open])) { opacity: 0; pointer-events: none; }
   body.idle #stage { cursor: none; }
   .iconbtn { width: 44px; height: 44px; border: 0; background: none; border-radius: 10px; color: var(--muted); cursor: pointer;
@@ -174,11 +173,11 @@
     <div id="stage">
     <div id="video"><span class="waiting">Waiting for video…</span></div>
     <div class="controls">
-      <button class="btn" id="play"><span class="lbl">Pause</span><kbd>Space</kbd></button>
-      <button class="btn" id="again">Play again<kbd>R</kbd></button>
       <span id="state">Connecting</span>
+      <button class="iconbtn" id="play" type="button" aria-label="Pause" title="Pause (Space)"><svg class="icon" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
+      <button class="iconbtn" id="again" type="button" aria-label="Play again" title="Play again (R)"><svg class="icon" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
       <details class="more">
-        <summary title="Details">•••</summary>
+        <summary title="Details" aria-label="Details"><svg class="icon" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></summary>
         <div class="panel">
           <div id="stats">connecting…</div>
           <span class="lbl" id="mode-lbl">Mode</span>
@@ -267,7 +266,11 @@
                           (msg.ended ? ", video ended" : "");
       if (msg.paused !== paused || msg.ended !== ended) { paused = msg.paused; ended = msg.ended; wake(); }
       paused = msg.paused;
-      playBtn.querySelector(".lbl").textContent = paused ? "Play" : "Pause";
+      const word = paused ? "Play" : "Pause";
+      if (playBtn.getAttribute("aria-label") !== word) {
+        playBtn.setAttribute("aria-label", word); playBtn.title = `${word} (Space)`;
+        playBtn.querySelector("svg").innerHTML = paused ? '<path d="M8 5.5v13l10-6.5z"/>' : '<path d="M9 5v14M15 5v14"/>';
+      }
       state.textContent = msg.ended ? "Ended" : (paused ? "Paused" : "Live");
     } else if (msg.type === "clear") {
       // /clear: chat only; the video and the parts list carry on
