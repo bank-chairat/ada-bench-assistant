@@ -78,15 +78,17 @@
   #scene .chip kbd { margin-left: 8px; }
   /* parts strip under the video: one slim row by default; "Parts", the chips and ‹ › share the row.
      Pull the bar above it up for more rows (at most 40% of the column). ‹ › page through what does not fit. */
-  .partscard { --ph: 56px; height: var(--ph); flex: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-               display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; padding: 7px 4px 7px 14px; min-width: 0; overflow: hidden; }
-  .partslabel { display: flex; align-items: baseline; gap: 6px; height: 40px; line-height: 40px; margin-right: 12px; white-space: nowrap; }
-  .partslabel h2 { font-size: var(--t-body); font-weight: 400; margin: 0; }
-  .partslabel .count { color: var(--muted); font-size: var(--t-small); }
-  .pagebtns { display: flex; }
-  .pagebtns .iconbtn { width: 40px; height: 40px; }
+  /* a quiet caption line ("Parts 30" and small ‹ ›) above the chips; the chips get the full width */
+  .partscard { --ph: 82px; height: var(--ph); flex: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+               display: flex; flex-direction: column; gap: 4px; padding: 6px 10px 8px 12px; min-width: 0; overflow: hidden; }
+  .partstop { display: flex; align-items: center; height: 22px; flex: none; }
+  .partslabel { display: flex; align-items: baseline; gap: 5px; margin-right: auto; white-space: nowrap; color: var(--muted); font-size: 0.75rem; }
+  .partslabel h2 { font-size: inherit; font-weight: 400; margin: 0; }
+  .pagebtns { display: flex; gap: 2px; }
+  .pagebtns .iconbtn { width: 26px; height: 22px; border-radius: 6px; }
+  .pagebtns .iconbtn .icon { width: 14px; height: 14px; }
   /* chips in an even grid, read left to right like text; ‹ › move a page of rows at a time */
-  #scene { height: 100%; min-height: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); grid-auto-rows: 40px;
+  #scene { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); grid-auto-rows: 40px;
            gap: 6px 8px; overflow: hidden; scroll-behavior: smooth; align-content: start; }
   #scene::-webkit-scrollbar { display: none; }
   #scene .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 0 8px 0 13px; height: 40px; display: flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; min-width: 0; }
@@ -168,12 +170,14 @@
     <div class="gutter h" id="gutter-parts" role="separator" aria-orientation="horizontal" aria-label="Resize the parts strip" tabindex="0"
          title="Drag up for more rows. Double click to switch between one row and the most."></div>
     <section class="partscard" id="parts" aria-label="Parts on screen">
+      <div class="partstop">
       <div class="partslabel" title="Click a part, or press its number, to ask about it. Dashed means Ada is unsure."><h2>Parts</h2><span class="count" id="partcount"></span></div>
-      <div id="scene"><span class="empty">No parts yet</span></div>
       <div class="pagebtns">
         <button class="iconbtn" id="prevparts" type="button" aria-label="Previous parts" title="Previous parts"><svg class="icon" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button class="iconbtn" id="nextparts" type="button" aria-label="More parts" title="More parts"><svg class="icon" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
+      </div>
+      <div id="scene"><span class="empty">No parts yet</span></div>
     </section>
   </div>
   <div class="gutter v" id="gutter-chat" role="separator" aria-orientation="vertical" aria-label="Resize the chat panel" tabindex="0"
@@ -336,26 +340,27 @@
                   set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   const CHAT = { min: 300, max: 720, close: 220 }, VIDEO_MIN_W = 480;
   const ROW = 46;   // one row of chips: 40 px chip + 6 px gap
-  const PARTS = { min: 56, share: 0.4 };   // one row tall at least; at most 40% of the video column
+  const PARTS = { min: 82, share: 0.4 };   // caption + one row; at most 40% of the video column
+  const AROUND = 42;                        // 6 + 22 caption + 4 gap + 8 padding + 2 border   // one row tall at least; at most 40% of the video column
   const chatP = { open: store.get("ada-chat") !== "closed", w: Number(store.get("ada-chat-w")) || 360 };
-  const partsP = { want: Number(store.get("ada-parts-h2")) || PARTS.min, h: PARTS.min };
+  const partsP = { want: Number(store.get("ada-parts-h3")) || PARTS.min, h: PARTS.min };
   function layout() {
     body.classList.toggle("no-chat", !chatP.open);
     document.getElementById("showchat").setAttribute("aria-pressed", chatP.open);
     mainEl.style.setProperty("--cw", (chatP.open ? chatP.w : 0) + "px");
     const maxH = Math.max(PARTS.min, centerEl.clientHeight * PARTS.share);
     partsP.h = Math.min(Math.max(partsP.h, PARTS.min), maxH);
-    // whole rows only (14 px padding + 2 px border), never more rows than fit in 40%, never more than the parts need
+    // whole rows only, never more rows than fit in 40%, never more than the parts need
     const chips = scene.querySelectorAll(".chip").length;
-    const cols = Math.max(1, Math.floor((scene.clientWidth + 8) / (156 + 8)));
+    const cols = Math.max(1, Math.floor((scene.clientWidth + 8) / (156 + 8)));   // matches minmax(156px, 1fr), 8 px gap
     const needed = Math.max(1, Math.ceil(chips / cols));
-    const fit = Math.max(1, Math.floor((maxH - 16 + 6) / ROW));
+    const fit = Math.max(1, Math.floor((maxH - AROUND + 6) / ROW));
     partsP.want = partsP.want || partsP.h;
-    const rows = Math.max(1, Math.min(Math.round((partsP.want - 16 + 6) / ROW), fit, needed));
-    partsP.h = 16 + rows * ROW - 6;
+    const rows = Math.max(1, Math.min(Math.round((partsP.want - AROUND + 6) / ROW), fit, needed));
+    partsP.h = AROUND + rows * ROW - 6;
     partsCard.style.setProperty("--ph", partsP.h + "px");
     store.set("ada-chat", chatP.open ? "open" : "closed"); store.set("ada-chat-w", Math.round(chatP.w));
-    store.set("ada-parts-h2", Math.round(partsP.want));
+    store.set("ada-parts-h3", Math.round(partsP.want));
     pager();
   }
   function setChat(open) { chatP.open = open; layout(); }
