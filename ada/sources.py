@@ -7,12 +7,47 @@ A video path is accepted only if it is one of the listed files, so the page cann
 from __future__ import annotations
 
 import os
+import re
+import shutil
 from typing import Callable, Optional, Sequence
 
 from ada.clock import Clock
 from ada.video_source import BrowserCamera, VideoFile, VideoSource
 
 VIDEO_EXT = (".mov", ".mp4", ".m4v", ".avi", ".mkv")
+UPLOAD_MAX_BYTES = 4 * 1024 ** 3     # 4 GB: a long phone video, not a whole drive
+REMOVED_DIR = "removed"              # Remove moves a video here (inside its folder); delete it by hand to free space
+
+
+def safe_name(name: str) -> str:
+    """The file name only, letters, digits, spaces and . _ - kept; raises ValueError if it is not a video."""
+    base = os.path.basename(str(name).replace("\\", "/"))
+    stem, ext = os.path.splitext(base)
+    stem = re.sub(r"[^\w .-]", "", stem, flags=re.UNICODE).strip(" .")[:100]
+    if ext.lower() not in VIDEO_EXT:
+        raise ValueError(f"not a video file ({', '.join(VIDEO_EXT)})")
+    if not stem:
+        raise ValueError("the file needs a name")
+    return stem + ext
+
+
+def free_path(folder: str, name: str) -> str:
+    """folder/name, or folder/name 2, name 3 ... if that is taken (an upload never replaces a file)."""
+    stem, ext = os.path.splitext(name)
+    path, n = os.path.join(folder, name), 2
+    while os.path.exists(path):
+        path, n = os.path.join(folder, f"{stem} {n}{ext}"), n + 1
+    return path
+
+
+def remove_video(path: str) -> str:
+    """Move a video into the removed folder next to it (not deleted, so a mistake can be undone). Returns the new path."""
+    folder = os.path.dirname(path)
+    target_dir = os.path.join(folder, REMOVED_DIR)
+    os.makedirs(target_dir, exist_ok=True)
+    target = free_path(target_dir, os.path.basename(path))
+    shutil.move(path, target)
+    return target
 
 
 def list_videos(folders: Sequence[str]) -> list[dict]:
@@ -46,6 +81,21 @@ class SourceMaker:
 
     def videos(self) -> list[dict]:
         return list_videos(self.video_folders)
+
+    @property
+    def upload_folder(self) -> str:
+        """Uploads go to the first video folder."""
+        return self.video_folders[0]
+
+    def remove(self, path: str, playing: Optional[str] = None) -> str:
+        """Remove a listed video (moved to removed/). Not the one playing now. Returns its name."""
+        allowed = {v["path"]: v["name"] for v in self.videos()}
+        if path not in allowed:
+            raise ValueError("not one of the listed videos")
+        if playing is not None and os.path.realpath(path) == os.path.realpath(playing):
+            raise ValueError("that video is playing; pick another source first")
+        remove_video(path)
+        return allowed[path]
 
     def make(self, cmd: dict) -> tuple[VideoSource, str]:
         """(source, name shown on the page). Raises ValueError for anything not offered."""

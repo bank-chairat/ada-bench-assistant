@@ -13,6 +13,7 @@ import asyncio
 import json
 import os
 import queue
+import urllib.parse
 import threading
 import time
 from typing import Optional
@@ -23,7 +24,8 @@ WEB_DIR = os.path.join(os.path.dirname(__file__), "web")
 
 
 class WebView:
-    def __init__(self, host: str = "127.0.0.1", port: int = 8765, web_dir: str = WEB_DIR) -> None:
+    def __init__(self, host: str = "127.0.0.1", port: int = 8765, web_dir: str = WEB_DIR,
+                 upload_dir: Optional[str] = None) -> None:
         self.host = host
         self.port = port
         self.web_dir = web_dir
@@ -37,6 +39,7 @@ class WebView:
         self._lock = threading.Lock()
         self._commands: "queue.Queue[dict]" = queue.Queue()
         self._camera = None   # a BrowserCamera while the page sends camera pictures (K-40)
+        self.upload_dir = upload_dir   # test videos uploaded from the page land here (K-41); None turns uploads off
 
     @property
     def url(self) -> str:
@@ -106,6 +109,7 @@ class WebView:
         app = web.Application()
         app.router.add_get("/", self._index)
         app.router.add_get("/ws", self._websocket)
+        app.router.add_post("/upload", self._upload)
         app.router.add_static("/static/", self.web_dir)
         runner = web.AppRunner(app)
         await runner.setup()
@@ -122,7 +126,48 @@ class WebView:
         resp.headers["Cache-Control"] = "no-store"   # always load the newest page after an update
         return resp
 
+    def _same_origin(self, request: web.Request) -> bool:
+        """Only Ada's own page may control Ada. Any website open in the browser can reach 127.0.0.1, so a request whose
+        Origin is another site is refused (it could otherwise switch sources or remove videos)."""
+        origin = request.headers.get("Origin")
+        return origin is None or origin in (f"http://{self.host}:{self.port}", f"http://localhost:{self.port}")
+
+    async def _upload(self, request: web.Request) -> web.Response:
+        """One video from the page, streamed to the upload folder (K-41). Never replaces a file; partial files are
+        removed. The page sends the header X-Ada, which another site cannot send without asking first."""
+        from ada.sources import UPLOAD_MAX_BYTES, free_path, safe_name
+        if self.upload_dir is None:
+            return web.json_response({"error": "uploads are off"}, status=403)
+        if not self._same_origin(request) or request.headers.get("X-Ada") != "1":
+            return web.json_response({"error": "not from Ada's page"}, status=403)
+        try:
+            name = safe_name(urllib.parse.unquote(request.headers.get("X-File-Name", "")))
+        except ValueError as e:
+            return web.json_response({"error": str(e)}, status=400)
+        os.makedirs(self.upload_dir, exist_ok=True)
+        path = free_path(self.upload_dir, name)
+        part = path + ".part"
+        size = 0
+        try:
+            with open(part, "wb") as f:
+                async for chunk in request.content.iter_chunked(1 << 20):
+                    size += len(chunk)
+                    if size > UPLOAD_MAX_BYTES:
+                        raise ValueError("the video is bigger than 4 GB")
+                    f.write(chunk)
+            if size == 0:
+                raise ValueError("the file is empty")
+            os.replace(part, path)
+        except (ValueError, OSError, ConnectionError) as e:
+            if os.path.exists(part):
+                os.remove(part)
+            return web.json_response({"error": str(e)}, status=400)
+        self._commands.put({"cmd": "sources"})   # every open page gets the new list
+        return web.json_response({"name": os.path.basename(path)})
+
     async def _websocket(self, request: web.Request) -> web.WebSocketResponse:
+        if not self._same_origin(request):
+            return web.Response(status=403, text="not from Ada's page")
         ws = web.WebSocketResponse()
         await ws.prepare(request)
         wake = asyncio.Event()

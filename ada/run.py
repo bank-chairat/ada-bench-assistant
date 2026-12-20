@@ -33,7 +33,8 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("video", nargs="?", help="path to the video file to start with; leave out to pick a video or a "
                                            "camera on the page (K-40)")
     p.add_argument("--videos", action="append", default=None, metavar="FOLDER",
-                   help="folder whose videos the page offers (repeat for more); default data/videos")
+                   help="folder whose videos the page offers (repeat for more); default data/videos. "
+                        "Uploads from the page go to the first one")
     p.add_argument("--camera", type=int, default=None, help="use live camera number N instead of a file (K-38); "
                    "nothing is saved")
     p.add_argument("--list-cameras", action="store_true", help="show the camera numbers that work, then quit")
@@ -81,8 +82,9 @@ def main(argv=None) -> None:
         raise SystemExit("headless runs need a video file or --camera N")
     else:
         source, source_name = NoSource(), ""
-    view = NullView() if args.headless else WebView(port=args.port)
-    sources = None if args.headless else SourceMaker(clock, args.videos or ["data/videos"], attach=view.attach_camera)
+    video_folders = args.videos or ["data/videos"]
+    view = NullView() if args.headless else WebView(port=args.port, upload_dir=video_folders[0])
+    sources = None if args.headless else SourceMaker(clock, video_folders, attach=view.attach_camera)
     log = EventLog(log_path)
     detector = (YoloDetector(args.weights, conf=args.conf, device=args.device, crop_bars=not args.no_crop_bars) if args.weights
                 else FakeDetector(delay_ms=args.delay_ms))

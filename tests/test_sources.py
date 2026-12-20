@@ -143,3 +143,42 @@ class TestSwitching(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestUploadAndRemove(unittest.TestCase):
+    """K-41: add test videos from the page, and take them off the list."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.a = os.path.join(self.dir.name, "a.avi"); make_video(self.a)
+        self.b = os.path.join(self.dir.name, "b.avi"); make_video(self.b)
+        self.clock = FakeClock()
+        self.view = FakeWebView()
+        self.maker = SourceMaker(self.clock, [self.dir.name], attach=self.view.attach_camera)
+        self.ada = Assistant(self.clock, NoSource(), Preprocessor(), FakeDetector(), FakeTracker(), Overlay(),
+                             self.view, FakeEventLog(), threaded_questions=False, sources=self.maker)
+        self.ada.start()
+
+    def tearDown(self):
+        self.ada.source.close()
+        self.dir.cleanup()
+
+    def test_free_path_never_replaces(self):
+        from ada.sources import free_path
+        self.assertEqual(os.path.basename(free_path(self.dir.name, "a.avi")), "a 2.avi")
+        self.assertEqual(os.path.basename(free_path(self.dir.name, "new.avi")), "new.avi")
+
+    def test_remove_moves_to_removed_folder(self):
+        self.view._pending.append({"cmd": "remove_video", "path": self.a}); self.ada.step()
+        self.assertFalse(os.path.exists(self.a))
+        self.assertTrue(os.path.exists(os.path.join(self.dir.name, "removed", "a.avi")))
+        names = [v["name"] for v in [m for m in self.view.messages if m.get("type") == "sources"][-1]["videos"]]
+        self.assertEqual(names, ["b.avi"])
+
+    def test_cannot_remove_the_playing_video_or_an_unlisted_file(self):
+        self.ada.switch_source({"kind": "video", "path": self.a})
+        self.ada.remove_video({"path": self.a})
+        self.ada.remove_video({"path": "/etc/hosts"})
+        self.assertTrue(os.path.exists(self.a))
+        errors = [m for m in self.view.messages if m.get("type") == "source_error"]
+        self.assertEqual(len(errors), 2)

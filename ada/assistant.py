@@ -83,6 +83,9 @@ class Assistant:
             elif name == "sources":
                 self.send_sources()
                 continue
+            elif name == "remove_video":
+                self.remove_video(cmd)
+                continue
             elif name == "source":
                 if not self.switch_source(cmd):
                     continue
@@ -150,6 +153,19 @@ class Assistant:
         self.send_sources()
         self._maybe_status(force=True)
         return True
+
+    def remove_video(self, cmd: dict) -> None:
+        """Remove a test video from the list (K-41): moved to removed/ in its folder, not deleted."""
+        if self.sources is None:
+            return
+        playing = getattr(self.source, "path", None)
+        try:
+            name = self.sources.remove(str(cmd.get("path", "")), playing=playing)
+        except (ValueError, OSError) as e:
+            self.view.publish_json({"type": "source_error", "text": str(e)})
+            return
+        self.log.log("video_removed", name=name)
+        self.send_sources()
 
     def clear_chat(self) -> None:
         """/clear: empty the chat and drop questions still waiting; the video, parts and tags carry on."""

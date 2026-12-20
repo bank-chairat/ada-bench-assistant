@@ -866,6 +866,21 @@ predictions-first style from the XOR / carry-chain projects.
 - **Guess:** boxes look calm at 0.4 without visibly lagging when the camera moves. Judged by Bank's eye on a
   non-test video (the bench test clips are not used for tuning).
 
+### K-41 Upload and remove test videos from the page (2026-12-20)
+- **Where it came from:** Bank, 2026-12-20: "add upload videos, so we can more video to play with, as well as delete some
+  videos".
+- **Change:** the Test videos list in the source menu ends with Upload videos (several at once; dropping files on the
+  video works too). Files are streamed into the first video folder (`data/videos` unless `--videos` says otherwise),
+  never replace a file (a second copy becomes "name 2"), and only .mov .mp4 .m4v .avi .mkv up to 4 GB are taken. Each
+  video row has a bin icon on hover; it asks "Remove name?" in the menu, then moves the file to `data/videos/removed/`
+  (not deleted, so a mistake can be undone; empty that folder by hand). The video playing now cannot be removed.
+- **Safety:** any website open in the browser can reach 127.0.0.1, so the page connection and the upload now refuse
+  requests from another site (Origin check; uploads also need a header only Ada's page sends). Checked: a request
+  claiming another site got 403.
+- **Checks:** unit tests (free name, remove moves the file, playing or unlisted video refused), 204 pass. In Chrome on
+  Linux: upload a file named "My bench (1).mp4" (stored as "My bench 1.mp4"), remove it with the confirm row; no
+  script errors. Uploads, like the videos already there, stay local (`data/` is not in git).
+
 ### K-40 Pick the source on the page: test videos, the Mac's camera, the iPhone (2026-12-20, D61)
 - **Where it came from:** Bank, 2026-12-20: the iPhone did not show up (`--list-cameras` found only camera 0), and
   "in the interface, we should be able to select: sets of test video, laptop's own camera, iphone's camera or anything

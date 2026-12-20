@@ -76,6 +76,18 @@
   #srcmenu button[aria-current="true"] { background: var(--soft); }
   #srcmenu .none { margin: 2px 10px 8px; font-size: var(--t-small); color: var(--muted); }
   #srcmenu .icon { flex: none; color: var(--muted); }
+  #srcmenu .vrow { display: flex; align-items: center; border-radius: 8px; }
+  #srcmenu .vrow > button:first-child { flex: 1; min-width: 0; }
+  #srcmenu .vrow .rm { width: 36px; min-height: 36px; padding: 0; justify-content: center; flex: none; opacity: 0; }
+  #srcmenu .vrow:hover .rm, #srcmenu .vrow .rm:focus-visible { opacity: 1; }
+  #srcmenu .confirm { display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 10px; background: var(--soft); border-radius: 8px; }
+  #srcmenu .confirm span { flex: 1; min-width: 0; font-size: var(--t-small); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #srcmenu .confirm button { width: auto; min-height: 32px; padding: 0 10px; border: 1px solid var(--line); background: var(--card); font-size: var(--t-small); }
+  #srcmenu .confirm button.go { background: var(--ink); color: #fff; border-color: var(--ink); }
+  #srcmenu .up { padding: 6px 10px 8px; font-size: var(--t-small); color: var(--muted); }
+  #srcmenu .up .bar { height: 3px; background: var(--soft); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+  #srcmenu .up .bar i { display: block; height: 100%; background: var(--ink); width: 0; }
+  #stage.dropping #video { outline: 2px dashed #888; outline-offset: -8px; }
 
   body.idle #stage { cursor: none; }
   .iconbtn { width: 44px; height: 44px; border: 0; background: none; border-radius: 10px; color: var(--muted); cursor: pointer;
@@ -265,7 +277,9 @@
       srcBtn.hidden = !msg.switchable;
       srcBtn.title = msg.current ? `Source: ${msg.current} (S)` : "Source (S)";
     } else if (msg.type === "source_error") {
-      stopCamera(); camNote = `Ada refused that source: ${msg.text}`; if (menuOpen()) fillMenu();
+      if (/playing|listed videos/.test(msg.text) && !stream) upNote = msg.text;
+      else { stopCamera(); camNote = `Ada refused that source: ${msg.text}`; }
+      if (menuOpen()) fillMenu(); else openMenu();
     } else if (msg.type === "clear") {
       // /clear: chat only; the video and the parts list carry on
       pending.forEach(stopThinking); pending.length = 0;
@@ -578,16 +592,82 @@
     }
     if (camNote) menu.appendChild(note(camNote));
     const h2 = document.createElement("h3"); h2.textContent = "Test videos"; menu.appendChild(h2);
-    if (!adaSources.videos.length) menu.appendChild(note("No videos in Ada's video folder (data/videos)."));
-    adaSources.videos.forEach(v => menu.appendChild(item(FILE_ICON, v.name,
-      adaSources.kind === "video" && adaSources.current === v.name, () => pickVideo(v))));
+    if (!adaSources.videos.length) menu.appendChild(note("No test videos yet."));
+    adaSources.videos.forEach(v => {
+      const on = adaSources.kind === "video" && adaSources.current === v.name;
+      if (confirmPath === v.path) {
+        const c = document.createElement("div"); c.className = "confirm";
+        c.innerHTML = '<span></span><button type="button">Cancel</button><button type="button" class="go">Remove</button>';
+        c.querySelector("span").textContent = `Remove ${v.name}?`;
+        const [no, yes] = c.querySelectorAll("button");
+        no.onclick = (e) => { e.stopPropagation(); confirmPath = null; fillMenu(); };
+        yes.onclick = (e) => { e.stopPropagation(); confirmPath = null;
+          if (ws && ws.readyState === 1) ws.send(JSON.stringify({ cmd: "remove_video", path: v.path })); };
+        menu.appendChild(c); setTimeout(() => no.focus(), 0); return;
+      }
+      const row = document.createElement("div"); row.className = "vrow";
+      row.appendChild(item(FILE_ICON, v.name, on, () => pickVideo(v)));
+      if (!on) {
+        const rm = document.createElement("button"); rm.type = "button"; rm.className = "rm";
+        rm.setAttribute("aria-label", `Remove ${v.name}`); rm.title = "Remove from the list";
+        rm.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+        rm.onclick = (e) => { e.stopPropagation(); confirmPath = v.path; fillMenu(); };
+        row.appendChild(rm);
+      }
+      menu.appendChild(row);
+    });
+    if (uploading) {
+      const u = document.createElement("div"); u.className = "up";
+      u.innerHTML = '<div class="t"></div><div class="bar"><i></i></div>';
+      u.querySelector(".t").textContent = `Uploading ${uploading.name}` + (uploading.left > 1 ? ` (${uploading.left - 1} more after)` : "");
+      u.querySelector("i").style.width = `${Math.round(uploading.frac * 100)}%`;
+      menu.appendChild(u); upBar = u.querySelector("i");
+    } else {
+      menu.appendChild(item(UP_ICON, "Upload videos", false, () => picker.click()));
+    }
+    if (upNote) menu.appendChild(note(upNote));
   }
+
+  // ---- Upload (K-41): videos go into Ada's video folder; pick files, or drop them on the video ----
+  const UP_ICON = '<svg class="icon" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>';
+  const VIDEO_EXT = /\.(mov|mp4|m4v|avi|mkv)$/i;
+  let confirmPath = null, uploading = null, upBar = null, upNote = "";
+  const picker = document.createElement("input");
+  picker.type = "file"; picker.multiple = true; picker.accept = ".mov,.mp4,.m4v,.avi,.mkv,video/*";
+  picker.onchange = () => { uploadAll([...picker.files]); picker.value = ""; };
+  async function uploadAll(files) {
+    const vids = files.filter(f => VIDEO_EXT.test(f.name));
+    upNote = vids.length < files.length ? "Only video files can be added (.mov, .mp4, .m4v, .avi, .mkv)." : "";
+    for (let i = 0; i < vids.length; i++) {
+      uploading = { name: vids[i].name, frac: 0, left: vids.length - i };
+      if (!menuOpen()) openMenu(); else fillMenu();
+      const err = await uploadOne(vids[i]);
+      if (err) upNote = `${vids[i].name} was not added: ${err}`;
+    }
+    uploading = null; if (menuOpen()) fillMenu();
+  }
+  function uploadOne(file) {
+    return new Promise((done) => {
+      const x = new XMLHttpRequest();
+      x.open("POST", "/upload");
+      x.setRequestHeader("X-Ada", "1");
+      x.setRequestHeader("X-File-Name", encodeURIComponent(file.name));
+      x.upload.onprogress = (e) => { if (e.lengthComputable && uploading) { uploading.frac = e.loaded / e.total; if (upBar) upBar.style.width = `${Math.round(uploading.frac * 100)}%`; } };
+      x.onload = () => { let r = {}; try { r = JSON.parse(x.responseText); } catch (e) {} done(x.status === 200 ? null : (r.error || `error ${x.status}`)); };
+      x.onerror = () => done("the connection to Ada broke");
+      x.send(file);
+    });
+  }
+  const stageEl = document.getElementById("stage");
+  stageEl.addEventListener("dragover", (e) => { if ([...e.dataTransfer.types].includes("Files")) { e.preventDefault(); stageEl.classList.add("dropping"); } });
+  stageEl.addEventListener("dragleave", (e) => { if (!stageEl.contains(e.relatedTarget)) stageEl.classList.remove("dropping"); });
+  stageEl.addEventListener("drop", (e) => { e.preventDefault(); stageEl.classList.remove("dropping"); uploadAll([...e.dataTransfer.files]); });
   async function openMenu() {
     await listCams().catch(() => { cams = []; });
     fillMenu(); menu.hidden = false; body.classList.add("menu-open"); srcBtn.setAttribute("aria-expanded", "true");
     const first = menu.querySelector("button"); if (first) first.focus();
   }
-  function closeMenu() { menu.hidden = true; body.classList.remove("menu-open"); srcBtn.setAttribute("aria-expanded", "false"); }
+  function closeMenu() { confirmPath = null; menu.hidden = true; body.classList.remove("menu-open"); srcBtn.setAttribute("aria-expanded", "false"); }
   srcBtn.onclick = (e) => { e.stopPropagation(); menuOpen() ? closeMenu() : openMenu(); };
   document.addEventListener("click", (e) => { if (menuOpen() && !menu.contains(e.target) && e.target !== srcBtn) closeMenu(); });
   menu.addEventListener("keydown", (e) => {

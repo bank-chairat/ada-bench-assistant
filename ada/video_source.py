@@ -69,6 +69,7 @@ class VideoFile(VideoSource):
         self.frame_count = int(self._cap.get(cv2.CAP_PROP_FRAME_COUNT))
         if self.fps <= 0:
             raise ValueError(f"Video reports no frame rate: {path}")
+        self.path = path
         self._clock = clock
         self._edits = list(edited_segments)
         self._last_index = -1
