@@ -78,8 +78,12 @@
   #srcmenu .icon { flex: none; color: var(--muted); }
   #srcmenu .vrow { display: flex; align-items: center; border-radius: 8px; }
   #srcmenu .vrow > button:first-child { flex: 1; min-width: 0; }
+  /* one row, one highlight: the grey covers the name and the dots together */
+  #srcmenu .vrow:hover, #srcmenu .vrow:focus-within { background: var(--soft); }
+  #srcmenu .vrow > button, #srcmenu .vrow > button:hover, #srcmenu .vrow > button:focus-visible { background: none; }
+  #srcmenu .vrow .rm:hover { color: var(--text); }
   #srcmenu .vrow .rm { width: 36px; min-height: 36px; padding: 0; justify-content: center; flex: none; opacity: 0; }
-  #srcmenu .vrow:hover .rm, #srcmenu .vrow .rm:focus-visible { opacity: 1; }
+  #srcmenu .vrow:hover .rm, #srcmenu .vrow:focus-within .rm { opacity: 1; }
   #srcmenu .confirm { display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 10px; background: var(--soft); border-radius: 8px; }
   #srcmenu .confirm span { flex: 1; min-width: 0; font-size: var(--t-small); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #srcmenu .confirm button { width: auto; min-height: 32px; padding: 0 10px; border: 1px solid var(--line); background: var(--card); font-size: var(--t-small); }
@@ -598,7 +602,7 @@
       if (confirmPath === v.path) {
         const c = document.createElement("div"); c.className = "confirm";
         c.innerHTML = '<span></span><button type="button">Cancel</button><button type="button" class="go">Remove</button>';
-        c.querySelector("span").textContent = `Remove ${v.name} from the list?`;
+        c.querySelector("span").textContent = `Remove ${v.name}?`;
         const [no, yes] = c.querySelectorAll("button");
         no.onclick = (e) => { e.stopPropagation(); confirmPath = null; fillMenu(); };
         yes.onclick = (e) => { e.stopPropagation(); confirmPath = null;
