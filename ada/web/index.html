@@ -83,8 +83,11 @@
   #srcmenu .vrow .rm { width: 28px; min-height: 28px; padding: 0; justify-content: center; flex: none; opacity: 0; color: var(--muted); }
   #srcmenu .vrow:hover .rm, #srcmenu .vrow:focus-within .rm, #srcmenu .vrow.more-open .rm { opacity: 1; }
   #srcmenu .vrow .rm:hover { color: var(--text); }
-  #srcmenu .vrow input { flex: 1; min-width: 0; margin: 2px; height: 24px; padding: 0 6px; border: 1px solid #cfcfcf; border-radius: 5px;
-                         background: var(--card); outline: none; font-size: inherit; }
+  /* rename: the name itself becomes editable, in the same place and size; no box around it */
+  #srcmenu .vrow input { flex: 1; min-width: 0; margin: 0; height: 28px; padding: 0 8px; border: 0; border-radius: 6px;
+                         background: none; outline: none; font: inherit; color: var(--text); }
+  #srcmenu .vrow.renaming { background: var(--soft); }
+  #srcmenu .vrow input::selection { background: #d4d4d4; color: var(--text); }
   #srcmenu .up { padding: 4px 8px 6px; font-size: 0.6875rem; color: #9a9a9a; }
   #srcmenu .up .bar { height: 2px; background: var(--soft); border-radius: 1px; margin-top: 5px; overflow: hidden; }
   #srcmenu .up .bar i { display: block; height: 100%; background: var(--muted); width: 0; }
