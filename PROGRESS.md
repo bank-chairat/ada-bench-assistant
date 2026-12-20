@@ -866,6 +866,15 @@ predictions-first style from the XOR / carry-chain projects.
 - **Guess:** boxes look calm at 0.4 without visibly lagging when the camera moves. Judged by Bank's eye on a
   non-test video (the bench test clips are not used for tuning).
 
+### K-38 Live camera (2026-12-20, D60)
+- **Change:** `ada.run --camera N` runs Ada on a live camera instead of a file; `ada.run --list-cameras` shows which
+  numbers give a picture (on a Mac an iPhone with Continuity Camera is another number). A reader thread keeps only the
+  newest picture and counts the rest as dropped; pause freezes the picture; 50 failed reads in a row end the run.
+  Nothing is saved.
+- **Checks:** unit tests with a fake camera (newest picture, dropped count, pause, release, lost camera). Not yet run
+  on a real camera. Live runs are not scored (no key); the bench test (22% named right for commons_s) is the best
+  guess of how the detector does on a real bench.
+
 ### K-37 Part numbers on the video (2026-12-20)
 - **Why:** the number keys and /2 pick parts by number, but the numbers were only in the parts strip, so matching "3"
   to a box meant reading tags on the video. From the 2026-12-19 brainstorm, idea 1.

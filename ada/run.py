@@ -21,13 +21,16 @@ from ada.event_log import EventLog
 from ada.overlay import Overlay
 from ada.preprocessor import Preprocessor
 from ada.tracker import FakeTracker, IouTracker
-from ada.video_source import VideoFile
+from ada.video_source import LiveCamera, VideoFile, list_cameras
 from ada.web_view import NullView, WebView
 
 
 def parse_args(argv=None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Run Ada on a video file under live rules.")
-    p.add_argument("video", help="path to the video file")
+    p.add_argument("video", nargs="?", help="path to the video file (or use --camera)")
+    p.add_argument("--camera", type=int, default=None, help="use live camera number N instead of a file (K-38); "
+                   "nothing is saved")
+    p.add_argument("--list-cameras", action="store_true", help="show the camera numbers that work, then quit")
     p.add_argument("--headless", action="store_true", help="no browser page")
     p.add_argument("--delay-ms", type=float, default=0.0, help="make the fake detector this slow")
     p.add_argument("--weights", default=None, help="our trained YOLO weights under runs/ (default: fake detector)")
@@ -50,15 +53,24 @@ def parse_args(argv=None) -> argparse.Namespace:
 
 def main(argv=None) -> None:
     args = parse_args(argv)
+    if args.list_cameras:
+        cams = list_cameras()
+        for i, w, h in cams:
+            print(f"camera {i}: {w}x{h}")
+        if not cams:
+            print("No camera gave a picture. On a Mac: System Settings > Privacy & Security > Camera, allow Terminal.")
+        return
+    if (args.video is None) == (args.camera is None):
+        raise SystemExit("give a video file or --camera N (one of them)")
     log_path = args.log or f"data/logs/run_{datetime.now():%Y%m%d_%H%M%S}.jsonl"
 
     clock = RealClock()
-    source = VideoFile(args.video, clock)
+    source = LiveCamera(args.camera, clock) if args.camera is not None else VideoFile(args.video, clock)
     view = NullView() if args.headless else WebView(port=args.port)
     log = EventLog(log_path)
     detector = (YoloDetector(args.weights, conf=args.conf, device=args.device, crop_bars=not args.no_crop_bars) if args.weights
                 else FakeDetector(delay_ms=args.delay_ms))
-    log.log("run_start", video=args.video, fps=source.fps, frame_count=source.frame_count,
+    log.log("run_start", video=args.video if args.camera is None else f"camera {args.camera}", fps=source.fps, frame_count=source.frame_count,
             detector=args.weights or "fake", conf=args.conf, crop_bars=not args.no_crop_bars,
             device=(detector.device if args.weights else None), delay_ms=args.delay_ms, tracker=args.tracker, overlay=args.overlay, headless=args.headless)
 

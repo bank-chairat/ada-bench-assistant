@@ -10,10 +10,13 @@ or a camera. VideoFile imitates a live camera with a replay clock:
 """
 from __future__ import annotations
 
+import threading
+import time
 from abc import ABC, abstractmethod
 from typing import Optional, Sequence
 
 import cv2
+import numpy as np
 
 from ada.clock import Clock
 from ada.records import Frame
@@ -154,3 +157,115 @@ class VideoFile(VideoSource):
 
     def close(self) -> None:
         self._cap.release()
+
+
+class LiveCamera(VideoSource):
+    """A live camera (D11): a webcam, or an iPhone through Continuity Camera, held over a real bench.
+
+    A background thread reads the camera as fast as it delivers and keeps only the newest picture, so Ada always
+    works on "now" and never on a queue of old frames; pictures she had no time for count as dropped. Pause freezes the
+    last picture (frozen=True), so a question is about a still. Play again starts the clock and the counts over; the
+    camera keeps running.
+
+    Nothing is saved: frames live in memory only, never on disk (D43: no own recordings). The camera is released on
+    close().
+    """
+
+    LOST_AFTER = 50   # failed reads in a row before the camera counts as lost (ended)
+
+    def __init__(self, index: int, clock: Clock, width: int = 1280, height: int = 720, capture=None) -> None:
+        self._clock = clock
+        self.index = index
+        self._cap = capture if capture is not None else cv2.VideoCapture(index)
+        if not self._cap.isOpened():
+            raise IOError(f"camera {index} did not open (on a Mac: System Settings > Privacy & Security > Camera, "
+                          f"allow Terminal; then try another number with --list-cameras)")
+        if capture is None:
+            self._cap.set(cv2.CAP_PROP_FRAME_WIDTH, width)
+            self._cap.set(cv2.CAP_PROP_FRAME_HEIGHT, height)
+        self.fps = float(self._cap.get(cv2.CAP_PROP_FPS) or 0.0) or 30.0
+        self.frame_count = 0                       # a camera has no end
+        self._lock = threading.Lock()
+        self._latest: tuple[float, np.ndarray] | None = None
+        self._grabbed = self._delivered = 0
+        self._last_frame: Frame | None = None
+        self._index = -1
+        self._ended = False
+        self._stop = threading.Event()
+        self._thread: threading.Thread | None = None
+
+    def start(self) -> None:
+        self._clock.start()
+        if self._thread is None:
+            self._thread = threading.Thread(target=self._read_loop, daemon=True)
+            self._thread.start()
+
+    def restart(self) -> None:
+        with self._lock:
+            self._latest, self._last_frame, self._index = None, None, -1
+            self._grabbed = self._delivered = 0
+        self._clock.start()
+
+    def _read_loop(self) -> None:
+        fails = 0
+        while not self._stop.is_set():
+            ok, image = self._cap.read()
+            if not ok or image is None:
+                fails += 1
+                if fails >= self.LOST_AFTER:
+                    self._ended = True
+                    return
+                time.sleep(0.01)
+                continue
+            fails = 0
+            with self._lock:
+                self._latest = (self._clock.now(), image)
+                self._grabbed += 1
+
+    def newest(self) -> Optional[Frame]:
+        if self._clock.paused:
+            if self._last_frame is None:
+                return None
+            f = self._last_frame
+            return Frame(f.t, f.index, f.image, frozen=True)
+        with self._lock:
+            latest, self._latest = self._latest, None
+        if latest is None:
+            return None
+        t, image = latest
+        self._index += 1
+        self._delivered += 1
+        self._last_frame = Frame(t=t, index=self._index, image=image)
+        return self._last_frame
+
+    @property
+    def ended(self) -> bool:
+        return self._ended
+
+    @property
+    def delivered(self) -> int:
+        return self._delivered
+
+    @property
+    def dropped(self) -> int:
+        return max(0, self._grabbed - self._delivered)
+
+    def close(self) -> None:
+        self._stop.set()
+        if self._thread is not None:
+            self._thread.join(timeout=1.0)
+        self._cap.release()
+
+
+def list_cameras(max_index: int = 5) -> list[tuple[int, int, int]]:
+    """(index, width, height) of each camera that opens and gives a picture. On a Mac, an iPhone with Continuity
+    Camera shows up here as another number."""
+    found = []
+    for i in range(max_index):
+        cap = cv2.VideoCapture(i)
+        if cap.isOpened():
+            ok, image = cap.read()
+            if ok and image is not None:
+                found.append((i, image.shape[1], image.shape[0]))
+        cap.release()
+    return found
