@@ -866,6 +866,16 @@ predictions-first style from the XOR / carry-chain projects.
 - **Guess:** boxes look calm at 0.4 without visibly lagging when the camera moves. Judged by Bank's eye on a
   non-test video (the bench test clips are not used for tuning).
 
+### K-37 Part numbers on the video (2026-12-20)
+- **Why:** the number keys and /2 pick parts by number, but the numbers were only in the parts strip, so matching "3"
+  to a box meant reading tags on the video. From the 2026-12-19 brainstorm, idea 1.
+- **Change:** the server keeps the numbers (`ada/part_numbers.py`, the page's old rule: a part keeps its number while
+  tracked, a new part takes the smallest free one, Play again starts over) and sends them with the scene; the page
+  uses them. The overlay draws each number as a small white badge at the box's top-right corner: inside a big box,
+  just outside a small one (under 4 badges wide or tall), so it never covers a small part or the colored tag.
+- **Checks:** unit tests for the numbering rule, the badge, and the numbers in the scene message. Rendered on a frame
+  with hand-placed boxes to check placement (not detections).
+
 ### K-36 Questions after the video ends saw every part as gone (found live 2026-12-19)
 - **What happened:** live on clip 0022, the first "what does A1 do?" got the Uno answer. After the video ended, the
   same question got "A1 looks like a board, last seen at 20 s" and the generic module note, with A1 still in the

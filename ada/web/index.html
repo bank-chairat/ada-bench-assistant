@@ -295,6 +295,7 @@
       // A part that leaves frees its number; a new part takes the smallest free one.
       const here = new Set(msg.tracks.map(t => t.tag));
       for (const tag of [...numberOf.keys()]) if (!here.has(tag)) numberOf.delete(tag);
+      for (const t of msg.tracks) if (Number.isInteger(t.n)) numberOf.set(t.tag, t.n);   // the server's numbers (K-37)
       for (const t of msg.tracks) if (!numberOf.has(t.tag)) {
         let n = 1; const used = new Set(numberOf.values()); while (used.has(n)) n++; numberOf.set(t.tag, n);
       }

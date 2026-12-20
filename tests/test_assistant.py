@@ -71,6 +71,13 @@ class TestAssistant(unittest.TestCase):
         self.ada.step()
         self.assertEqual(self.frames_logged()[-1]["dropped_total"], 4)
 
+    def test_scene_message_carries_part_numbers(self):
+        self.clock.advance(0.1)
+        self.ada.step()
+        self.ada._maybe_status(force=True)
+        scene = [m for m in self.view.messages if m.get("type") == "scene"][-1]
+        self.assertEqual(sorted(t["n"] for t in scene["tracks"]), list(range(1, len(scene["tracks"]) + 1)))
+
     def test_question_after_the_video_ends_sees_the_last_frame(self):
         # Bank, 2026-12-19: after "Ended" every part was "last seen at 20 s", because questions got the clock time
         ada = Assistant(self.clock, self.source, Preprocessor(), FakeDetector(), FakeTracker(), Overlay(), self.view,

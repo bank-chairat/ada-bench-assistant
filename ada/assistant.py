@@ -15,6 +15,7 @@ from typing import Optional
 
 import cv2
 
+from ada.part_numbers import PartNumbers
 from ada.clock import Clock
 from ada.detector import Detector
 from ada.event_log import EventLog, FakeEventLog, StageTimer
@@ -56,6 +57,7 @@ class Assistant:
         self._last_tracks: tuple = ()
         self._end_reported = False
         self._shown_t: float | None = None    # video time of the newest frame on screen
+        self.numbers = PartNumbers()           # the number keys' numbers, drawn on the video too (K-37)
 
     # ---- control -------------------------------------------------------------------------
 
@@ -100,6 +102,7 @@ class Assistant:
         self.memory.clear()
         self.scene = SceneState()
         self._shown_t = None
+        self.numbers.clear()
         self._last_tracks = ()
         self._recent.clear()
         self._end_reported = False
@@ -147,11 +150,12 @@ class Assistant:
             with timer.stage("track"):
                 tracks = self.tracker.update(detections, frame.t)
             self._last_tracks = tracks
+            self.numbers.update(tr.tag for tr in tracks)
             self.scene.set(Scene(t=frame.t, tracks=tracks))
             self.memory.update(tracks, frame.t, (frame.image.shape[1], frame.image.shape[0]), image=frame.image)
             self.questions.prelook(tracks, frame.image)
         with timer.stage("draw"):
-            image = self.overlay.draw(frame.image, tracks)
+            image = self.overlay.draw(frame.image, tracks, numbers=self.numbers.get())
         with timer.stage("encode"):
             ok, jpeg = cv2.imencode(".jpg", image, [cv2.IMWRITE_JPEG_QUALITY, self.jpeg_quality])
         with timer.stage("send"):
@@ -184,7 +188,8 @@ class Assistant:
                                 "dropped": self.source.dropped, "ended": self.source.ended,
                                 "mode": self.mode})
         self.view.publish_json({"type": "scene", "tracks": [
-            {"tag": tr.tag, "label": tr.label, "conf": tr.conf} for tr in self._last_tracks]})
+            {"tag": tr.tag, "label": tr.label, "conf": tr.conf, "n": self.numbers.get().get(tr.tag)}
+            for tr in self._last_tracks]})
 
     # ---- whole run ----------------------------------------------------------------------------
 

@@ -102,8 +102,10 @@ class Overlay:
                 out.append((f"{letter} x{len(g)}", top, None))
         return out
 
-    def draw(self, image: np.ndarray, tracks: Sequence[Track]) -> np.ndarray:
-        """A copy of the image with each track's box and the labels. The input is not changed."""
+    def draw(self, image: np.ndarray, tracks: Sequence[Track], numbers: dict[str, int] | None = None) -> np.ndarray:
+        """A copy of the image with each track's box and the labels. The input is not changed.
+        numbers: tag -> part number; each numbered box gets a small white badge with it (K-37), the same number
+        the parts strip shows and the number keys use."""
         out = image.copy()
         h, w = out.shape[:2]
         for tr in tracks:
@@ -128,7 +130,29 @@ class Overlay:
             cv2.rectangle(out, r[:2], r[2:], color, -1)
             cv2.putText(out, text, (x1 + 2, ty - base // 2), FONT, self.font_scale, (0, 0, 0), 1, cv2.LINE_AA)
         self.last_stats = label_stats(rects, w, h)
+        for tr in tracks if numbers else ():
+            n = numbers.get(tr.tag)
+            if n is not None:
+                draw_badge(out, str(n), tr)
         return out
+
+
+def draw_badge(out: np.ndarray, text: str, tr: Track, scale: float = 0.45) -> None:
+    """White badge with black digits at the box's top-right corner: inside a big box, just outside a small one (so it
+    never covers a small part, nor the colored tag at the top left)."""
+    (tw, th), base = cv2.getTextSize(text, FONT, scale, 1)
+    pad = 3
+    bw, bh = tw + 2 * pad, th + base + pad
+    small = tr.box.w < 4 * bw or tr.box.h < 4 * bh
+    if small:
+        x1, y1 = int(tr.box.x + tr.box.w) + 2, int(tr.box.y)
+        x1 = min(x1, out.shape[1] - bw - 1)
+    else:
+        x1, y1 = int(tr.box.x + tr.box.w) - 2 - bw, int(tr.box.y) + 2
+    x2, y2 = x1 + bw, y1 + bh
+    color = (255, 255, 255) if not tr.held else (170, 170, 170)
+    cv2.rectangle(out, (x1, y1), (x2, y2), color, -1)
+    cv2.putText(out, text, (x1 + pad, y2 - base - 1), FONT, scale, (0, 0, 0), 1, cv2.LINE_AA)
 
 
 def label_stats(rects, w: int, h: int) -> dict:
