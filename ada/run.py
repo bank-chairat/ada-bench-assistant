@@ -45,6 +45,8 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--embed", default="nomic-embed-text", help="Ollama embedding model (D59)")
     p.add_argument("--no-look", action="store_true", help="with --rag: don't look at a board or chip to name it before "
                    "searching (P-43: on by default; it only ever says Arduino Uno or ATmega328P)")
+    p.add_argument("--no-prelook", action="store_true", help="with --rag: look at a board or chip only when asked, not "
+                   "in the background (K-39)")
     p.add_argument("--port", type=int, default=8765)
     p.add_argument("--log", default=None, help="log file (default: data/logs/run_<time>.jsonl)")
     p.add_argument("--exit-at-end", action="store_true", help="quit when the video ends")
@@ -83,7 +85,7 @@ def main(argv=None) -> None:
         writer = OllamaWriter(args.llm)
         if not args.no_look:
             from ada.identifier import Identifier, OllamaVision
-            identifier = Identifier(OllamaVision(args.llm))
+            identifier = Identifier(OllamaVision(args.llm), background=not args.no_prelook)
         print(f"Knowledge base: {len(kb.chunks)} chunks; answers by {args.llm}")
     ada = Assistant(clock=clock, source=source, preprocessor=Preprocessor(),
                     detector=detector, tracker=IouTracker(alpha=args.smooth) if args.tracker == "iou" else FakeTracker(),

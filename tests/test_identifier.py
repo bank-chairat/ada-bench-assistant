@@ -147,7 +147,9 @@ class TestBackgroundLook(unittest.TestCase):
         tracks = [Track(tag="A1", kind="board/module", cls="b", box=Box(10, 10, 200, 100), conf=0.9, first_seen=0, last_seen=0),
                   Track(tag="R1", kind="resistor", cls="r", box=Box(300, 10, 40, 10), conf=0.9, first_seen=0, last_seen=0),
                   Track(tag="U2", kind="chip", cls="c", box=Box(300, 100, 60, 40), conf=0.3, first_seen=0, last_seen=0)]
-        loop.prelook(tracks, img)
+        loop.prelook(tracks, img, 1.0)
+        self.assertEqual(started, [])         # nothing has stayed 3 s yet (K-39)
+        loop.prelook(tracks, img, 3.5)
         self.assertEqual(started, ["A1"])     # resistors have no list; U2 is too unsure to look at
 
 

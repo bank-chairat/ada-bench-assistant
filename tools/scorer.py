@@ -33,6 +33,9 @@ class SpeedReport:
     stage_median_ms: dict[str, float] = field(default_factory=dict)
     pre_median_ms: dict[str, float] = field(default_factory=dict)
     total_median_ms: float = 0.0
+    total_p95_ms: float | None = None
+    total_max_ms: float | None = None
+    stutters: int = 0
 
 
 def _paused_seconds(events: list[dict], start_wall: float, end_wall: float) -> float:
@@ -77,12 +80,16 @@ def speed_report(events: list[dict]) -> SpeedReport:
     parts = list(frames[0].get("pre_ms", {}))
     pre_med = {p: round(statistics.median(f["pre_ms"].get(p, 0.0) for f in frames), 3) for p in parts}
 
+    med_total = statistics.median(f["total_ms"] for f in frames)
     return SpeedReport(
         video_fps=video_fps, processed=processed, dropped=dropped,
         dropped_share=dropped / total if total else 0.0, playing_s=playing,
         processed_fps=processed / playing, late_ms_max=max(late) if late else float("nan"),
         stage_median_ms=stage_med, pre_median_ms=pre_med,
-        total_median_ms=round(statistics.median(f["total_ms"] for f in frames), 3))
+        total_median_ms=round(statistics.median(f["total_ms"] for f in frames), 3),
+        total_p95_ms=round(sorted(f["total_ms"] for f in frames)[int(0.95 * (len(frames) - 1))], 1),
+        total_max_ms=round(max(f["total_ms"] for f in frames), 1),
+        stutters=sum(1 for f in frames if f["total_ms"] > 2 * med_total))
 
 
 def format_report(r: SpeedReport) -> str:
@@ -101,6 +108,9 @@ def format_report(r: SpeedReport) -> str:
             for part, pms in r.pre_median_ms.items():
                 lines.append(f"    {part:8s} {pms:5.2f}")
     lines.append(f"  {'total':8s} {r.total_median_ms:7.2f}")
+    if r.total_p95_ms is not None:
+        lines.append(f"Slowest frames   p95 {r.total_p95_ms:.1f} ms, max {r.total_max_ms:.1f} ms; "
+                     f"stutters (over 2x the median) {r.stutters}")
     return "\n".join(lines)
 
 

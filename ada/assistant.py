@@ -153,7 +153,7 @@ class Assistant:
             self.numbers.update(tr.tag for tr in tracks)
             self.scene.set(Scene(t=frame.t, tracks=tracks))
             self.memory.update(tracks, frame.t, (frame.image.shape[1], frame.image.shape[0]), image=frame.image)
-            self.questions.prelook(tracks, frame.image)
+            self.questions.prelook(tracks, frame.image, frame.t)
         with timer.stage("draw"):
             image = self.overlay.draw(frame.image, tracks, numbers=self.numbers.get())
         with timer.stage("encode"):

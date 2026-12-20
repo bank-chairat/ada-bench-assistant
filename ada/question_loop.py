@@ -56,12 +56,15 @@ class QuestionLoop:
         while True:
             self._answer(*self._q.get())
 
-    def prelook(self, tracks, image) -> None:
-        """New boards and chips get looked at in the background, before anyone asks (cheap when nothing is new)."""
+    PRELOOK_AFTER_S = 3.0   # K-39: only parts that stay; on a live camera, one-off boxes made the video stutter
+
+    def prelook(self, tracks, image, t: float | None = None) -> None:
+        """Boards and chips that have stayed on screen get looked at in the background, before anyone asks."""
         if self.identifier is None or not hasattr(self.identifier, "prelook"):
             return
         for tr in tracks:
-            if not tr.held and tr.conf >= 0.5 and self.identifier.wants(tr.tag, tr.kind):
+            settled = t is None or t - tr.first_seen >= self.PRELOOK_AFTER_S
+            if settled and not tr.held and tr.conf >= 0.5 and self.identifier.wants(tr.tag, tr.kind):
                 self.identifier.prelook(tr.tag, tr.kind, image, tr.box)
 
     def forget_names(self) -> None:

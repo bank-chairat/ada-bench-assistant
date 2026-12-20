@@ -866,6 +866,20 @@ predictions-first style from the XOR / carry-chain projects.
 - **Guess:** boxes look calm at 0.4 without visibly lagging when the camera moves. Judged by Bank's eye on a
   non-test video (the bench test clips are not used for tuning).
 
+### K-39 Does the background look make the live video stutter? (written 2026-12-20, before the runs)
+- **Where it came from:** first live run (Bank, 2026-12-20): "everytime a new box appear, it lag". A laptop keyboard
+  was taken for a board (tag A6, so several boards had appeared), and each new board or chip started a look with
+  qwen3.5:4b, which shares the M1's GPU and 8 GB with the detector.
+- **Changes:** a background look now waits until a part has been tracked for 3 s (one-off boxes never trigger one);
+  `ada.run --no-prelook` turns the background look off (a question still looks when asked). The speed report now
+  prints the slowest frames (p95, max) and the number of stutters (frames over twice the median time), because the
+  median hides them.
+- **Runs:** the same live scene twice, about 60 s each, moving the camera the same way: A with the background look,
+  B with `--no-prelook`. Then `python -m tools.scorer` on each log.
+- **Prediction (a guess):** B has at most half of A's stutters, and a lower max frame time.
+- **Rule:** if B holds, the camera runs look only when asked by default (`--camera` implies `--no-prelook`); if not,
+  the lag is from something else (the detector on new parts, smoothing), and that is looked at next.
+
 ### K-38 Live camera (2026-12-20, D60)
 - **Change:** `ada.run --camera N` runs Ada on a live camera instead of a file; `ada.run --list-cameras` shows which
   numbers give a picture (on a Mac an iPhone with Continuity Camera is another number). A reader thread keeps only the
