@@ -75,8 +75,7 @@
   #srcmenu button[aria-current="true"] { background: var(--soft); }
   #srcmenu .none { margin: 2px 10px 8px; font-size: var(--t-small); color: var(--muted); }
   #srcmenu .icon { flex: none; color: var(--muted); }
-  #video .pick { color: #d8d8d8; background: none; border: 1px solid #555; border-radius: 10px; min-height: 44px; padding: 0 18px; cursor: pointer; }
-  #video .pick:hover { border-color: #999; color: #fff; }
+
   body.idle #stage { cursor: none; }
   .iconbtn { width: 44px; height: 44px; border: 0; background: none; border-radius: 10px; color: var(--muted); cursor: pointer;
              display: flex; align-items: center; justify-content: center; flex: none; }
@@ -630,24 +629,24 @@
     canvas.toBlob((b) => { sending = false; if (b && ws && ws.readyState === 1 && stream) ws.send(b); }, "image/jpeg", 0.8);
   }
 
-  function showPick(text) {
+  // Nothing on yet: the empty video area just shows the source menu, open (once; closing it leaves it closed)
+  let autoOpened = false;
+  function showPick() {
     if (img) return;
     video.innerHTML = "";
-    const b = document.createElement("button"); b.className = "pick"; b.type = "button"; b.textContent = text;
-    b.onclick = (e) => { e.stopPropagation(); openMenu(); };
-    video.appendChild(b);
+    if (!autoOpened && !menuOpen()) { autoOpened = true; openMenu(); }
   }
   function onSourceStatus(msg) {
     adaSources.kind = msg.kind; adaSources.current = msg.source || "";
-    if (msg.kind === "none") showPick("Choose a video or a camera");
+    if (msg.kind === "none") showPick();
     else if (msg.kind === "browser" && !stream) {
       // the page was reloaded while Ada was on a page camera: pick the same camera up again (once)
       if (!resumeTried) {
         resumeTried = true;
         listCams().then(() => {
           const i = cams.findIndex(c => c.label && c.label === msg.source);
-          if (i >= 0) startCamera(cams[i], i); else showPick("Choose the camera again");
-        }).catch(() => showPick("Choose the camera again"));
+          if (i >= 0) startCamera(cams[i], i); else showPick();
+        }).catch(() => showPick());
       }
     } else if (msg.kind !== "browser" && stream) stopCamera();   // switched elsewhere (another tab, or a video)
   }

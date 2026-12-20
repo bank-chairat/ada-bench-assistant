@@ -884,6 +884,8 @@ predictions-first style from the XOR / carry-chain projects.
   detaches the camera, scene forgotten), 201 pass. In Chrome on Linux with Chrome's fake camera: no source screen,
   menu, camera on, reload picks it up again, switch to a test video; no script errors. Not yet tried with a real
   iPhone.
+- **Follow up (Bank, same day):** no "Choose a video or a camera" button; with nothing on, the source menu opens by
+  itself (once; closed stays closed).
 - **For K-39:** the two stutter runs can use the iPhone from the menu; the rule there then applies to page cameras too.
 
 ### K-39 Does the background look make the live video stutter? (written 2026-12-20, before the runs)
