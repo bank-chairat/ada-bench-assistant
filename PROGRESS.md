@@ -874,6 +874,8 @@ predictions-first style from the XOR / carry-chain projects.
   never replace a file (a second copy becomes "name 2"), and only .mov .mp4 .m4v .avi .mkv up to 4 GB are taken. Each
   video row has a bin icon on hover; it asks "Remove name?" in the menu, then moves the file to `data/videos/removed/`
   (not deleted, so a mistake can be undone; empty that folder by hand). The video playing now cannot be removed.
+- **Follow up (Bank, same day):** the list is called Videos; each video row has ··· that opens a small menu with
+  Delete (no confirm row inside the list). Delete still moves the file to `data/videos/removed/`.
 - **Safety:** any website open in the browser can reach 127.0.0.1, so the page connection and the upload now refuse
   requests from another site (Origin check; uploads also need a header only Ada's page sends). Checked: a request
   claiming another site got 403.

@@ -84,6 +84,12 @@
   #srcmenu .vrow .rm:hover { color: var(--text); }
   #srcmenu .vrow .rm { width: 36px; min-height: 36px; padding: 0; justify-content: center; flex: none; opacity: 0; }
   #srcmenu .vrow:hover .rm, #srcmenu .vrow:focus-within .rm { opacity: 1; }
+  #more { position: absolute; z-index: 6; min-width: 140px; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+          padding: 4px; box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+  #more button { display: block; width: 100%; min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; background: none; text-align: left; cursor: pointer; }
+  #more button:hover, #more button:focus-visible { background: var(--soft); outline: none; }
+  #srcmenu .vrow.more-open { background: var(--soft); }
+  #srcmenu .vrow.more-open .rm { opacity: 1; }
   #srcmenu .confirm { display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 10px; background: var(--soft); border-radius: 8px; }
   #srcmenu .confirm span { flex: 1; min-width: 0; font-size: var(--t-small); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #srcmenu .confirm button { width: auto; min-height: 32px; padding: 0 10px; border: 1px solid var(--line); background: var(--card); font-size: var(--t-small); }
@@ -193,6 +199,7 @@
     <div id="stage">
     <div id="video"><span class="waiting">Connecting…</span></div>
     <div id="srcmenu" role="menu" aria-label="Source" hidden></div>
+    <div id="more" role="menu" hidden><button type="button" role="menuitem" id="moredelete">Delete</button></div>
     <div class="controls">
       <span id="state">Connecting</span>
       <button class="iconbtn" id="play" type="button" aria-label="Pause" title="Pause (Space)"><svg class="icon" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
@@ -595,27 +602,17 @@
         adaSources.kind === "browser" && stream && camLabel === (c.label || `Camera ${i + 1}`), () => startCamera(c, i))));
     }
     if (camNote) menu.appendChild(note(camNote));
-    const h2 = document.createElement("h3"); h2.textContent = "Test videos"; menu.appendChild(h2);
-    if (!adaSources.videos.length) menu.appendChild(note("No test videos yet."));
+    const h2 = document.createElement("h3"); h2.textContent = "Videos"; menu.appendChild(h2);
+    if (!adaSources.videos.length) menu.appendChild(note("No videos yet."));
     adaSources.videos.forEach(v => {
       const on = adaSources.kind === "video" && adaSources.current === v.name;
-      if (confirmPath === v.path) {
-        const c = document.createElement("div"); c.className = "confirm";
-        c.innerHTML = '<span></span><button type="button">Cancel</button><button type="button" class="go">Remove</button>';
-        c.querySelector("span").textContent = `Remove ${v.name}?`;
-        const [no, yes] = c.querySelectorAll("button");
-        no.onclick = (e) => { e.stopPropagation(); confirmPath = null; fillMenu(); };
-        yes.onclick = (e) => { e.stopPropagation(); confirmPath = null;
-          if (ws && ws.readyState === 1) ws.send(JSON.stringify({ cmd: "remove_video", path: v.path })); };
-        menu.appendChild(c); setTimeout(() => no.focus(), 0); return;
-      }
       const row = document.createElement("div"); row.className = "vrow";
       row.appendChild(item(FILE_ICON, v.name, on, () => pickVideo(v)));
       if (!on) {
         const rm = document.createElement("button"); rm.type = "button"; rm.className = "rm";
         rm.setAttribute("aria-label", `More for ${v.name}`); rm.title = "More";
         rm.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>';
-        rm.onclick = (e) => { e.stopPropagation(); confirmPath = v.path; fillMenu(); };
+        rm.onclick = (e) => { e.stopPropagation(); openMore(rm, v); };
         row.appendChild(rm);
       }
       menu.appendChild(row);
@@ -635,6 +632,32 @@
   // ---- Upload (K-41): videos go into Ada's video folder; pick files, or drop them on the video ----
   const UP_ICON = '<svg class="icon" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>';
   const VIDEO_EXT = /\.(mov|mp4|m4v|avi|mkv)$/i;
+  // ··· on a video opens a small menu beside it with Delete (K-41). Delete moves the file to data/videos/removed/.
+  const more = document.getElementById("more");
+  let moreFor = null;
+  function openMore(btn, v) {
+    if (moreFor && moreFor.path === v.path) { closeMore(); return; }
+    closeMore(); moreFor = v;
+    const st = document.getElementById("stage").getBoundingClientRect(), r = btn.getBoundingClientRect();
+    more.hidden = false;
+    more.style.left = `${r.right - st.left - more.offsetWidth}px`;
+    more.style.top = `${r.bottom - st.top + 4}px`;
+    if (r.bottom + 4 + more.offsetHeight > st.bottom) more.style.top = `${r.top - st.top - more.offsetHeight - 4}px`;
+    btn.closest(".vrow").classList.add("more-open");
+    document.getElementById("moredelete").focus();
+  }
+  function closeMore() {
+    more.hidden = true; moreFor = null;
+    menu.querySelectorAll(".vrow.more-open").forEach(r => r.classList.remove("more-open"));
+  }
+  document.getElementById("moredelete").onclick = (e) => {
+    e.stopPropagation();
+    const v = moreFor; closeMore();
+    if (v && ws && ws.readyState === 1) ws.send(JSON.stringify({ cmd: "remove_video", path: v.path }));
+  };
+  more.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeMore(); } });
+  document.addEventListener("click", (e) => { if (moreFor && !more.contains(e.target) && !(e.target.closest && e.target.closest(".rm"))) closeMore(); }, true);
+  menu.addEventListener("scroll", closeMore);
   let confirmPath = null, uploading = null, upBar = null, upNote = "";
   const picker = document.createElement("input");
   picker.type = "file"; picker.multiple = true; picker.accept = ".mov,.mp4,.m4v,.avi,.mkv,video/*";
@@ -671,7 +694,7 @@
     fillMenu(); menu.hidden = false; body.classList.add("menu-open"); srcBtn.setAttribute("aria-expanded", "true");
     const first = menu.querySelector("button"); if (first) first.focus();
   }
-  function closeMenu() { confirmPath = null; menu.hidden = true; body.classList.remove("menu-open"); srcBtn.setAttribute("aria-expanded", "false"); }
+  function closeMenu() { confirmPath = null; closeMore(); menu.hidden = true; body.classList.remove("menu-open"); srcBtn.setAttribute("aria-expanded", "false"); }
   srcBtn.onclick = (e) => { e.stopPropagation(); menuOpen() ? closeMenu() : openMenu(); };
   document.addEventListener("click", (e) => { if (menuOpen() && !menu.contains(e.target) && e.target !== srcBtn) closeMenu(); });
   menu.addEventListener("keydown", (e) => {
