@@ -878,8 +878,8 @@ predictions-first style from the XOR / carry-chain projects.
   Delete (no confirm row inside the list). Delete still moves the file to `data/videos/removed/`. Then (Delete alone
   looked odd): the menu shows the video's length, size and picture size, and has Play from start, Rename (in the
   list; the extension stays, an existing name is refused, a playing video keeps playing), Show in Finder, Delete.
-  Tests 210 pass. The menu's look (shadow, icons, headings) is still open: Bank said it looks generated and has not
-  picked a style yet.
+  Tests 210 pass. Then (Bank: "everything is just too bold and weird"): both menus made quiet like a native menu:
+  13 px type, 28 px rows, no icons, no shadow, thin line, light grey labels, a thin rename box.
 - **Safety:** any website open in the browser can reach 127.0.0.1, so the page connection and the upload now refuse
   requests from another site (Origin check; uploads also need a header only Ada's page sends). Checked: a request
   claiming another site got 403.

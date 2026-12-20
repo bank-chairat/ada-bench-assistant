@@ -63,44 +63,37 @@
   body.idle .controls:not(:focus-within) { opacity: 0; pointer-events: none; }
   body.menu-open .controls { opacity: 1 !important; pointer-events: auto !important; }
   /* source menu (K-40): our own list, opened from the source button; cameras come from the browser, videos from Ada */
-  #srcmenu { position: absolute; right: 12px; bottom: 58px; width: 300px; max-height: min(60vh, 460px); overflow-y: auto; z-index: 5;
-             background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.12); }
-  #srcmenu h3 { margin: 8px 10px 4px; font-size: 0.75rem; font-weight: 400; color: var(--muted); }
-  #srcmenu h3:first-child { margin-top: 4px; }
-  #srcmenu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 10px; border: 0; border-radius: 8px;
-                    background: none; text-align: left; cursor: pointer; }
-  #srcmenu button:hover, #srcmenu button:focus-visible { background: var(--soft); }
-  #srcmenu button:focus-visible { outline: none; }   /* the keyboard spot shows as the grey row, not a black ring */
+  /* source menu (K-40): quiet, like a native menu. Small type, tight rows, no icons, no shadow, thin line. */
+  #srcmenu { position: absolute; right: 12px; bottom: 58px; width: 240px; max-height: min(60vh, 420px); overflow-y: auto; z-index: 5;
+             background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 4px; font-size: 0.8125rem; }
+  #srcmenu h3 { margin: 6px 8px 2px; font-size: 0.6875rem; font-weight: 400; color: #9a9a9a; }
+  #srcmenu h3:first-child { margin-top: 2px; }
+  #srcmenu .sep, #more .sep { height: 1px; background: var(--line); margin: 4px 6px; }
+  #srcmenu button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 28px; padding: 0 8px; border: 0; border-radius: 6px;
+                    background: none; text-align: left; cursor: pointer; color: var(--text); font-size: inherit; }
+  #srcmenu button:hover, #srcmenu button:focus-visible { background: var(--soft); outline: none; }
   #srcmenu button .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  #srcmenu button .on { font-size: 0.75rem; color: var(--muted); }
-  #srcmenu button[aria-current="true"] { background: var(--soft); }
-  #srcmenu .none { margin: 2px 10px 8px; font-size: var(--t-small); color: var(--muted); }
-  #srcmenu .icon { flex: none; color: var(--muted); }
-  #srcmenu .vrow { display: flex; align-items: center; border-radius: 8px; }
+  #srcmenu button .on { font-size: 0.6875rem; color: #9a9a9a; }
+  #srcmenu button.quiet { color: var(--muted); }
+  #srcmenu .none { margin: 2px 8px 6px; font-size: 0.6875rem; color: #9a9a9a; line-height: 1.4; }
+  #srcmenu .vrow { display: flex; align-items: center; border-radius: 6px; }
   #srcmenu .vrow > button:first-child { flex: 1; min-width: 0; }
-  /* one row, one highlight: the grey covers the name and the dots together */
-  #srcmenu .vrow:hover, #srcmenu .vrow:focus-within { background: var(--soft); }
+  #srcmenu .vrow:hover, #srcmenu .vrow:focus-within, #srcmenu .vrow.more-open { background: var(--soft); }
   #srcmenu .vrow > button, #srcmenu .vrow > button:hover, #srcmenu .vrow > button:focus-visible { background: none; }
+  #srcmenu .vrow .rm { width: 28px; min-height: 28px; padding: 0; justify-content: center; flex: none; opacity: 0; color: var(--muted); }
+  #srcmenu .vrow:hover .rm, #srcmenu .vrow:focus-within .rm, #srcmenu .vrow.more-open .rm { opacity: 1; }
   #srcmenu .vrow .rm:hover { color: var(--text); }
-  #srcmenu .vrow .rm { width: 36px; min-height: 36px; padding: 0; justify-content: center; flex: none; opacity: 0; }
-  #srcmenu .vrow:hover .rm, #srcmenu .vrow:focus-within .rm { opacity: 1; }
-  #more .info { margin: 6px 12px 6px; font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
-  #more .sep { height: 1px; background: var(--line); margin: 4px 6px; }
-  #srcmenu .vrow input { flex: 1; min-width: 0; margin: 4px 4px 4px 34px; min-height: 32px; padding: 0 8px; border: 1px solid var(--ink);
-                         border-radius: 6px; background: var(--card); outline: none; }
-  #more { position: absolute; z-index: 6; min-width: 170px; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-          padding: 4px; box-shadow: 0 6px 24px rgba(0,0,0,.12); }
-  #more button { display: block; width: 100%; min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; background: none; text-align: left; cursor: pointer; }
+  #srcmenu .vrow input { flex: 1; min-width: 0; margin: 2px; height: 24px; padding: 0 6px; border: 1px solid #cfcfcf; border-radius: 5px;
+                         background: var(--card); outline: none; font-size: inherit; }
+  #srcmenu .up { padding: 4px 8px 6px; font-size: 0.6875rem; color: #9a9a9a; }
+  #srcmenu .up .bar { height: 2px; background: var(--soft); border-radius: 1px; margin-top: 5px; overflow: hidden; }
+  #srcmenu .up .bar i { display: block; height: 100%; background: var(--muted); width: 0; }
+  #more { position: absolute; z-index: 6; min-width: 150px; background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+          padding: 4px; font-size: 0.8125rem; }
+  #more .info { margin: 3px 8px 3px; font-size: 0.6875rem; color: #9a9a9a; white-space: nowrap; }
+  #more button { display: block; width: 100%; min-height: 26px; padding: 0 8px; border: 0; border-radius: 5px; background: none; text-align: left;
+                 cursor: pointer; color: var(--text); font-size: inherit; }
   #more button:hover, #more button:focus-visible { background: var(--soft); outline: none; }
-  #srcmenu .vrow.more-open { background: var(--soft); }
-  #srcmenu .vrow.more-open .rm { opacity: 1; }
-  #srcmenu .confirm { display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 10px; background: var(--soft); border-radius: 8px; }
-  #srcmenu .confirm span { flex: 1; min-width: 0; font-size: var(--t-small); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  #srcmenu .confirm button { width: auto; min-height: 32px; padding: 0 10px; border: 1px solid var(--line); background: var(--card); font-size: var(--t-small); }
-  #srcmenu .confirm button.go { background: var(--ink); color: #fff; border-color: var(--ink); }
-  #srcmenu .up { padding: 6px 10px 8px; font-size: var(--t-small); color: var(--muted); }
-  #srcmenu .up .bar { height: 3px; background: var(--soft); border-radius: 2px; margin-top: 6px; overflow: hidden; }
-  #srcmenu .up .bar i { display: block; height: 100%; background: var(--ink); width: 0; }
   #stage.dropping #video { outline: 2px dashed #888; outline-offset: -8px; }
 
   body.idle #stage { cursor: none; }
@@ -587,13 +580,13 @@
     if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) { cams = []; camNote = "This browser can't list cameras. Use Chrome."; return; }
     const all = await navigator.mediaDevices.enumerateDevices();
     cams = all.filter(d => d.kind === "videoinput");
-    camNote = cams.length ? "" : "No camera found. For the iPhone: keep it near the Mac, locked, with Wi-Fi and Bluetooth on.";
+    camNote = cams.length ? "" : "No camera found";
   }
   const needsAllow = () => cams.length && cams.every(c => !c.label);
 
   function item(icon, name, current, onPick) {
     const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "menuitem");
-    b.innerHTML = icon + '<span class="nm"></span>' + (current ? '<span class="on">On</span>' : "");
+    b.innerHTML = '<span class="nm"></span>' + (current ? '<span class="on">On</span>' : "");
     b.querySelector(".nm").textContent = name;
     if (current) b.setAttribute("aria-current", "true");
     b.onclick = () => { closeMenu(); onPick(); };
@@ -605,7 +598,7 @@
     menu.innerHTML = "";
     const h1 = document.createElement("h3"); h1.textContent = "Cameras"; menu.appendChild(h1);
     if (needsAllow()) {
-      menu.appendChild(item(CAM_ICON, "Allow camera access to see names", false, async () => {
+      menu.appendChild(item(CAM_ICON, "Show cameras", false, async () => {
         try { const s = await navigator.mediaDevices.getUserMedia({ video: true }); s.getTracks().forEach(t => t.stop()); }
         catch (e) { camNote = "Camera access was blocked. Allow it in the address bar, then try again."; }
         await listCams(); openMenu();
@@ -624,7 +617,7 @@
       if (!on) {
         const rm = document.createElement("button"); rm.type = "button"; rm.className = "rm";
         rm.setAttribute("aria-label", `More for ${v.name}`); rm.title = "More";
-        rm.innerHTML = '<svg class="icon" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg>';
+        rm.innerHTML = '<svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px"><circle cx="6" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>';
         rm.onclick = (e) => { e.stopPropagation(); openMore(rm, v); };
         row.appendChild(rm);
       }
@@ -637,7 +630,8 @@
       u.querySelector("i").style.width = `${Math.round(uploading.frac * 100)}%`;
       menu.appendChild(u); upBar = u.querySelector("i");
     } else {
-      menu.appendChild(item(UP_ICON, "Upload videos", false, () => picker.click()));
+      { const up = item(UP_ICON, "Upload videos…", false, () => picker.click()); up.classList.add("quiet");
+        const sep = document.createElement("div"); sep.className = "sep"; menu.appendChild(sep); menu.appendChild(up); }
     }
     if (upNote) menu.appendChild(note(upNote));
   }
