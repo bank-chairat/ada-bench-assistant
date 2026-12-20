@@ -879,7 +879,11 @@ predictions-first style from the XOR / carry-chain projects.
   looked odd): the menu shows the video's length, size and picture size, and has Play from start, Rename (in the
   list; the extension stays, an existing name is refused, a playing video keeps playing), Show in Finder, Delete.
   Tests 210 pass. Then (Bank: "everything is just too bold and weird"): both menus made quiet like a native menu:
-  13 px type, 28 px rows, no icons, no shadow, thin line, light grey labels, a thin rename box.
+  13 px type, 28 px rows, no icons, no shadow, thin line, light grey labels; rename edits the name in place.
+- **Bug (Bank: "show cameras doesnt work"):** when Chrome refused the camera, the reason was written and then wiped by
+  the camera list refresh, so the click seemed to do nothing. Now the reason stays (blocked: how to allow it in the
+  address bar; busy; none found), and the menu opens at once instead of waiting for the camera list. Checked in Chrome
+  with permission refused and with it allowed.
 - **Safety:** any website open in the browser can reach 127.0.0.1, so the page connection and the upload now refuse
   requests from another site (Origin check; uploads also need a header only Ada's page sends). Checked: a request
   claiming another site got 403.
