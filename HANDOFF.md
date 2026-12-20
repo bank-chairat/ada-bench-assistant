@@ -1,4 +1,4 @@
-# Ada: handoff for the next chat (2026-12-18)
+# Ada: handoff for the next chat (2026-12-20)
 
 Read first: PROGRESS.md (notebook, P-xx predictions and results, K-xx findings), DESIGN.md (decisions D1 to D55),
 PLAN.md. Work style: research-project-style (prediction + pass rule before every run, HELD/MISSED, misses kept).
@@ -26,6 +26,19 @@ prelabel.py fix accepts addf (boxes as fractions). Work in ~/ada; run Python ins
 No claims without a measurement or a cited source. Bank runs commands and pushes himself. Downloads are
 untrusted (own folder, python -I, no third-party code, our own weights only, weights_only=True). No dashes in
 documents. No placeholders in pasted commands. No cloud model APIs (the goal is to learn).
+
+## Where we stopped (2026-12-20)
+- **Live camera and sources (K-37 to K-41, D60, D61):** part numbers are drawn on the video. `python -m ada.run --weights
+  runs/commons_s/weights/epoch15.pt --rag` starts with no source; the source menu (key S) lists the cameras Chrome sees
+  and the videos in `data/videos`. Chrome captures the camera (OpenCV from Terminal cannot see Continuity Camera), so the
+  iPhone works through Chrome when macOS offers it. Videos can be uploaded, renamed, shown in Finder and deleted
+  (moved to `data/videos/removed/`). Nothing from a camera is saved (D43). The page refuses requests from other sites.
+- **Menus:** quiet native style (13 px, tight rows, no icons, no shadow) after Bank found the first versions too bold.
+- **Open:** K-39 (does the background look cause the stutters?) has a written prediction but no runs yet. The iPhone
+  did not show up today (macOS offered only the built in camera). Duet's LCD note is not on GitHub yet.
+- **Next (Bank):** improve the detector. Live boxes are often wrong (a keyboard taken for a board); bench test v1 says
+  commons_s names about 22% right. P-38 (commons3_s, train with `--data data_cloud/kinds_commons3.yaml`) is waiting on
+  Kaggle.
 
 ## Where we stopped (2026-12-19, evening)
 - **Interface:** done for now. IBM Plex Sans, one weight, monotone; video first with a small control bar in its
