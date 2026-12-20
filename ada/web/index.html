@@ -84,7 +84,11 @@
   #srcmenu .vrow .rm:hover { color: var(--text); }
   #srcmenu .vrow .rm { width: 36px; min-height: 36px; padding: 0; justify-content: center; flex: none; opacity: 0; }
   #srcmenu .vrow:hover .rm, #srcmenu .vrow:focus-within .rm { opacity: 1; }
-  #more { position: absolute; z-index: 6; min-width: 140px; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  #more .info { margin: 6px 12px 6px; font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+  #more .sep { height: 1px; background: var(--line); margin: 4px 6px; }
+  #srcmenu .vrow input { flex: 1; min-width: 0; margin: 4px 4px 4px 34px; min-height: 32px; padding: 0 8px; border: 1px solid var(--ink);
+                         border-radius: 6px; background: var(--card); outline: none; }
+  #more { position: absolute; z-index: 6; min-width: 170px; background: var(--card); border: 1px solid var(--line); border-radius: 10px;
           padding: 4px; box-shadow: 0 6px 24px rgba(0,0,0,.12); }
   #more button { display: block; width: 100%; min-height: 36px; padding: 0 12px; border: 0; border-radius: 7px; background: none; text-align: left; cursor: pointer; }
   #more button:hover, #more button:focus-visible { background: var(--soft); outline: none; }
@@ -199,7 +203,14 @@
     <div id="stage">
     <div id="video"><span class="waiting">Connecting…</span></div>
     <div id="srcmenu" role="menu" aria-label="Source" hidden></div>
-    <div id="more" role="menu" hidden><button type="button" role="menuitem" id="moredelete">Delete</button></div>
+    <div id="more" role="menu" hidden>
+      <p class="info" id="moreinfo"></p>
+      <button type="button" role="menuitem" data-act="play">Play from start</button>
+      <button type="button" role="menuitem" data-act="rename">Rename</button>
+      <button type="button" role="menuitem" data-act="reveal" id="morereveal">Show in Finder</button>
+      <div class="sep"></div>
+      <button type="button" role="menuitem" data-act="delete">Delete</button>
+    </div>
     <div class="controls">
       <span id="state">Connecting</span>
       <button class="iconbtn" id="play" type="button" aria-label="Pause" title="Pause (Space)"><svg class="icon" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
@@ -287,6 +298,8 @@
       adaSources = msg; if (menuOpen()) fillMenu();
       srcBtn.hidden = !msg.switchable;
       srcBtn.title = msg.current ? `Source: ${msg.current} (S)` : "Source (S)";
+    } else if (msg.type === "video_info") {
+      if (moreFor && moreFor.path === msg.path) showInfo(msg);
     } else if (msg.type === "source_error") {
       if (/playing|listed videos/.test(msg.text) && !stream) upNote = msg.text;
       else { stopCamera(); camNote = `Ada refused that source: ${msg.text}`; }
@@ -606,7 +619,7 @@
     if (!adaSources.videos.length) menu.appendChild(note("No videos yet."));
     adaSources.videos.forEach(v => {
       const on = adaSources.kind === "video" && adaSources.current === v.name;
-      const row = document.createElement("div"); row.className = "vrow";
+      const row = document.createElement("div"); row.className = "vrow"; row.dataset.path = v.path;
       row.appendChild(item(FILE_ICON, v.name, on, () => pickVideo(v)));
       if (!on) {
         const rm = document.createElement("button"); rm.type = "button"; rm.className = "rm";
@@ -644,17 +657,53 @@
     more.style.top = `${r.bottom - st.top + 4}px`;
     if (r.bottom + 4 + more.offsetHeight > st.bottom) more.style.top = `${r.top - st.top - more.offsetHeight - 4}px`;
     btn.closest(".vrow").classList.add("more-open");
-    document.getElementById("moredelete").focus();
+    moreInfo.textContent = " ";
+    send({ cmd: "video_info", path: v.path });
+    more.querySelector("button").focus();
   }
   function closeMore() {
     more.hidden = true; moreFor = null;
     menu.querySelectorAll(".vrow.more-open").forEach(r => r.classList.remove("more-open"));
   }
-  document.getElementById("moredelete").onclick = (e) => {
+  if (!/Mac/.test(navigator.platform)) document.getElementById("morereveal").textContent = "Open folder";
+  const moreInfo = document.getElementById("moreinfo");
+  function showInfo(m) {
+    const t = m.seconds == null ? "" : m.seconds >= 60 ? `${Math.floor(m.seconds / 60)} min ${Math.round(m.seconds % 60)} s` : `${Math.round(m.seconds)} s`;
+    const mb = m.bytes >= 1e9 ? `${(m.bytes / 1e9).toFixed(1)} GB` : `${Math.max(1, Math.round(m.bytes / 1e6))} MB`;
+    moreInfo.textContent = [t, mb, m.width ? `${m.width}×${m.height}` : ""].filter(Boolean).join(", ");
+  }
+  const send = (o) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); };
+  more.querySelectorAll("button[data-act]").forEach(b => b.onclick = (e) => {
     e.stopPropagation();
-    const v = moreFor; closeMore();
-    if (v && ws && ws.readyState === 1) ws.send(JSON.stringify({ cmd: "remove_video", path: v.path }));
-  };
+    const v = moreFor, act = b.dataset.act; closeMore();
+    if (!v) return;
+    if (act === "play") { closeMenu(); stopCamera(); send({ cmd: "source", kind: "video", path: v.path }); }
+    else if (act === "rename") renameRow(v);
+    else if (act === "reveal") send({ cmd: "reveal_video", path: v.path });
+    else if (act === "delete") send({ cmd: "remove_video", path: v.path });
+  });
+  function renameRow(v) {
+    const row = [...menu.querySelectorAll(".vrow")].find(r => r.dataset.path === v.path);
+    if (!row) return;
+    const dot = v.name.lastIndexOf("."), stem = dot > 0 ? v.name.slice(0, dot) : v.name;
+    row.innerHTML = ""; row.classList.add("renaming");
+    const box = document.createElement("input"); box.value = stem; box.setAttribute("aria-label", `New name for ${v.name}`);
+    row.appendChild(box); box.focus(); box.select();
+    let done = false;
+    const finish = (save) => {
+      if (done) return; done = true;
+      const name = box.value.trim();
+      if (save && name && name !== stem) send({ cmd: "rename_video", path: v.path, name });
+      fillMenu();
+    };
+    box.addEventListener("keydown", (e) => {
+      e.stopPropagation();
+      if (e.key === "Enter") { e.preventDefault(); finish(true); }
+      else if (e.key === "Escape") { e.preventDefault(); finish(false); }
+    });
+    box.addEventListener("blur", () => finish(true));
+    box.addEventListener("click", (e) => e.stopPropagation());
+  }
   more.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeMore(); } });
   document.addEventListener("click", (e) => { if (moreFor && !more.contains(e.target) && !(e.target.closest && e.target.closest(".rm"))) closeMore(); }, true);
   menu.addEventListener("scroll", closeMore);

@@ -9,6 +9,7 @@ real time until the video ends.
 """
 from __future__ import annotations
 
+import os
 import time
 from collections import deque
 from typing import Optional
@@ -85,6 +86,9 @@ class Assistant:
                 continue
             elif name == "remove_video":
                 self.remove_video(cmd)
+                continue
+            elif name in ("rename_video", "reveal_video", "video_info"):
+                self.video_action(name, cmd)
                 continue
             elif name == "source":
                 if not self.switch_source(cmd):
@@ -166,6 +170,25 @@ class Assistant:
             return
         self.log.log("video_removed", name=name)
         self.send_sources()
+
+    def video_action(self, name: str, cmd: dict) -> None:
+        """Rename, Show in Finder, Details from a video's menu on the page (K-41)."""
+        if self.sources is None:
+            return
+        path = str(cmd.get("path", ""))
+        try:
+            if name == "rename_video":
+                new = self.sources.rename(path, str(cmd.get("name", "")))
+                if getattr(self.source, "path", None) == path:   # the playing video keeps playing under its new name
+                    self.source.path, self.source_name = new, os.path.basename(new)
+                self.log.log("video_renamed", old=os.path.basename(path), new=os.path.basename(new))
+                self.send_sources()
+            elif name == "reveal_video":
+                self.sources.reveal(path)
+            else:
+                self.view.publish_json({"type": "video_info", **self.sources.info(path)})
+        except (ValueError, OSError) as e:
+            self.view.publish_json({"type": "source_error", "text": str(e)})
 
     def clear_chat(self) -> None:
         """/clear: empty the chat and drop questions still waiting; the video, parts and tags carry on."""

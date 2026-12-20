@@ -875,7 +875,11 @@ predictions-first style from the XOR / carry-chain projects.
   video row has a bin icon on hover; it asks "Remove name?" in the menu, then moves the file to `data/videos/removed/`
   (not deleted, so a mistake can be undone; empty that folder by hand). The video playing now cannot be removed.
 - **Follow up (Bank, same day):** the list is called Videos; each video row has ··· that opens a small menu with
-  Delete (no confirm row inside the list). Delete still moves the file to `data/videos/removed/`.
+  Delete (no confirm row inside the list). Delete still moves the file to `data/videos/removed/`. Then (Delete alone
+  looked odd): the menu shows the video's length, size and picture size, and has Play from start, Rename (in the
+  list; the extension stays, an existing name is refused, a playing video keeps playing), Show in Finder, Delete.
+  Tests 210 pass. The menu's look (shadow, icons, headings) is still open: Bank said it looks generated and has not
+  picked a style yet.
 - **Safety:** any website open in the browser can reach 127.0.0.1, so the page connection and the upload now refuse
   requests from another site (Origin check; uploads also need a header only Ada's page sends). Checked: a request
   claiming another site got 403.

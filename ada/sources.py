@@ -9,6 +9,8 @@ from __future__ import annotations
 import os
 import re
 import shutil
+import subprocess
+import sys
 from typing import Callable, Optional, Sequence
 
 from ada.clock import Clock
@@ -86,6 +88,50 @@ class SourceMaker:
     def upload_folder(self) -> str:
         """Uploads go to the first video folder."""
         return self.video_folders[0]
+
+    def _listed(self, path: str) -> str:
+        allowed = {v["path"]: v["name"] for v in self.videos()}
+        if path not in allowed:
+            raise ValueError("not one of the listed videos")
+        return allowed[path]
+
+    def rename(self, path: str, new_name: str) -> str:
+        """Rename a listed video in its folder. The extension stays; an existing file is never replaced. Returns the
+        new path."""
+        self._listed(path)
+        ext = os.path.splitext(path)[1]
+        stem = os.path.splitext(str(new_name).strip())[0] if str(new_name).strip().lower().endswith(VIDEO_EXT) \
+            else str(new_name).strip()
+        name = safe_name(stem + ext)
+        target = os.path.join(os.path.dirname(path), name)
+        if os.path.realpath(target) == os.path.realpath(path):
+            return path
+        if os.path.exists(target):
+            raise ValueError(f"{name} already exists")
+        os.rename(path, target)
+        return target
+
+    def info(self, path: str) -> dict:
+        """Length, size and picture size of a listed video, read from the file."""
+        import cv2
+        self._listed(path)
+        cap = cv2.VideoCapture(path)
+        try:
+            fps = cap.get(cv2.CAP_PROP_FPS) or 0.0
+            frames = cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0.0
+            w, h = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+        finally:
+            cap.release()
+        return {"path": path, "seconds": round(frames / fps, 1) if fps > 0 else None,
+                "bytes": os.path.getsize(path), "width": w, "height": h}
+
+    def reveal(self, path: str, run=subprocess.Popen) -> None:
+        """Show a listed video in Finder (macOS) or open its folder (elsewhere)."""
+        self._listed(path)
+        if sys.platform == "darwin":
+            run(["open", "-R", os.path.abspath(path)])
+        else:
+            run(["xdg-open", os.path.abspath(os.path.dirname(path))])
 
     def remove(self, path: str, playing: Optional[str] = None) -> str:
         """Remove a listed video (moved to removed/). Not the one playing now. Returns its name."""

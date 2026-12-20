@@ -182,3 +182,30 @@ class TestUploadAndRemove(unittest.TestCase):
         self.assertTrue(os.path.exists(self.a))
         errors = [m for m in self.view.messages if m.get("type") == "source_error"]
         self.assertEqual(len(errors), 2)
+
+
+class TestVideoMenu(TestUploadAndRemove):
+    """K-41: Rename, Show in Finder and Details from a video's menu."""
+
+    def test_rename_keeps_extension_and_never_replaces(self):
+        new = self.maker.rename(self.a, "bench one")
+        self.assertEqual(os.path.basename(new), "bench one.avi")
+        with self.assertRaises(ValueError):
+            self.maker.rename(new, "b")                 # b.avi exists
+        with self.assertRaises(ValueError):
+            self.maker.rename("/etc/hosts", "x")
+
+    def test_renaming_the_playing_video_keeps_it_playing(self):
+        self.ada.switch_source({"kind": "video", "path": self.a})
+        self.view._pending.append({"cmd": "rename_video", "path": self.a, "name": "renamed"}); self.ada.step()
+        self.assertEqual(self.ada.source_name, "renamed.avi")
+        self.assertTrue(os.path.exists(os.path.join(self.dir.name, "renamed.avi")))
+
+    def test_details_and_reveal(self):
+        info = self.maker.info(self.a)
+        self.assertEqual((info["width"], info["height"], info["seconds"]), (64, 48, 2.0))
+        calls = []
+        self.maker.reveal(self.a, run=calls.append)
+        self.assertEqual(len(calls), 1)
+        with self.assertRaises(ValueError):
+            self.maker.reveal("/etc/hosts", run=calls.append)
