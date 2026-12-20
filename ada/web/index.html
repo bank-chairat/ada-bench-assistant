@@ -61,6 +61,22 @@
   .controls #play .icon { fill: currentColor; stroke-width: 1.4; }
   .controls #state { margin: 0 6px 0 8px; color: var(--muted); font-size: 0.75rem; }
   body.idle .controls:not(:focus-within) { opacity: 0; pointer-events: none; }
+  body.menu-open .controls { opacity: 1 !important; pointer-events: auto !important; }
+  /* source menu (K-40): our own list, opened from the source button; cameras come from the browser, videos from Ada */
+  #srcmenu { position: absolute; right: 12px; bottom: 58px; width: 300px; max-height: min(60vh, 460px); overflow-y: auto; z-index: 5;
+             background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+  #srcmenu h3 { margin: 8px 10px 4px; font-size: 0.75rem; font-weight: 400; color: var(--muted); }
+  #srcmenu h3:first-child { margin-top: 4px; }
+  #srcmenu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 10px; border: 0; border-radius: 8px;
+                    background: none; text-align: left; cursor: pointer; }
+  #srcmenu button:hover, #srcmenu button:focus-visible { background: var(--soft); }
+  #srcmenu button .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #srcmenu button .on { font-size: 0.75rem; color: var(--muted); }
+  #srcmenu button[aria-current="true"] { background: var(--soft); }
+  #srcmenu .none { margin: 2px 10px 8px; font-size: var(--t-small); color: var(--muted); }
+  #srcmenu .icon { flex: none; color: var(--muted); }
+  #video .pick { color: #d8d8d8; background: none; border: 1px solid #555; border-radius: 10px; min-height: 44px; padding: 0 18px; cursor: pointer; }
+  #video .pick:hover { border-color: #999; color: #fff; }
   body.idle #stage { cursor: none; }
   .iconbtn { width: 44px; height: 44px; border: 0; background: none; border-radius: 10px; color: var(--muted); cursor: pointer;
              display: flex; align-items: center; justify-content: center; flex: none; }
@@ -159,11 +175,13 @@
 <main id="main">
   <div class="center">
     <div id="stage">
-    <div id="video"><span class="waiting">Waiting for video…</span></div>
+    <div id="video"><span class="waiting">Connecting…</span></div>
+    <div id="srcmenu" role="menu" aria-label="Source" hidden></div>
     <div class="controls">
       <span id="state">Connecting</span>
       <button class="iconbtn" id="play" type="button" aria-label="Pause" title="Pause (Space)"><svg class="icon" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
       <button class="iconbtn" id="again" type="button" aria-label="Play again" title="Play again (R)"><svg class="icon" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+      <button class="iconbtn" id="source" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Source" title="Source (S)"><svg class="icon" viewBox="0 0 24 24"><path d="M15 10l5-3v10l-5-3"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg></button>
       <button class="iconbtn toggle" id="showchat" type="button" aria-pressed="true" aria-label="Chat panel" title="Chat panel"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
     </div>
     </div>
@@ -212,7 +230,7 @@
   function connect() {
     ws = new WebSocket(`ws://${location.host}/ws`);
     ws.binaryType = "blob";
-    ws.onopen = () => { state.textContent = "Connected"; };
+    ws.onopen = () => { state.textContent = "Connected"; ws.send(JSON.stringify({ cmd: "sources" })); };
     ws.onclose = () => {
       state.textContent = "Disconnected";
       setTimeout(connect, 1000);
@@ -240,7 +258,14 @@
         playBtn.setAttribute("aria-label", word); playBtn.title = `${word} (Space)`;
         playBtn.querySelector("svg").innerHTML = paused ? '<path d="M8 5.5v13l10-6.5z"/>' : '<path d="M9 5v14M15 5v14"/>';
       }
-      state.textContent = msg.ended ? "Ended" : (paused ? "Paused" : "Live");
+      state.textContent = msg.kind === "none" ? "No source" : msg.ended ? "Ended" : (paused ? "Paused" : "Live");
+      onSourceStatus(msg);
+    } else if (msg.type === "sources") {
+      adaSources = msg; if (menuOpen()) fillMenu();
+      srcBtn.hidden = !msg.switchable;
+      srcBtn.title = msg.current ? `Source: ${msg.current} (S)` : "Source (S)";
+    } else if (msg.type === "source_error") {
+      stopCamera(); camNote = `Ada refused that source: ${msg.text}`; if (menuOpen()) fillMenu();
     } else if (msg.type === "clear") {
       // /clear: chat only; the video and the parts list carry on
       pending.forEach(stopThinking); pending.length = 0;
@@ -440,6 +465,9 @@
     // Esc in the box: first empties what you typed, then (box already empty) leaves the box
     if (e.key === "Escape" && typing) { if (e.target.value) { e.target.value = ""; syncAskClear(); } else e.target.blur(); return; }
     if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "Escape" && menuOpen()) { closeMenu(); srcBtn.focus(); return; }
+    if (e.key === "s" || e.key === "S") { e.preventDefault(); menuOpen() ? closeMenu() : openMenu(); return; }
+    if (menuOpen()) return;
     if (e.key === " ") { e.preventDefault(); playBtn.click(); }
     else if (e.key === "r" || e.key === "R") { document.getElementById("again").click(); }
     else if (e.key === "c" || e.key === "C") { clearChat(); }
@@ -501,6 +529,127 @@
     }
     box.appendChild(note);
     return box;
+  }
+
+  // ---- Sources (K-40): a test video from Ada's folders, or a camera the browser captures ----
+  // The browser sees every camera the Mac has, the iPhone through Continuity Camera included, which OpenCV run from
+  // Terminal does not. Camera pictures go to Ada over this connection as JPEGs and stay in memory there; nothing is saved.
+  const srcBtn = document.getElementById("source");
+  const menu = document.getElementById("srcmenu");
+  const CAM_ICON = '<svg class="icon" viewBox="0 0 24 24"><path d="M15 10l5-3v10l-5-3"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg>';
+  const FILE_ICON = '<svg class="icon" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>';
+  let adaSources = { videos: [], current: "", kind: "none", switchable: true };
+  let cams = [], camNote = "", stream = null, camLabel = "", camTimer = null, sending = false, resumeTried = false;
+  const grab = document.createElement("video"); grab.muted = true; grab.playsInline = true;
+  const canvas = document.createElement("canvas");
+  const SEND_EVERY_MS = 66;          // at most about 15 pictures a second; Ada drops what she has no time for anyway
+  const menuOpen = () => !menu.hidden;
+
+  async function listCams() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) { cams = []; camNote = "This browser can't list cameras. Use Chrome."; return; }
+    const all = await navigator.mediaDevices.enumerateDevices();
+    cams = all.filter(d => d.kind === "videoinput");
+    camNote = cams.length ? "" : "No camera found. For the iPhone: keep it near the Mac, locked, with Wi-Fi and Bluetooth on.";
+  }
+  const needsAllow = () => cams.length && cams.every(c => !c.label);
+
+  function item(icon, name, current, onPick) {
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "menuitem");
+    b.innerHTML = icon + '<span class="nm"></span>' + (current ? '<span class="on">On</span>' : "");
+    b.querySelector(".nm").textContent = name;
+    if (current) b.setAttribute("aria-current", "true");
+    b.onclick = () => { closeMenu(); onPick(); };
+    return b;
+  }
+  function note(text) { const p = document.createElement("p"); p.className = "none"; p.textContent = text; return p; }
+
+  function fillMenu() {
+    menu.innerHTML = "";
+    const h1 = document.createElement("h3"); h1.textContent = "Cameras"; menu.appendChild(h1);
+    if (needsAllow()) {
+      menu.appendChild(item(CAM_ICON, "Allow camera access to see names", false, async () => {
+        try { const s = await navigator.mediaDevices.getUserMedia({ video: true }); s.getTracks().forEach(t => t.stop()); }
+        catch (e) { camNote = "Camera access was blocked. Allow it in the address bar, then try again."; }
+        await listCams(); openMenu();
+      }));
+    } else {
+      cams.forEach((c, i) => menu.appendChild(item(CAM_ICON, c.label || `Camera ${i + 1}`,
+        adaSources.kind === "browser" && stream && camLabel === (c.label || `Camera ${i + 1}`), () => startCamera(c, i))));
+    }
+    if (camNote) menu.appendChild(note(camNote));
+    const h2 = document.createElement("h3"); h2.textContent = "Test videos"; menu.appendChild(h2);
+    if (!adaSources.videos.length) menu.appendChild(note("No videos in Ada's video folder (data/videos)."));
+    adaSources.videos.forEach(v => menu.appendChild(item(FILE_ICON, v.name,
+      adaSources.kind === "video" && adaSources.current === v.name, () => pickVideo(v))));
+  }
+  async function openMenu() {
+    await listCams().catch(() => { cams = []; });
+    fillMenu(); menu.hidden = false; body.classList.add("menu-open"); srcBtn.setAttribute("aria-expanded", "true");
+    const first = menu.querySelector("button"); if (first) first.focus();
+  }
+  function closeMenu() { menu.hidden = true; body.classList.remove("menu-open"); srcBtn.setAttribute("aria-expanded", "false"); }
+  srcBtn.onclick = (e) => { e.stopPropagation(); menuOpen() ? closeMenu() : openMenu(); };
+  document.addEventListener("click", (e) => { if (menuOpen() && !menu.contains(e.target) && e.target !== srcBtn) closeMenu(); });
+  menu.addEventListener("keydown", (e) => {
+    const items = [...menu.querySelectorAll("button")], i = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); (items[i + 1] || items[0]).focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); (items[i - 1] || items[items.length - 1]).focus(); }
+    else if (e.key === "Escape") { e.preventDefault(); closeMenu(); srcBtn.focus(); }
+  });
+  if (navigator.mediaDevices) navigator.mediaDevices.addEventListener("devicechange", async () => { if (menuOpen()) { await listCams(); fillMenu(); } });
+
+  function pickVideo(v) { stopCamera(); camNote = ""; if (ws && ws.readyState === 1) ws.send(JSON.stringify({ cmd: "source", kind: "video", path: v.path })); }
+
+  async function startCamera(c, i) {
+    stopCamera(); camNote = "";
+    const label = c.label || `Camera ${i + 1}`;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: false,
+        video: { deviceId: { exact: c.deviceId }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+    } catch (e) {
+      stream = null; camNote = `${label} did not start (${e.name}). Close other apps using it, then try again.`;
+      openMenu(); return;
+    }
+    camLabel = label;
+    grab.srcObject = stream; await grab.play().catch(() => {});
+    stream.getVideoTracks()[0].addEventListener("ended", () => { stopCamera(); state.textContent = "Camera lost"; });
+    if (ws && ws.readyState === 1) ws.send(JSON.stringify({ cmd: "source", kind: "browser", label }));
+    camTimer = setInterval(sendPicture, SEND_EVERY_MS);
+  }
+  function stopCamera() {
+    clearInterval(camTimer); camTimer = null; sending = false;
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    stream = null; grab.srcObject = null;
+  }
+  function sendPicture() {
+    // one picture in flight at a time, and none while paused: Ada would only freeze or drop it
+    if (sending || paused || !ws || ws.readyState !== 1 || ws.bufferedAmount > 0 || grab.readyState < 2 || !grab.videoWidth) return;
+    sending = true;
+    if (canvas.width !== grab.videoWidth) { canvas.width = grab.videoWidth; canvas.height = grab.videoHeight; }
+    canvas.getContext("2d").drawImage(grab, 0, 0);
+    canvas.toBlob((b) => { sending = false; if (b && ws && ws.readyState === 1 && stream) ws.send(b); }, "image/jpeg", 0.8);
+  }
+
+  function showPick(text) {
+    if (img) return;
+    video.innerHTML = "";
+    const b = document.createElement("button"); b.className = "pick"; b.type = "button"; b.textContent = text;
+    b.onclick = (e) => { e.stopPropagation(); openMenu(); };
+    video.appendChild(b);
+  }
+  function onSourceStatus(msg) {
+    adaSources.kind = msg.kind; adaSources.current = msg.source || "";
+    if (msg.kind === "none") showPick("Choose a video or a camera");
+    else if (msg.kind === "browser" && !stream) {
+      // the page was reloaded while Ada was on a page camera: pick the same camera up again (once)
+      if (!resumeTried) {
+        resumeTried = true;
+        listCams().then(() => {
+          const i = cams.findIndex(c => c.label && c.label === msg.source);
+          if (i >= 0) startCamera(cams[i], i); else showPick("Choose the camera again");
+        }).catch(() => showPick("Choose the camera again"));
+      }
+    } else if (msg.kind !== "browser" && stream) stopCamera();   // switched elsewhere (another tab, or a video)
   }
   document.getElementById("askform").onsubmit = (e) => {
     e.preventDefault();

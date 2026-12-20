@@ -36,6 +36,7 @@ class WebView:
         self._frame_version = 0
         self._lock = threading.Lock()
         self._commands: "queue.Queue[dict]" = queue.Queue()
+        self._camera = None   # a BrowserCamera while the page sends camera pictures (K-40)
 
     @property
     def url(self) -> str:
@@ -80,6 +81,10 @@ class WebView:
                 return False
             time.sleep(0.05)
         return True
+
+    def attach_camera(self, camera) -> None:
+        """Pictures the page sends (binary messages) go to this camera; None ignores them."""
+        self._camera = camera
 
     def commands(self) -> list[dict]:
         """All commands received from the page since the last call."""
@@ -133,6 +138,10 @@ class WebView:
                         continue
                     if isinstance(cmd, dict):
                         self._commands.put(cmd)
+                elif msg.type == WSMsgType.BINARY:
+                    camera = self._camera   # a camera picture from the page (K-40); kept in memory only
+                    if camera is not None:
+                        camera.push(msg.data)
         finally:
             sender.cancel()
             self._clients.pop(ws, None)
@@ -197,6 +206,9 @@ class FakeWebView:
             time.sleep(0.05)
         return True
 
+    def attach_camera(self, camera) -> None:
+        self.camera = camera
+
     def commands(self) -> list[dict]:
         out, self._pending = self._pending, []
         return out
@@ -218,6 +230,8 @@ class NullView:
     def publish_frame(self, jpeg: bytes) -> None: ...
 
     def publish_json(self, message: dict) -> None: ...
+
+    def attach_camera(self, camera) -> None: ...
 
     def commands(self) -> list[dict]:
         return []

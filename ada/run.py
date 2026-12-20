@@ -1,16 +1,18 @@
-"""Run Ada on a video file (replaces the temporary try_page).
+"""Run Ada on a video file or a camera (replaces the temporary try_page).
 
 From the repo root:
+    python -m ada.run --weights W --rag                     pick a test video or a camera on the page (K-40)
     python -m ada.run data/videos/IMG_0338.MOV              with the browser page
     python -m ada.run data/videos/clip30.mov --headless     no page (for timing checks, P-03)
     python -m ada.run data/videos/clip30.mov --headless --delay-ms 50
 
-The page is at http://127.0.0.1:8765/ ; the video starts when the page connects.
+The page is at http://127.0.0.1:8765/ (use Chrome: it lists the iPhone through Continuity Camera).
 Every run writes a log to data/logs/run_<date>_<time>.jsonl; tools/scorer.py reports on it.
 """
 from __future__ import annotations
 
 import argparse
+import os
 import time
 from datetime import datetime
 
@@ -21,13 +23,17 @@ from ada.event_log import EventLog
 from ada.overlay import Overlay
 from ada.preprocessor import Preprocessor
 from ada.tracker import FakeTracker, IouTracker
-from ada.video_source import LiveCamera, VideoFile, list_cameras
+from ada.sources import SourceMaker
+from ada.video_source import LiveCamera, NoSource, VideoFile, list_cameras
 from ada.web_view import NullView, WebView
 
 
 def parse_args(argv=None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Run Ada on a video file under live rules.")
-    p.add_argument("video", nargs="?", help="path to the video file (or use --camera)")
+    p.add_argument("video", nargs="?", help="path to the video file to start with; leave out to pick a video or a "
+                                           "camera on the page (K-40)")
+    p.add_argument("--videos", action="append", default=None, metavar="FOLDER",
+                   help="folder whose videos the page offers (repeat for more); default data/videos")
     p.add_argument("--camera", type=int, default=None, help="use live camera number N instead of a file (K-38); "
                    "nothing is saved")
     p.add_argument("--list-cameras", action="store_true", help="show the camera numbers that work, then quit")
@@ -62,17 +68,25 @@ def main(argv=None) -> None:
         if not cams:
             print("No camera gave a picture. On a Mac: System Settings > Privacy & Security > Camera, allow Terminal.")
         return
-    if (args.video is None) == (args.camera is None):
-        raise SystemExit("give a video file or --camera N (one of them)")
+    if args.video is not None and args.camera is not None:
+        raise SystemExit("give a video file or --camera N, not both")
     log_path = args.log or f"data/logs/run_{datetime.now():%Y%m%d_%H%M%S}.jsonl"
 
     clock = RealClock()
-    source = LiveCamera(args.camera, clock) if args.camera is not None else VideoFile(args.video, clock)
+    if args.camera is not None:
+        source, source_name = LiveCamera(args.camera, clock), f"Camera {args.camera}"
+    elif args.video is not None:
+        source, source_name = VideoFile(args.video, clock), os.path.basename(args.video)
+    elif args.headless:
+        raise SystemExit("headless runs need a video file or --camera N")
+    else:
+        source, source_name = NoSource(), ""
     view = NullView() if args.headless else WebView(port=args.port)
+    sources = None if args.headless else SourceMaker(clock, args.videos or ["data/videos"], attach=view.attach_camera)
     log = EventLog(log_path)
     detector = (YoloDetector(args.weights, conf=args.conf, device=args.device, crop_bars=not args.no_crop_bars) if args.weights
                 else FakeDetector(delay_ms=args.delay_ms))
-    log.log("run_start", video=args.video if args.camera is None else f"camera {args.camera}", fps=source.fps, frame_count=source.frame_count,
+    log.log("run_start", video=source_name or "none", fps=source.fps, frame_count=source.frame_count,
             detector=args.weights or "fake", conf=args.conf, crop_bars=not args.no_crop_bars,
             device=(detector.device if args.weights else None), delay_ms=args.delay_ms, tracker=args.tracker, overlay=args.overlay, headless=args.headless)
 
@@ -90,11 +104,11 @@ def main(argv=None) -> None:
     ada = Assistant(clock=clock, source=source, preprocessor=Preprocessor(),
                     detector=detector, tracker=IouTracker(alpha=args.smooth) if args.tracker == "iou" else FakeTracker(),
                     overlay=Overlay(mode=args.overlay), view=view, log=log,
-                    kb=kb, writer=writer, identifier=identifier)
+                    kb=kb, writer=writer, identifier=identifier, sources=sources, source_name=source_name)
     view.start()
     try:
         if not args.headless:
-            print(f"Open {view.url} in your browser. The video starts when the page connects.")
+            print(f"Open {view.url} in Chrome. Pick a video or a camera with the source button, bottom right.")
             view.wait_for_client()
             print("Page connected, starting video.")
         keep = not args.headless and not args.exit_at_end
@@ -108,7 +122,7 @@ def main(argv=None) -> None:
         pass
     finally:
         log.close()
-        source.close()
+        ada.source.close()
         view.stop()
 
 

@@ -269,3 +269,109 @@ def list_cameras(max_index: int = 5) -> list[tuple[int, int, int]]:
                 found.append((i, image.shape[1], image.shape[0]))
         cap.release()
     return found
+
+
+class BrowserCamera(VideoSource):
+    """A camera the page captures (K-40): the browser lists every camera the Mac has (built in, iPhone through
+    Continuity Camera, USB) and sends its pictures to Ada as JPEGs over the page connection.
+
+    Why the browser: OpenCV run from Terminal does not see Continuity Camera on recent macOS (it warns about
+    AVCaptureDeviceTypeContinuityCamera and Info.plist), while Chrome does.
+
+    push() is called from the page connection's thread and keeps only the newest picture; newest() decodes it on Ada's
+    thread. Pictures Ada had no time for count as dropped. Pause freezes the last picture. Nothing is saved: pictures
+    live in memory only, never on disk (D43, D60).
+    """
+
+    def __init__(self, clock: Clock, label: str = "Camera") -> None:
+        self._clock = clock
+        self.label = label
+        self.fps = 30.0
+        self.frame_count = 0
+        self._lock = threading.Lock()
+        self._latest: tuple[float, bytes] | None = None
+        self._grabbed = self._delivered = self._bad = 0
+        self._last_frame: Frame | None = None
+        self._index = -1
+        self._closed = False
+
+    def start(self) -> None:
+        self._clock.start()
+
+    def restart(self) -> None:
+        with self._lock:
+            self._latest, self._last_frame, self._index = None, None, -1
+            self._grabbed = self._delivered = 0
+        self._clock.start()
+
+    def push(self, jpeg: bytes) -> None:
+        if self._closed:
+            return
+        with self._lock:
+            self._latest = (self._clock.now(), bytes(jpeg))
+            self._grabbed += 1
+
+    def newest(self) -> Optional[Frame]:
+        if self._clock.paused:
+            if self._last_frame is None:
+                return None
+            f = self._last_frame
+            return Frame(f.t, f.index, f.image, frozen=True)
+        with self._lock:
+            latest, self._latest = self._latest, None
+        if latest is None:
+            return None
+        t, jpeg = latest
+        image = cv2.imdecode(np.frombuffer(jpeg, dtype=np.uint8), cv2.IMREAD_COLOR)
+        if image is None:
+            self._bad += 1
+            return None
+        self._index += 1
+        self._delivered += 1
+        self._last_frame = Frame(t=t, index=self._index, image=image)
+        return self._last_frame
+
+    @property
+    def ended(self) -> bool:
+        return False
+
+    @property
+    def delivered(self) -> int:
+        return self._delivered
+
+    @property
+    def dropped(self) -> int:
+        return max(0, self._grabbed - self._delivered - self._bad)
+
+    def close(self) -> None:
+        self._closed = True
+        with self._lock:
+            self._latest = None
+
+
+class NoSource(VideoSource):
+    """Nothing picked yet: Ada waits until a video or a camera is chosen on the page."""
+
+    fps = 30.0
+    frame_count = 0
+    label = "No source"
+
+    def start(self) -> None: ...
+    def restart(self) -> None: ...
+
+    def newest(self) -> Optional[Frame]:
+        return None
+
+    @property
+    def ended(self) -> bool:
+        return False
+
+    @property
+    def delivered(self) -> int:
+        return 0
+
+    @property
+    def dropped(self) -> int:
+        return 0
+
+    def close(self) -> None: ...

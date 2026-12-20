@@ -36,7 +36,7 @@ class Assistant:
     def __init__(self, clock: Clock, source: VideoSource, preprocessor: Preprocessor,
                  detector: Detector, tracker: Tracker, overlay: Overlay, view,
                  log: EventLog | FakeEventLog, jpeg_quality: int = 80, threaded_questions: bool = True,
-                 kb=None, writer=None, identifier=None) -> None:
+                 kb=None, writer=None, identifier=None, sources=None, source_name: str = "") -> None:
         self.clock = clock
         self.source = source
         self.pre = preprocessor
@@ -58,6 +58,8 @@ class Assistant:
         self._end_reported = False
         self._shown_t: float | None = None    # video time of the newest frame on screen
         self.numbers = PartNumbers()           # the number keys' numbers, drawn on the video too (K-37)
+        self.sources = sources                 # SourceMaker: what the page can switch to (K-40); None = fixed source
+        self.source_name = source_name or getattr(source, "label", "")
 
     # ---- control -------------------------------------------------------------------------
 
@@ -78,6 +80,12 @@ class Assistant:
                 self.restart()
             elif name == "clear":
                 self.clear_chat()
+            elif name == "sources":
+                self.send_sources()
+                continue
+            elif name == "source":
+                if not self.switch_source(cmd):
+                    continue
             elif name == "ask" and str(cmd.get("text", "")).strip():
                 # the time of the frame on screen, not the clock: after the video ends (or while paused) the clock
                 # runs on, and parts in the last frame would look "gone" (Bank, 2026-12-19: "last seen at 20 s")
@@ -97,6 +105,12 @@ class Assistant:
         self.questions.flush()
         self.questions.forget_names()
         self.source.restart()
+        self._forget_scene()
+        self.log.log("restart", t=0.0)
+        self.view.publish_json({"type": "reset"})
+        self._maybe_status(force=True)
+
+    def _forget_scene(self) -> None:
         if hasattr(self.tracker, "reset"):
             self.tracker.reset()
         self.memory.clear()
@@ -106,15 +120,48 @@ class Assistant:
         self._last_tracks = ()
         self._recent.clear()
         self._end_reported = False
-        self.log.log("restart", t=0.0)
+
+    def send_sources(self) -> None:
+        """Tell the page what it can switch to, and what is on now."""
+        videos = self.sources.videos() if self.sources is not None else []
+        self.view.publish_json({"type": "sources", "videos": videos, "switchable": self.sources is not None,
+                                "current": self.source_name, "kind": self.source_kind})
+
+    def switch_source(self, cmd: dict) -> bool:
+        """Change to the video or camera the page picked (K-40). Like Play again, Ada forgets the old scene: parts,
+        tags, numbers, questions and chat belong to what was on screen before."""
+        if self.sources is None:
+            return False
+        try:
+            new, name = self.sources.make(cmd)
+        except (ValueError, IOError) as e:
+            self.log.log("source_refused", cmd=cmd, why=str(e))
+            self.view.publish_json({"type": "source_error", "text": str(e)})
+            return False
+        old = self.source
+        self.questions.flush()
+        self.questions.forget_names()
+        self.source, self.source_name = new, name
+        old.close()
+        self._forget_scene()
+        self.source.start()
+        self.log.log("source", kind=cmd.get("kind"), name=name, fps=getattr(new, "fps", None))
         self.view.publish_json({"type": "reset"})
+        self.send_sources()
         self._maybe_status(force=True)
+        return True
 
     def clear_chat(self) -> None:
         """/clear: empty the chat and drop questions still waiting; the video, parts and tags carry on."""
         self.questions.flush()
         self.log.log("clear_chat", t=round(self.clock.now(), 4))
         self.view.publish_json({"type": "clear"})
+
+    @property
+    def source_kind(self) -> str:
+        """browser (the page sends pictures), camera, video, or none."""
+        return {"BrowserCamera": "browser", "LiveCamera": "camera", "VideoFile": "video"}.get(
+            type(self.source).__name__, "none")
 
     @property
     def fps(self) -> float:
@@ -186,7 +233,7 @@ class Assistant:
         self.view.publish_json({"type": "status", "t": round(self.clock.now(), 3),
                                 "paused": self.clock.paused, "fps": round(self.fps, 1),
                                 "dropped": self.source.dropped, "ended": self.source.ended,
-                                "mode": self.mode})
+                                "mode": self.mode, "source": self.source_name, "kind": self.source_kind})
         self.view.publish_json({"type": "scene", "tracks": [
             {"tag": tr.tag, "label": tr.label, "conf": tr.conf, "n": self.numbers.get().get(tr.tag)}
             for tr in self._last_tracks]})

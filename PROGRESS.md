@@ -866,6 +866,26 @@ predictions-first style from the XOR / carry-chain projects.
 - **Guess:** boxes look calm at 0.4 without visibly lagging when the camera moves. Judged by Bank's eye on a
   non-test video (the bench test clips are not used for tuning).
 
+### K-40 Pick the source on the page: test videos, the Mac's camera, the iPhone (2026-12-20, D61)
+- **Where it came from:** Bank, 2026-12-20: the iPhone did not show up (`--list-cameras` found only camera 0), and
+  "in the interface, we should be able to select: sets of test video, laptop's own camera, iphone's camera or anything
+  that can be connect to laptop".
+- **Why the browser captures the camera:** OpenCV run from Terminal warns about `AVCaptureDeviceTypeContinuityCamera`
+  and Info.plist and lists only the built in camera, so `--camera N` cannot reach the iPhone. Chrome lists Continuity
+  Camera (a report of the same iPhone camera working in Chrome on a Mac: forum.obsidian.md, "macOS Continuity Camera is
+  detected by getUserMedia but delivers zero video frames in Obsidian").
+- **Change:** a source button in the controls (key S) opens our own menu with two groups: Cameras (from the browser,
+  by name) and Test videos (files directly in `data/videos`, or folders given with `--videos`). A page camera sends
+  JPEGs (at most about 15 a second, one in flight, none while paused) over the page connection to `BrowserCamera`,
+  which keeps only the newest in memory. Picking a source forgets the old scene, like Play again. Ada only opens a
+  video that is on the list. `python -m ada.run --weights ... --rag` with no video now starts with no source and waits
+  for a pick; a video or `--camera N` still works as before. A reloaded page picks the same camera up again.
+- **Checks:** unit tests (video list, newest picture only, dropped count, pause, bad picture, refused path, switching
+  detaches the camera, scene forgotten), 201 pass. In Chrome on Linux with Chrome's fake camera: no source screen,
+  menu, camera on, reload picks it up again, switch to a test video; no script errors. Not yet tried with a real
+  iPhone.
+- **For K-39:** the two stutter runs can use the iPhone from the menu; the rule there then applies to page cameras too.
+
 ### K-39 Does the background look make the live video stutter? (written 2026-12-20, before the runs)
 - **Where it came from:** first live run (Bank, 2026-12-20): "everytime a new box appear, it lag". A laptop keyboard
   was taken for a board (tag A6, so several boards had appeared), and each new board or chip started a look with
