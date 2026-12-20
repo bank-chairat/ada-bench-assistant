@@ -70,6 +70,7 @@
   #srcmenu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 10px; border: 0; border-radius: 8px;
                     background: none; text-align: left; cursor: pointer; }
   #srcmenu button:hover, #srcmenu button:focus-visible { background: var(--soft); }
+  #srcmenu button:focus-visible { outline: none; }   /* the keyboard spot shows as the grey row, not a black ring */
   #srcmenu button .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #srcmenu button .on { font-size: 0.75rem; color: var(--muted); }
   #srcmenu button[aria-current="true"] { background: var(--soft); }
