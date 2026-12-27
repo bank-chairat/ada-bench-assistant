@@ -1,0 +1,17 @@
+{
+  "about": "Questions on the notes added in K-35 (LCD, I2C backpack, HC-SR04, DHT11, relay modules, 7805), LOCKED 2026-12-19 before any answer was seen (P-44). Never tuned on, scored once. 10 the new notes answer, 2 they do not (right means 'I'm not sure'). Same fields as rag_questions.json.",
+  "questions": [
+    {"q": "which pin of the LCD sets the contrast?", "kind": "board/module", "source": "board.md#16x2 LCD", "facts": ["V0|pin 3"]},
+    {"q": "my LCD backlight is on but there's no text", "kind": "board/module", "source": "board.md#16x2 LCD|board.md#I2C LCD backpack", "facts": ["potentiometer|contrast"]},
+    {"q": "how many wires does an I2C LCD need?", "kind": "board/module", "source": "board.md#I2C LCD backpack", "facts": ["4|four"]},
+    {"q": "what address does my I2C LCD use?", "kind": "board/module", "source": "board.md#I2C LCD backpack", "facts": ["0x27"]},
+    {"q": "how do I turn the echo time into centimetres?", "kind": "board/module", "source": "board.md#Ultrasonic sensor (HC-SR04)", "facts": ["58"]},
+    {"q": "how long should the trigger pulse on the sonar be?", "kind": "board/module", "source": "board.md#Ultrasonic sensor (HC-SR04)", "facts": ["10"]},
+    {"q": "does the DHT11 need a resistor?", "kind": "board/module", "source": "board.md#Temperature and humidity sensor (DHT11)", "facts": ["pull"]},
+    {"q": "what's the difference between NO and NC on my relay?", "kind": "board/module", "source": "board.md#Relay modules", "facts": ["open", "closed"]},
+    {"q": "which pin of a 7805 is the output?", "kind": "other", "source": "other.md#Voltage regulator (7805)", "facts": ["3"]},
+    {"q": "can I feed a 7805 from 6 V?", "kind": "other", "source": "other.md#Voltage regulator (7805)", "facts": ["7"]},
+    {"q": "what I2C address does my BMP280 use?", "kind": "board/module", "source": null, "facts": []},
+    {"q": "how do I set the current limit on an A4988 stepper driver?", "kind": "board/module", "source": null, "facts": []}
+  ]
+}

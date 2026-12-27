@@ -1,0 +1,29 @@
+%%bash
+set -e
+pip install -q ultralytics==8.4.234
+SRC=$(dirname $(dirname $(find /kaggle/input -name train_from_official.py | head -1)))
+echo "found $SRC"
+W=/kaggle/working
+R=/tmp/ada_yolo26
+rm -rf $R && cp -r $SRC $R && cd $R
+sed -i "s#__ROOT__#$R#" data.yaml
+ls train/images | wc -l
+nvidia-smi -L
+set +e
+go () {   # graphics card, model
+  for S in 0 1; do
+    CUDA_VISIBLE_DEVICES=$1 python -m tools.train_from_official runs/pretrained/$2_state.pt $2.yaml data.yaml $2_seed$S --epochs 100 --seed $S --device 0 > $W/$2_seed$S.log 2>&1
+    echo "$2 seed $S exit $?"
+    cp runs/$2_seed$S/state_last.pt $W/$2_seed${S}_state.pt
+    cp runs/$2_seed$S/results.csv $W/$2_seed${S}_results.csv
+  done
+}
+G=$(nvidia-smi -L | wc -l)
+if [ "$G" -ge 2 ]; then
+  go 0 yolo26s & go 1 yolo11s & wait
+else
+  go 0 yolo26s; go 0 yolo11s
+fi
+cd $W && zip -q ada_yolo26_results.zip *_state.pt *_results.csv *.log
+ls -lh $W
+echo ALL DONE

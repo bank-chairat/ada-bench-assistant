@@ -1,0 +1,1125 @@
+00000,tight,breadboard
+00001,tight,breadboard
+00002,tight,LED
+00003,tight,LED
+00004,tight,push button or switch
+00005,tight,resistor
+00006,tight,resistor
+00007,tight,resistor
+00008,tight,circuit board or module
+00009,tight,circuit board or module
+00010,tight,resistor
+00011,tight,resistor
+00012,tight,resistor
+00013,tight,LED
+00014,tight,LED
+00015,tight,push button or switch
+00016,tight,potentiometer or trimmer
+00017,tight,breadboard
+00018,tight,circuit board or module
+00019,tight,LED
+00020,tight,LED
+00021,tight,resistor
+00022,tight,resistor
+00023,tight,resistor
+00024,tight,push button or switch
+00025,tight,breadboard
+00026,tight,circuit board or module
+00027,tight,breadboard
+00028,tight,circuit board or module
+00029,tight,chip
+00030,tight,potentiometer or trimmer
+00031,tight,capacitor
+00032,tight,LED
+00033,tight,potentiometer or trimmer
+00034,tight,potentiometer or trimmer
+00035,tight,push button or switch
+00036,tight,resistor
+00037,tight,circuit board or module
+00038,tight,circuit board or module
+00039,tight,circuit board or module
+00040,tight,push button or switch
+00041,tight,circuit board or module
+00042,tight,resistor
+00043,tight,circuit board or module
+00044,tight,potentiometer or trimmer
+00045,tight,chip
+00046,tight,potentiometer or trimmer
+00047,tight,potentiometer or trimmer
+00048,tight,potentiometer or trimmer
+00049,tight,resistor
+00050,tight,resistor
+00051,tight,resistor
+00052,tight,resistor
+00053,tight,resistor
+00054,tight,resistor
+00055,tight,resistor
+00056,tight,potentiometer or trimmer
+00057,tight,potentiometer or trimmer
+00058,tight,potentiometer or trimmer
+00059,tight,circuit board or module
+00060,tight,circuit board or module
+00061,tight,circuit board or module
+00062,tight,push button or switch
+00063,tight,potentiometer or trimmer
+00064,tight,push button or switch
+00065,tight,circuit board or module
+00066,tight,battery
+00067,tight,battery
+00068,tight,circuit board or module
+00069,tight,LED
+00070,tight,breadboard
+00071,tight,LED
+00072,tight,LED
+00073,tight,circuit board or module
+00074,tight,circuit board or module
+00075,tight,circuit board or module
+00076,tight,potentiometer or trimmer
+00077,tight,breadboard
+00078,tight,circuit board or module
+00079,tight,circuit board or module
+00080,tight,breadboard
+00081,tight,circuit board or module
+00082,tight,LED
+00083,tight,potentiometer or trimmer
+00084,tight,potentiometer or trimmer
+00085,tight,LED
+00086,tight,potentiometer or trimmer
+00087,tight,potentiometer or trimmer
+00088,tight,LED
+00089,tight,potentiometer or trimmer
+00090,tight,potentiometer or trimmer
+00091,tight,potentiometer or trimmer
+00092,tight,potentiometer or trimmer
+00093,tight,potentiometer or trimmer
+00094,tight,LED
+00095,tight,resistor
+00096,tight,potentiometer or trimmer
+00097,tight,LED
+00098,tight,resistor
+00099,tight,potentiometer or trimmer
+00100,tight,LED
+00101,tight,potentiometer or trimmer
+00102,tight,potentiometer or trimmer
+00103,tight,potentiometer or trimmer
+00104,tight,resistor
+00105,tight,potentiometer or trimmer
+00106,tight,potentiometer or trimmer
+00107,tight,resistor
+00108,tight,potentiometer or trimmer
+00109,tight,potentiometer or trimmer
+00110,tight,resistor
+00111,tight,potentiometer or trimmer
+00112,tight,breadboard
+00113,tight,resistor
+00114,tight,resistor
+00115,tight,potentiometer or trimmer
+00116,tight,resistor
+00117,tight,breadboard
+00118,tight,push button or switch
+00119,tight,resistor
+00120,tight,breadboard
+00121,tight,potentiometer or trimmer
+00122,tight,potentiometer or trimmer
+00123,tight,transistor or voltage regulator
+00124,tight,transistor or voltage regulator
+00125,tight,transistor or voltage regulator
+00126,tight,potentiometer or trimmer
+00127,tight,capacitor
+00128,tight,potentiometer or trimmer
+00129,tight,potentiometer or trimmer
+00130,tight,battery
+00131,tight,potentiometer or trimmer
+00132,tight,resistor
+00133,tight,resistor
+00134,tight,potentiometer or trimmer
+00135,tight,circuit board or module
+00136,tight,breadboard
+00137,tight,potentiometer or trimmer
+00138,tight,potentiometer or trimmer
+00139,tight,potentiometer or trimmer
+00140,tight,potentiometer or trimmer
+00141,tight,resistor
+00142,tight,resistor
+00143,tight,resistor
+00144,tight,resistor
+00145,tight,circuit board or module
+00146,tight,circuit board or module
+00147,tight,circuit board or module
+00148,tight,chip
+00149,tight,breadboard
+00150,tight,potentiometer or trimmer
+00151,tight,resistor
+00152,tight,breadboard
+00153,tight,chip
+00154,tight,potentiometer or trimmer
+00155,tight,potentiometer or trimmer
+00156,tight,resistor
+00157,tight,resistor
+00158,tight,potentiometer or trimmer
+00159,tight,potentiometer or trimmer
+00160,tight,LED
+00161,tight,capacitor
+00162,tight,LED
+00163,tight,transistor or voltage regulator
+00164,tight,resistor
+00165,tight,resistor
+00166,tight,resistor
+00167,tight,transistor or voltage regulator
+00168,tight,circuit board or module
+00169,tight,circuit board or module
+00170,tight,potentiometer or trimmer
+00171,tight,resistor
+00172,tight,breadboard
+00173,tight,circuit board or module
+00174,tight,resistor
+00175,tight,circuit board or module
+00176,tight,breadboard
+00177,tight,breadboard
+00178,tight,resistor
+00179,tight,resistor
+00180,tight,resistor
+00181,tight,resistor
+00182,tight,resistor
+00183,tight,chip
+00184,tight,chip
+00185,tight,chip
+00186,tight,chip
+00000,context,breadboard
+00001,context,breadboard
+00002,context,LED
+00003,context,LED
+00004,context,push button or switch
+00005,context,resistor
+00006,context,resistor
+00007,context,resistor
+00008,context,circuit board or module
+00009,context,breadboard
+00010,context,resistor
+00011,context,resistor
+00012,context,resistor
+00013,context,LED
+00014,context,potentiometer or trimmer
+00015,context,push button or switch
+00016,context,potentiometer or trimmer
+00017,context,breadboard
+00018,context,circuit board or module
+00019,context,diode
+00020,context,LED
+00021,context,resistor
+00022,context,resistor
+00023,context,resistor
+00024,context,push button or switch
+00025,context,breadboard
+00026,context,circuit board or module
+00027,context,breadboard
+00028,context,circuit board or module
+00029,context,chip
+00030,context,potentiometer or trimmer
+00031,context,capacitor
+00032,context,LED
+00033,context,potentiometer or trimmer
+00034,context,potentiometer or trimmer
+00035,context,push button or switch
+00036,context,resistor
+00037,context,circuit board or module
+00038,context,circuit board or module
+00039,context,circuit board or module
+00040,context,push button or switch
+00041,context,potentiometer or trimmer
+00042,context,resistor
+00043,context,circuit board or module
+00044,context,potentiometer or trimmer
+00045,context,chip
+00046,context,potentiometer or trimmer
+00047,context,potentiometer or trimmer
+00048,context,potentiometer or trimmer
+00049,context,resistor
+00050,context,resistor
+00051,context,resistor
+00052,context,resistor
+00053,context,resistor
+00054,context,resistor
+00055,context,resistor
+00056,context,potentiometer or trimmer
+00057,context,resistor
+00058,context,resistor
+00059,context,circuit board or module
+00060,context,circuit board or module
+00061,context,circuit board or module
+00062,context,push button or switch
+00063,context,potentiometer or trimmer
+00064,context,push button or switch
+00065,context,push button or switch
+00066,context,battery
+00067,context,battery
+00068,context,circuit board or module
+00069,context,circuit board or module
+00070,context,breadboard
+00071,context,LED
+00072,context,LED
+00073,context,circuit board or module
+00074,context,circuit board or module
+00075,context,circuit board or module
+00076,context,potentiometer or trimmer
+00077,context,breadboard
+00078,context,circuit board or module
+00079,context,circuit board or module
+00080,context,breadboard
+00081,context,circuit board or module
+00082,context,LED
+00083,context,potentiometer or trimmer
+00084,context,potentiometer or trimmer
+00085,context,LED
+00086,context,breadboard
+00087,context,potentiometer or trimmer
+00088,context,LED
+00089,context,potentiometer or trimmer
+00090,context,potentiometer or trimmer
+00091,context,LED
+00092,context,potentiometer or trimmer
+00093,context,potentiometer or trimmer
+00094,context,LED
+00095,context,breadboard
+00096,context,potentiometer or trimmer
+00097,context,LED
+00098,context,resistor
+00099,context,potentiometer or trimmer
+00100,context,LED
+00101,context,potentiometer or trimmer
+00102,context,potentiometer or trimmer
+00103,context,LED
+00104,context,resistor
+00105,context,potentiometer or trimmer
+00106,context,potentiometer or trimmer
+00107,context,resistor
+00108,context,potentiometer or trimmer
+00109,context,LED
+00110,context,resistor
+00111,context,potentiometer or trimmer
+00112,context,breadboard
+00113,context,resistor
+00114,context,resistor
+00115,context,potentiometer or trimmer
+00116,context,resistor
+00117,context,breadboard
+00118,context,capacitor
+00119,context,resistor
+00120,context,breadboard
+00121,context,push button or switch
+00122,context,potentiometer or trimmer
+00123,context,transistor or voltage regulator
+00124,context,transistor or voltage regulator
+00125,context,capacitor
+00126,context,potentiometer or trimmer
+00127,context,capacitor
+00128,context,potentiometer or trimmer
+00129,context,LED
+00130,context,capacitor
+00131,context,potentiometer or trimmer
+00132,context,resistor
+00133,context,resistor
+00134,context,potentiometer or trimmer
+00135,context,circuit board or module
+00136,context,breadboard
+00137,context,capacitor
+00138,context,potentiometer or trimmer
+00139,context,potentiometer or trimmer
+00140,context,potentiometer or trimmer
+00141,context,resistor
+00142,context,resistor
+00143,context,resistor
+00144,context,resistor
+00145,context,circuit board or module
+00146,context,circuit board or module
+00147,context,circuit board or module
+00148,context,chip
+00149,context,breadboard
+00150,context,potentiometer or trimmer
+00151,context,resistor
+00152,context,breadboard
+00153,context,chip
+00154,context,potentiometer or trimmer
+00155,context,potentiometer or trimmer
+00156,context,resistor
+00157,context,resistor
+00158,context,resistor
+00159,context,potentiometer or trimmer
+00160,context,LED
+00161,context,capacitor
+00162,context,LED
+00163,context,transistor or voltage regulator
+00164,context,resistor
+00165,context,resistor
+00166,context,resistor
+00167,context,breadboard
+00168,context,circuit board or module
+00169,context,circuit board or module
+00170,context,potentiometer or trimmer
+00171,context,resistor
+00172,context,breadboard
+00173,context,circuit board or module
+00174,context,resistor
+00175,context,circuit board or module
+00176,context,breadboard
+00177,context,breadboard
+00178,context,resistor
+00179,context,resistor
+00180,context,resistor
+00181,context,potentiometer or trimmer
+00182,context,resistor
+00183,context,chip
+00184,context,chip
+00185,context,chip
+00186,context,chip
+00187,context,breadboard
+00188,context,LED
+00189,context,LED
+00190,context,potentiometer or trimmer
+00191,context,potentiometer or trimmer
+00192,context,potentiometer or trimmer
+00193,context,capacitor
+00194,context,LED
+00195,context,capacitor
+00196,context,breadboard
+00197,context,LED
+00198,context,potentiometer or trimmer
+00199,context,potentiometer or trimmer
+00200,context,potentiometer or trimmer
+00201,context,potentiometer or trimmer
+00202,context,resistor
+00203,context,LED
+00204,context,potentiometer or trimmer
+00205,context,breadboard
+00206,context,LED
+00207,context,potentiometer or trimmer
+00208,context,potentiometer or trimmer
+00209,context,potentiometer or trimmer
+00210,context,potentiometer or trimmer
+00211,context,resistor
+00212,context,transistor or voltage regulator
+00213,context,capacitor
+00214,context,breadboard
+00215,context,LED
+00216,context,potentiometer or trimmer
+00217,context,potentiometer or trimmer
+00218,context,potentiometer or trimmer
+00219,context,potentiometer or trimmer
+00220,context,capacitor
+00221,context,LED
+00222,context,potentiometer or trimmer
+00223,context,breadboard
+00224,context,LED
+00225,context,LED
+00226,context,potentiometer or trimmer
+00227,context,potentiometer or trimmer
+00228,context,potentiometer or trimmer
+00229,context,diode
+00230,context,LED
+00231,context,potentiometer or trimmer
+00232,context,breadboard
+00233,context,chip
+00234,context,LED
+00235,context,potentiometer or trimmer
+00236,context,potentiometer or trimmer
+00237,context,potentiometer or trimmer
+00238,context,LED
+00239,context,transistor or voltage regulator
+00240,context,capacitor
+00241,context,breadboard
+00242,context,chip
+00243,context,LED
+00244,context,potentiometer or trimmer
+00245,context,potentiometer or trimmer
+00246,context,potentiometer or trimmer
+00247,context,potentiometer or trimmer
+00248,context,transistor or voltage regulator
+00249,context,capacitor
+00250,context,breadboard
+00251,context,chip
+00252,context,LED
+00253,context,potentiometer or trimmer
+00254,context,potentiometer or trimmer
+00255,context,potentiometer or trimmer
+00256,context,LED
+00257,context,transistor or voltage regulator
+00258,context,potentiometer or trimmer
+00259,context,circuit board or module
+00260,context,chip
+00261,context,capacitor
+00262,context,capacitor
+00263,context,potentiometer or trimmer
+00264,context,circuit board or module
+00265,context,chip
+00266,context,capacitor
+00267,context,potentiometer or trimmer
+00268,context,capacitor
+00269,context,circuit board or module
+00270,context,chip
+00271,context,potentiometer or trimmer
+00272,context,potentiometer or trimmer
+00273,context,potentiometer or trimmer
+00274,context,circuit board or module
+00275,context,chip
+00276,context,capacitor
+00277,context,capacitor
+00278,context,potentiometer or trimmer
+00279,context,circuit board or module
+00280,context,chip
+00281,context,potentiometer or trimmer
+00282,context,potentiometer or trimmer
+00283,context,potentiometer or trimmer
+00284,context,circuit board or module
+00285,context,chip
+00286,context,capacitor
+00287,context,capacitor
+00288,context,potentiometer or trimmer
+00289,context,circuit board or module
+00290,context,chip
+00291,context,capacitor
+00292,context,capacitor
+00293,context,potentiometer or trimmer
+00294,context,circuit board or module
+00295,context,chip
+00296,context,potentiometer or trimmer
+00297,context,potentiometer or trimmer
+00298,context,potentiometer or trimmer
+00299,context,circuit board or module
+00300,context,circuit board or module
+00301,context,circuit board or module
+00302,context,circuit board or module
+00303,context,circuit board or module
+00304,context,circuit board or module
+00305,context,circuit board or module
+00306,context,circuit board or module
+00307,context,circuit board or module
+00308,context,circuit board or module
+00309,context,circuit board or module
+00310,context,potentiometer or trimmer
+00311,context,circuit board or module
+00312,context,potentiometer or trimmer
+00313,context,circuit board or module
+00314,context,circuit board or module
+00315,context,circuit board or module
+00316,context,circuit board or module
+00317,context,potentiometer or trimmer
+00318,context,potentiometer or trimmer
+00319,context,potentiometer or trimmer
+00320,context,potentiometer or trimmer
+00321,context,potentiometer or trimmer
+00322,context,potentiometer or trimmer
+00323,context,chip
+00324,context,chip
+00325,context,circuit board or module
+00326,context,circuit board or module
+00327,context,push button or switch
+00328,context,potentiometer or trimmer
+00329,context,potentiometer or trimmer
+00330,context,chip
+00331,context,chip
+00332,context,chip
+00333,context,circuit board or module
+00334,context,circuit board or module
+00335,context,potentiometer or trimmer
+00336,context,potentiometer or trimmer
+00337,context,potentiometer or trimmer
+00338,context,potentiometer or trimmer
+00339,context,LED
+00340,context,potentiometer or trimmer
+00341,context,chip
+00342,context,chip
+00343,context,circuit board or module
+00344,context,circuit board or module
+00345,context,potentiometer or trimmer
+00346,context,potentiometer or trimmer
+00347,context,potentiometer or trimmer
+00348,context,potentiometer or trimmer
+00349,context,potentiometer or trimmer
+00350,context,potentiometer or trimmer
+00351,context,chip
+00352,context,chip
+00353,context,circuit board or module
+00354,context,circuit board or module
+00355,context,potentiometer or trimmer
+00356,context,LED
+00357,context,potentiometer or trimmer
+00358,context,potentiometer or trimmer
+00359,context,potentiometer or trimmer
+00360,context,capacitor
+00361,context,chip
+00362,context,chip
+00363,context,circuit board or module
+00364,context,circuit board or module
+00365,context,potentiometer or trimmer
+00366,context,potentiometer or trimmer
+00367,context,potentiometer or trimmer
+00368,context,push button or switch
+00369,context,potentiometer or trimmer
+00370,context,potentiometer or trimmer
+00371,context,chip
+00372,context,chip
+00373,context,circuit board or module
+00374,context,circuit board or module
+00375,context,potentiometer or trimmer
+00376,context,potentiometer or trimmer
+00377,context,potentiometer or trimmer
+00378,context,push button or switch
+00379,context,potentiometer or trimmer
+00380,context,LED
+00381,context,chip
+00382,context,chip
+00383,context,circuit board or module
+00384,context,circuit board or module
+00385,context,potentiometer or trimmer
+00386,context,LED
+00387,context,LED
+00388,context,LED
+00389,context,LED
+00390,context,LED
+00391,context,LED
+00392,context,chip
+00393,context,chip
+00394,context,circuit board or module
+00395,context,battery
+00396,context,circuit board or module
+00397,context,battery
+00398,context,circuit board or module
+00399,context,circuit board or module
+00400,context,circuit board or module
+00401,context,circuit board or module
+00402,context,circuit board or module
+00403,context,circuit board or module
+00404,context,resistor
+00405,context,capacitor
+00406,context,potentiometer or trimmer
+00407,context,circuit board or module
+00408,context,circuit board or module
+00409,context,potentiometer or trimmer
+00410,context,resistor
+00411,context,potentiometer or trimmer
+00412,context,circuit board or module
+00413,context,circuit board or module
+00414,context,potentiometer or trimmer
+00415,context,resistor
+00416,context,potentiometer or trimmer
+00417,context,circuit board or module
+00418,context,circuit board or module
+00419,context,chip
+00420,context,resistor
+00421,context,potentiometer or trimmer
+00422,context,circuit board or module
+00423,context,circuit board or module
+00424,context,potentiometer or trimmer
+00425,context,resistor
+00426,context,potentiometer or trimmer
+00427,context,circuit board or module
+00428,context,circuit board or module
+00429,context,potentiometer or trimmer
+00430,context,resistor
+00431,context,resistor
+00432,context,potentiometer or trimmer
+00433,context,circuit board or module
+00434,context,circuit board or module
+00435,context,potentiometer or trimmer
+00436,context,resistor
+00437,context,potentiometer or trimmer
+00438,context,circuit board or module
+00439,context,circuit board or module
+00440,context,potentiometer or trimmer
+00441,context,resistor
+00442,context,capacitor
+00443,context,potentiometer or trimmer
+00444,context,circuit board or module
+00445,context,transistor or voltage regulator
+00446,context,potentiometer or trimmer
+00447,context,breadboard
+00448,context,breadboard
+00449,context,circuit board or module
+00450,context,chip
+00451,context,potentiometer or trimmer
+00452,context,LED
+00453,context,chip
+00454,context,chip
+00455,context,potentiometer or trimmer
+00456,context,LED
+00457,context,potentiometer or trimmer
+00458,context,resistor
+00459,context,potentiometer or trimmer
+00460,context,potentiometer or trimmer
+00461,context,resistor
+00462,context,breadboard
+00463,context,circuit board or module
+00464,context,chip
+00465,context,potentiometer or trimmer
+00466,context,circuit board or module
+00467,context,potentiometer or trimmer
+00468,context,chip
+00469,context,chip
+00470,context,chip
+00471,context,circuit board or module
+00472,context,chip
+00473,context,circuit board or module
+00474,context,chip
+00475,context,push button or switch
+00476,context,LED
+00477,context,chip
+00478,context,potentiometer or trimmer
+00479,context,resistor
+00480,context,potentiometer or trimmer
+00481,context,potentiometer or trimmer
+00482,context,resistor
+00483,context,resistor
+00484,context,potentiometer or trimmer
+00485,context,resistor
+00486,context,potentiometer or trimmer
+00487,context,potentiometer or trimmer
+00488,context,potentiometer or trimmer
+00489,context,potentiometer or trimmer
+00490,context,resistor
+00491,context,circuit board or module
+00492,context,LED
+00493,context,chip
+00494,context,chip
+00495,context,chip
+00496,context,circuit board or module
+00497,context,chip
+00498,context,circuit board or module
+00499,context,chip
+00500,context,push button or switch
+00501,context,LED
+00502,context,chip
+00503,context,resistor
+00504,context,resistor
+00505,context,resistor
+00506,context,potentiometer or trimmer
+00507,context,resistor
+00508,context,potentiometer or trimmer
+00509,context,resistor
+00510,context,potentiometer or trimmer
+00511,context,potentiometer or trimmer
+00512,context,potentiometer or trimmer
+00513,context,resistor
+00514,context,potentiometer or trimmer
+00515,context,potentiometer or trimmer
+00516,context,potentiometer or trimmer
+00517,context,breadboard
+00518,context,chip
+00519,context,capacitor
+00520,context,potentiometer or trimmer
+00521,context,capacitor
+00522,context,chip
+00523,context,potentiometer or trimmer
+00524,context,breadboard
+00525,context,chip
+00526,context,capacitor
+00527,context,potentiometer or trimmer
+00528,context,potentiometer or trimmer
+00529,context,breadboard
+00530,context,potentiometer or trimmer
+00531,context,capacitor
+00532,context,chip
+00533,context,potentiometer or trimmer
+00534,context,potentiometer or trimmer
+00535,context,chip
+00536,context,chip
+00537,context,potentiometer or trimmer
+00538,context,potentiometer or trimmer
+00539,context,potentiometer or trimmer
+00540,context,breadboard
+00541,context,capacitor
+00542,context,chip
+00543,context,potentiometer or trimmer
+00544,context,chip
+00545,context,potentiometer or trimmer
+00546,context,potentiometer or trimmer
+00547,context,chip
+00548,context,not a part
+00549,context,breadboard
+00550,context,potentiometer or trimmer
+00551,context,chip
+00552,context,capacitor
+00553,context,potentiometer or trimmer
+00554,context,chip
+00555,context,not a part
+00556,context,breadboard
+00557,context,LED
+00558,context,chip
+00559,context,capacitor
+00560,context,chip
+00561,context,chip
+00562,context,potentiometer or trimmer
+00563,context,potentiometer or trimmer
+00564,context,breadboard
+00565,context,LED
+00566,context,capacitor
+00567,context,chip
+00568,context,potentiometer or trimmer
+00569,context,chip
+00570,context,chip
+00571,context,breadboard
+00572,context,LED
+00573,context,capacitor
+00574,context,chip
+00575,context,potentiometer or trimmer
+00576,context,chip
+00577,context,chip
+00578,context,potentiometer or trimmer
+00579,context,circuit board or module
+00580,context,capacitor
+00581,context,capacitor
+00582,context,chip
+00583,context,potentiometer or trimmer
+00584,context,buzzer
+00585,context,inductor or coil
+00586,context,chip
+00587,context,circuit board or module
+00588,context,potentiometer or trimmer
+00589,context,capacitor
+00590,context,capacitor
+00591,context,chip
+00592,context,chip
+00593,context,chip
+00594,context,buzzer
+00595,context,LED
+00596,context,circuit board or module
+00597,context,capacitor
+00598,context,capacitor
+00599,context,chip
+00600,context,potentiometer or trimmer
+00601,context,chip
+00602,context,chip
+00603,context,buzzer
+00604,context,LED
+00605,context,circuit board or module
+00606,context,capacitor
+00607,context,capacitor
+00608,context,potentiometer or trimmer
+00609,context,chip
+00610,context,push button or switch
+00611,context,buzzer
+00612,context,LED
+00613,context,circuit board or module
+00614,context,buzzer
+00615,context,LED
+00616,context,potentiometer or trimmer
+00617,context,potentiometer or trimmer
+00618,context,LED
+00619,context,potentiometer or trimmer
+00620,context,potentiometer or trimmer
+00621,context,circuit board or module
+00622,context,capacitor
+00623,context,capacitor
+00624,context,chip
+00625,context,potentiometer or trimmer
+00626,context,LED
+00627,context,chip
+00628,context,buzzer
+00629,context,chip
+00630,context,circuit board or module
+00631,context,capacitor
+00632,context,capacitor
+00633,context,chip
+00634,context,capacitor
+00635,context,capacitor
+00636,context,buzzer
+00637,context,potentiometer or trimmer
+00638,context,LED
+00639,context,circuit board or module
+00640,context,potentiometer or trimmer
+00641,context,potentiometer or trimmer
+00642,context,chip
+00643,context,buzzer
+00644,context,potentiometer or trimmer
+00645,context,capacitor
+00646,context,LED
+00647,context,chip
+00648,context,potentiometer or trimmer
+00649,context,circuit board or module
+00650,context,motor or servo
+00651,context,potentiometer or trimmer
+00652,context,potentiometer or trimmer
+00653,context,LED
+00654,context,resistor
+00655,context,potentiometer or trimmer
+00656,context,circuit board or module
+00657,context,potentiometer or trimmer
+00658,context,motor or servo
+00659,context,circuit board or module
+00660,context,LED
+00661,context,potentiometer or trimmer
+00662,context,potentiometer or trimmer
+00663,context,circuit board or module
+00664,context,potentiometer or trimmer
+00665,context,potentiometer or trimmer
+00666,context,circuit board or module
+00667,context,circuit board or module
+00668,context,potentiometer or trimmer
+00669,context,motor or servo
+00670,context,LED
+00671,context,circuit board or module
+00672,context,potentiometer or trimmer
+00673,context,potentiometer or trimmer
+00674,context,potentiometer or trimmer
+00675,context,not a part
+00676,context,circuit board or module
+00677,context,potentiometer or trimmer
+00678,context,motor or servo
+00679,context,potentiometer or trimmer
+00680,context,LED
+00681,context,potentiometer or trimmer
+00682,context,circuit board or module
+00683,context,circuit board or module
+00684,context,potentiometer or trimmer
+00685,context,resistor
+00686,context,potentiometer or trimmer
+00687,context,circuit board or module
+00688,context,potentiometer or trimmer
+00689,context,motor or servo
+00690,context,circuit board or module
+00691,context,battery
+00692,context,circuit board or module
+00693,context,circuit board or module
+00694,context,resistor
+00695,context,not a part
+00696,context,transistor or voltage regulator
+00697,context,circuit board or module
+00698,context,potentiometer or trimmer
+00699,context,motor or servo
+00700,context,LED
+00701,context,chip
+00702,context,resistor
+00703,context,potentiometer or trimmer
+00704,context,circuit board or module
+00705,context,circuit board or module
+00706,context,potentiometer or trimmer
+00707,context,battery
+00708,context,motor or servo
+00709,context,resistor
+00710,context,potentiometer or trimmer
+00711,context,chip
+00712,context,not a part
+00713,context,circuit board or module
+00714,context,motor or servo
+00715,context,circuit board or module
+00716,context,potentiometer or trimmer
+00717,context,potentiometer or trimmer
+00718,context,potentiometer or trimmer
+00719,context,resistor
+00720,context,potentiometer or trimmer
+00721,context,potentiometer or trimmer
+00722,context,battery
+00723,context,potentiometer or trimmer
+00724,context,chip
+00725,context,circuit board or module
+00726,context,not a part
+00727,context,chip
+00728,context,chip
+00729,context,circuit board or module
+00730,context,chip
+00731,context,chip
+00732,context,circuit board or module
+00733,context,LED
+00734,context,chip
+00735,context,chip
+00736,context,circuit board or module
+00737,context,potentiometer or trimmer
+00738,context,chip
+00739,context,LED
+00740,context,potentiometer or trimmer
+00741,context,chip
+00742,context,circuit board or module
+00743,context,capacitor
+00744,context,chip
+00745,context,chip
+00746,context,capacitor
+00747,context,circuit board or module
+00748,context,chip
+00749,context,circuit board or module
+00750,context,chip
+00751,context,circuit board or module
+00752,context,potentiometer or trimmer
+00753,context,LED
+00754,context,chip
+00755,context,LED
+00756,context,circuit board or module
+00757,context,chip
+00758,context,LED
+00759,context,LED
+00760,context,potentiometer or trimmer
+00761,context,potentiometer or trimmer
+00762,context,LED
+00763,context,potentiometer or trimmer
+00764,context,potentiometer or trimmer
+00765,context,circuit board or module
+00766,context,potentiometer or trimmer
+00767,context,potentiometer or trimmer
+00768,context,potentiometer or trimmer
+00769,context,battery
+00770,context,potentiometer or trimmer
+00771,context,potentiometer or trimmer
+00772,context,potentiometer or trimmer
+00773,context,potentiometer or trimmer
+00774,context,LED
+00775,context,potentiometer or trimmer
+00776,context,battery
+00777,context,potentiometer or trimmer
+00778,context,LED
+00779,context,circuit board or module
+00780,context,inductor or coil
+00781,context,circuit board or module
+00782,context,circuit board or module
+00783,context,circuit board or module
+00784,context,potentiometer or trimmer
+00785,context,circuit board or module
+00786,context,potentiometer or trimmer
+00787,context,circuit board or module
+00788,context,circuit board or module
+00789,context,circuit board or module
+00790,context,potentiometer or trimmer
+00791,context,circuit board or module
+00792,context,potentiometer or trimmer
+00793,context,circuit board or module
+00794,context,circuit board or module
+00795,context,potentiometer or trimmer
+00796,context,circuit board or module
+00797,context,potentiometer or trimmer
+00798,context,capacitor
+00799,context,potentiometer or trimmer
+00800,context,potentiometer or trimmer
+00801,context,circuit board or module
+00802,context,transistor or voltage regulator
+00803,context,diode
+00804,context,potentiometer or trimmer
+00805,context,potentiometer or trimmer
+00806,context,LED
+00807,context,potentiometer or trimmer
+00808,context,potentiometer or trimmer
+00809,context,LED
+00810,context,resistor
+00811,context,LED
+00812,context,potentiometer or trimmer
+00813,context,capacitor
+00814,context,circuit board or module
+00815,context,transistor or voltage regulator
+00816,context,circuit board or module
+00817,context,potentiometer or trimmer
+00818,context,LED
+00819,context,potentiometer or trimmer
+00820,context,resistor
+00821,context,resistor
+00822,context,capacitor
+00823,context,LED
+00824,context,LED
+00825,context,LED
+00826,context,potentiometer or trimmer
+00827,context,transistor or voltage regulator
+00828,context,potentiometer or trimmer
+00829,context,resistor
+00830,context,potentiometer or trimmer
+00831,context,potentiometer or trimmer
+00832,context,resistor
+00833,context,capacitor
+00834,context,LED
+00835,context,LED
+00836,context,LED
+00837,context,LED
+00838,context,transistor or voltage regulator
+00839,context,resistor
+00840,context,potentiometer or trimmer
+00841,context,LED
+00842,context,LED
+00843,context,potentiometer or trimmer
+00844,context,potentiometer or trimmer
+00845,context,transistor or voltage regulator
+00846,context,resistor
+00847,context,potentiometer or trimmer
+00848,context,potentiometer or trimmer
+00849,context,circuit board or module
+00850,context,transistor or voltage regulator
+00851,context,potentiometer or trimmer
+00852,context,circuit board or module
+00853,context,resistor
+00854,context,capacitor
+00855,context,potentiometer or trimmer
+00856,context,LED
+00857,context,resistor
+00858,context,potentiometer or trimmer
+00859,context,circuit board or module
+00860,context,potentiometer or trimmer
+00861,context,LED
+00862,context,potentiometer or trimmer
+00863,context,LED
+00864,context,resistor
+00865,context,potentiometer or trimmer
+00866,context,LED
+00867,context,resistor
+00868,context,transistor or voltage regulator
+00869,context,potentiometer or trimmer
+00870,context,resistor
+00871,context,resistor
+00872,context,potentiometer or trimmer
+00873,context,LED
+00874,context,circuit board or module
+00875,context,resistor
+00876,context,transistor or voltage regulator
+00877,context,potentiometer or trimmer
+00878,context,circuit board or module
+00879,context,LED
+00880,context,potentiometer or trimmer
+00881,context,resistor
+00882,context,potentiometer or trimmer
+00883,context,LED
+00884,context,LED
+00885,context,circuit board or module
+00886,context,resistor
+00887,context,circuit board or module
+00888,context,LED
+00889,context,chip
+00890,context,chip
+00891,context,circuit board or module
+00892,context,resistor
+00893,context,chip
+00894,context,circuit board or module
+00895,context,LED
+00896,context,circuit board or module
+00897,context,resistor
+00898,context,LED
+00899,context,breadboard
+00900,context,potentiometer or trimmer
+00901,context,potentiometer or trimmer
+00902,context,circuit board or module
+00903,context,breadboard
+00904,context,potentiometer or trimmer
+00905,context,circuit board or module
+00906,context,circuit board or module
+00907,context,circuit board or module
+00908,context,potentiometer or trimmer
+00909,context,chip
+00910,context,potentiometer or trimmer
+00911,context,potentiometer or trimmer
+00912,context,circuit board or module
+00913,context,chip
+00914,context,circuit board or module
+00915,context,chip
+00916,context,potentiometer or trimmer
+00917,context,circuit board or module
+00918,context,chip
+00919,context,chip
+00920,context,push button or switch
+00921,context,potentiometer or trimmer
+00922,context,potentiometer or trimmer
+00923,context,chip
+00924,context,potentiometer or trimmer
+00925,context,potentiometer or trimmer
+00926,context,chip
+00927,context,chip
+00928,context,circuit board or module
+00929,context,chip
+00930,context,chip
+00931,context,circuit board or module
+00932,context,transistor or voltage regulator
+00933,context,chip
+00934,context,circuit board or module
+00935,context,chip
+00936,context,potentiometer or trimmer
+00937,context,push button or switch

@@ -1,0 +1,239 @@
+# c2fixes_01: round 2 Commons (P-37), fast review 2026-12-18 late. Claude kept only pictures whose parts could all be
+# boxed from the review sheets; every picture with small parts that could not all be boxed is dropped (a missing box
+# teaches the model to skip that part). Boxes are fractions read from 520 px tiles, so a few % off. Bank: quick glance.
+c0001.jpg clear
+c0001.jpg addf breadboard 0.0 0.08 1.0 1.0
+c0001.jpg addf capacitor 0.63 0.0 0.69 0.18
+c0001.jpg addf resistor 0.54 0.20 0.65 0.28
+c0001.jpg addf chip 0.61 0.30 0.71 0.45
+c0001.jpg addf capacitor 0.56 0.30 0.59 0.43
+c0001.jpg addf capacitor 0.57 0.44 0.61 0.52
+c0001.jpg addf capacitor 0.67 0.50 0.71 0.60
+c0004.jpg clear
+c0004.jpg addf breadboard 0.15 0.08 0.75 0.66
+c0004.jpg addf resistor 0.15 0.05 0.22 0.15
+c0004.jpg addf resistor 0.15 0.32 0.22 0.44
+c0008.jpg clear
+c0008.jpg addf breadboard 0.02 0.15 0.99 0.82
+c0008.jpg addf chip 0.63 0.28 0.72 0.37
+c0008.jpg addf resistor 0.37 0.05 0.40 0.21
+c0008.jpg addf resistor 0.57 0.14 0.61 0.23
+c0008.jpg addf resistor 0.72 0.14 0.76 0.23
+c0008.jpg addf resistor 0.87 0.35 0.94 0.40
+c0009.jpg clear
+c0009.jpg addf board/module 0.32 0.09 0.58 0.47
+c0009.jpg addf breadboard 0.07 0.44 0.48 0.63
+c0009.jpg addf board/module 0.52 0.48 0.88 0.67
+c0009.jpg addf potentiometer 0.40 0.09 0.44 0.18
+c0013.jpg clear
+c0013.jpg addf breadboard 0.0 0.0 1.0 1.0
+c0013.jpg addf board/module 0.26 0.38 1.0 0.78
+c0022.jpg clear
+c0022.jpg addf breadboard 0.0 0.0 1.0 1.0
+c0022.jpg addf board/module 0.10 0.38 0.87 0.67
+c0023.jpg clear
+c0023.jpg addf breadboard 0.15 0.43 0.59 0.87
+c0023.jpg addf board/module 0.41 0.33 0.83 0.67
+c0023.jpg addf LED 0.43 0.51 0.47 0.62
+c0030.jpg clear
+c0030.jpg addf breadboard 0.02 0.22 0.97 0.95
+c0030.jpg addf board/module 0.43 0.33 0.62 0.51
+c0030.jpg addf capacitor 0.22 0.40 0.28 0.56
+c0030.jpg addf transistor 0.23 0.59 0.27 0.68
+c0030.jpg addf switch 0.38 0.68 0.42 0.73
+c0031.jpg clear
+c0031.jpg addf breadboard 0.0 0.0 1.0 1.0
+c0031.jpg addf potentiometer 0.0 0.47 0.10 0.80
+c0031.jpg addf capacitor 0.12 0.50 0.19 0.78
+c0031.jpg addf transistor 0.31 0.11 0.38 0.33
+c0031.jpg addf other 0.78 0.14 0.85 0.31
+c0031.jpg addf other 0.88 0.11 0.96 0.31
+c0031.jpg addf resistor 0.21 0.48 0.27 0.64
+c0033.jpg clear
+c0033.jpg addf breadboard 0.25 0.42 0.79 0.99
+c0033.jpg addf battery 0.0 0.03 0.23 0.46
+c0033.jpg addf LED 0.43 0.32 0.47 0.45
+c0033.jpg addf resistor 0.30 0.42 0.37 0.47
+c0033.jpg addf resistor 0.42 0.50 0.48 0.56
+c0033.jpg addf capacitor 0.67 0.06 0.86 0.40
+c0033.jpg addf potentiometer 0.50 0.64 0.60 0.79
+c0033.jpg addf switch 0.65 0.55 0.70 0.64
+c0044.jpg clear
+c0044.jpg addf other 0.41 0.31 0.58 0.60
+c0044.jpg addf breadboard 0.0 0.55 1.0 1.0
+c0045.jpg clear
+c0045.jpg addf board/module 0.04 0.18 0.62 0.77
+c0045.jpg addf board/module 0.57 0.44 0.92 0.74
+c0045.jpg addf breadboard 0.75 0.0 1.0 1.0
+c0049.jpg clear
+c0049.jpg addf board/module 0.0 0.24 0.86 1.0
+c0049.jpg addf chip 0.04 0.31 0.41 0.46
+c0049.jpg addf capacitor 0.43 0.32 0.47 0.41
+c0052.jpg clear
+c0052.jpg addf board/module 0.17 0.19 0.76 0.81
+c0052.jpg addf breadboard 0.38 0.19 0.80 0.79
+c0052.jpg addf board/module 0.55 0.38 0.76 0.67
+c0054.jpg clear
+c0054.jpg addf breadboard 0.30 0.06 0.99 0.71
+c0054.jpg addf board/module 0.15 0.37 0.58 0.90
+c0064.jpg clear
+c0064.jpg addf breadboard 0.0 0.0 1.0 1.0
+c0064.jpg addf board/module 0.06 0.19 0.74 0.76
+c0065.jpg clear
+c0065.jpg addf breadboard 0.10 0.32 0.38 0.67
+c0065.jpg addf board/module 0.53 0.34 0.98 0.65
+c0065.jpg addf chip 0.67 0.47 0.86 0.52
+c0065.jpg addf chip 0.67 0.56 0.86 0.62
+c0069.jpg clear
+c0069.jpg addf breadboard 0.27 0.31 0.85 0.60
+c0069.jpg addf board/module 0.24 0.54 0.55 0.88
+c0069.jpg addf other 0.52 0.40 0.68 0.47
+c0070.jpg clear
+c0070.jpg addf board/module 0.21 0.32 0.57 0.77
+c0070.jpg addf breadboard 0.53 0.10 0.89 0.89
+c0093.jpg clear
+c0093.jpg addf board/module 0.08 0.10 0.88 0.95
+c0093.jpg addf chip 0.30 0.37 0.81 0.59
+c0093.jpg addf potentiometer 0.47 0.13 0.60 0.27
+c0100.jpg clear
+c0100.jpg addf board/module 0.13 0.04 0.85 0.90
+c0100.jpg addf chip 0.25 0.29 0.74 0.90
+c0105.jpg clear
+c0105.jpg addf board/module 0.0 0.0 1.0 1.0
+c0105.jpg addf chip 0.19 0.12 0.81 0.40
+c0105.jpg addf chip 0.19 0.63 0.81 0.92
+c0167.jpg clear
+c0167.jpg addf breadboard 0.05 0.08 0.95 0.90
+c0167.jpg addf resistor 0.16 0.15 0.33 0.23
+c0167.jpg addf resistor 0.38 0.10 0.54 0.16
+c0167.jpg addf resistor 0.58 0.18 0.74 0.25
+c0167.jpg addf resistor 0.54 0.33 0.60 0.53
+c0167.jpg addf resistor 0.71 0.35 0.77 0.58
+c0185.jpg clear
+c0185.jpg addf breadboard 0.31 0.34 0.64 0.57
+c0185.jpg addf board/module 0.21 0.28 0.78 0.66
+c0189.jpg clear
+c0189.jpg addf breadboard 0.12 0.0 0.76 0.41
+c0189.jpg addf board/module 0.55 0.46 0.79 0.76
+c0189.jpg addf motor 0.12 0.54 0.45 0.99
+c0197.jpg clear
+c0197.jpg addf breadboard 0.19 0.14 0.85 1.0
+c0197.jpg addf resistor 0.45 0.45 0.53 0.54
+c0197.jpg addf LED 0.59 0.36 0.65 0.48
+c0197.jpg addf board/module 0.0 0.33 0.22 1.0
+c0211.jpg clear
+c0211.jpg addf board/module 0.10 0.43 0.90 1.0
+c0211.jpg addf chip 0.33 0.56 0.62 0.66
+c0211.jpg addf chip 0.33 0.75 0.64 0.87
+c0211.jpg addf capacitor 0.64 0.66 0.69 0.72
+c0211.jpg addf capacitor 0.26 0.49 0.31 0.56
+c0211.jpg addf capacitor 0.26 0.88 0.33 0.94
+c0211.jpg addf resistor 0.45 0.72 0.56 0.76
+c0211.jpg addf resistor 0.64 0.77 0.68 0.85
+c0211.jpg addf LED 0.60 0.90 0.65 0.96
+c0218.jpg clear
+c0218.jpg addf board/module 0.18 0.14 0.80 0.87
+c0218.jpg addf battery 0.52 0.43 0.77 0.84
+c0233.jpg clear
+c0233.jpg addf board/module 0.29 0.27 0.63 0.54
+c0233.jpg addf breadboard 0.06 0.58 0.94 0.90
+c0233.jpg addf LED 0.38 0.59 0.42 0.67
+c0233.jpg addf potentiometer 0.66 0.58 0.71 0.68
+c0233.jpg addf potentiometer 0.73 0.58 0.78 0.68
+c0233.jpg addf potentiometer 0.81 0.58 0.86 0.68
+c0233.jpg addf resistor 0.27 0.73 0.31 0.77
+c0233.jpg addf resistor 0.32 0.72 0.36 0.76
+c0302.jpg clear
+c0302.jpg addf board/module 0.15 0.31 0.60 0.65
+c0302.jpg addf LED 0.14 0.31 0.21 0.38
+c0000.jpg drop
+c0003.jpg drop
+c0005.jpg drop
+c0006.jpg drop
+c0007.jpg drop
+c0010.jpg drop
+c0014.jpg drop
+c0015.jpg drop
+c0018.jpg drop
+c0020.jpg drop
+c0021.jpg drop
+c0024.jpg drop
+c0025.jpg drop
+c0026.jpg drop
+c0027.jpg drop
+c0028.jpg drop
+c0040.jpg drop
+c0048.jpg drop
+c0050.jpg drop
+c0051.jpg drop
+c0055.jpg drop
+c0056.jpg drop
+c0057.jpg drop
+c0058.jpg drop
+c0059.jpg drop
+c0060.jpg drop
+c0061.jpg drop
+c0063.jpg drop
+c0066.jpg drop
+c0068.jpg drop
+c0073.jpg drop
+c0075.jpg drop
+c0077.jpg drop
+c0078.jpg drop
+c0084.jpg drop
+c0086.jpg drop
+c0087.jpg drop
+c0088.jpg drop
+c0089.jpg drop
+c0091.jpg drop
+c0094.jpg drop
+c0095.jpg drop
+c0098.jpg drop
+c0106.jpg drop
+c0107.jpg drop
+c0108.jpg drop
+c0109.jpg drop
+c0110.jpg drop
+c0111.jpg drop
+c0112.jpg drop
+c0113.jpg drop
+c0115.jpg drop
+c0116.jpg drop
+c0117.jpg drop
+c0118.jpg drop
+c0119.jpg drop
+c0122.jpg drop
+c0128.jpg drop
+c0132.jpg drop
+c0133.jpg drop
+c0173.jpg drop
+c0174.jpg drop
+c0175.jpg drop
+c0176.jpg drop
+c0178.jpg drop
+c0180.jpg drop
+c0190.jpg drop
+c0191.jpg drop
+c0193.jpg drop
+c0194.jpg drop
+c0196.jpg drop
+c0199.jpg drop
+c0200.jpg drop
+c0201.jpg drop
+c0206.jpg drop
+c0212.jpg drop
+c0213.jpg drop
+c0220.jpg drop
+c0232.jpg drop
+c0246.jpg drop
+c0250.jpg drop
+c0268.jpg drop
+c0270.jpg drop
+c0272.jpg drop
+c0274.jpg drop
+c0275.jpg drop
+c0311.jpg drop
+c0320.jpg drop
+c0321.jpg drop
+c0322.jpg drop
+c0323.jpg drop

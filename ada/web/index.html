@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ada</title>
+<style>
+  /* IBM Plex Sans (SIL OFL, fonts/OFL.txt). Its I has crossbars and its l and 1 have tails,
+     so part tags like IC1, R11 and C10 stay readable. One weight only and upright only: no bold, no italic. */
+  @font-face { font-family: "Plex Sans"; src: url("/static/fonts/ibm-plex-sans-latin-standard-normal.woff2") format("woff2");
+               font-weight: 100 700; font-style: normal; font-display: swap; }
+  :root {
+    /* monotone: greys only; the video and the part boxes are the only colour on the page */
+    --bg: #f5f5f5; --card: #fff; --line: #e3e3e3; --text: #1a1a1a; --muted: #6b6b6b;
+    --ink: #1a1a1a; --soft: #f0f0f0; --hover: #f7f7f7;
+    /* type scale: 16 px base, ratio 1.25 */
+    --t-small: 0.8rem; --t-body: 1rem; --t-h2: 1.25rem; --t-brand: 1.5625rem;
+    --font: "Plex Sans", -apple-system, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { font-size: 16px; }
+  body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--text); font-size: var(--t-body); line-height: 1.5;
+         font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  button, input { font: inherit; color: inherit; }
+  em, i, cite { font-style: normal; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+  .btn { border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 0 16px; min-height: 44px; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; color: var(--text); }
+  .btn:hover { background: var(--bg); }
+  .btn:active { background: var(--soft); }
+
+  /* layout: video | handle | chat. The video is the main thing: it takes all the space the chat and the parts strip leave.
+     Drag the handle left of the chat to resize it (far right closes it, from the edge opens it).
+     Drag the line above the parts strip up to make it taller (at most 40% of the column) or down to fold it. */
+  main { --cw: 340px; display: grid; grid-template-columns: minmax(0, 1fr) 14px var(--cw); padding: 12px; height: 100vh; height: 100dvh; }
+  .center { grid-column: 1; grid-row: 1; } #gutter-chat { grid-column: 2; grid-row: 1; } .chatcard { grid-column: 3; grid-row: 1; }
+  body.no-chat .chatcard { display: none; }
+  .gutter { position: relative; touch-action: none; outline: none; }
+  .gutter.v { cursor: col-resize; }
+  .gutter.v::after { content: ""; position: absolute; top: 12px; bottom: 12px; left: 6px; width: 2px; border-radius: 2px; background: transparent; transition: background .1s; }
+  .gutter.h { cursor: row-resize; height: 14px; flex: none; margin: -2px 0 -2px; }
+  .gutter.h::after { content: ""; position: absolute; left: 50%; top: 5px; width: 48px; height: 4px; margin-left: -24px; border-radius: 2px; background: #dcdcdc; transition: background .1s; }
+  .gutter:hover::after, .gutter:focus-visible::after, .gutter.dragging::after { background: #b8b8b8; }
+  body.resizing { user-select: none; } body.resizing.v { cursor: col-resize; } body.resizing.h { cursor: row-resize; }
+  body.resizing #video img { pointer-events: none; }
+  .center { display: flex; flex-direction: column; gap: 4px; min-height: 0; min-width: 0; }
+  #stage { flex: 1 1 auto; min-height: 0; position: relative; }
+  #video { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  /* the video covers its whole area, trimming a little at the edges when the shapes differ */
+  #video { background: #111; border-radius: 12px; }
+  #video img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #video .waiting { color: var(--muted); }
+  /* controls float over the bottom of the video; hidden while it plays, back on mouse move, pause, or keyboard focus */
+  .controls { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 2px;
+              background: rgba(255,255,255,.82); backdrop-filter: blur(6px); border-radius: 10px; padding: 3px;
+              transition: opacity .2s; z-index: 4; white-space: nowrap; }
+  .controls .iconbtn { width: 34px; height: 34px; border-radius: 7px; }
+  .controls .iconbtn .icon { width: 16px; height: 16px; }
+  .controls #play .icon { fill: currentColor; stroke-width: 1.4; }
+  .controls #state { margin: 0 6px 0 8px; color: var(--muted); font-size: 0.75rem; }
+  body.idle .controls:not(:focus-within) { opacity: 0; pointer-events: none; }
+  body.menu-open .controls { opacity: 1 !important; pointer-events: auto !important; }
+  /* source menu (K-40): our own list, opened from the source button; cameras come from the browser, videos from Ada */
+  /* source menu (K-40): quiet, like a native menu. Small type, tight rows, no icons, no shadow, thin line. */
+  #srcmenu { position: absolute; right: 12px; bottom: 58px; width: 240px; max-height: min(60vh, 420px); overflow-y: auto; z-index: 5;
+             background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 4px; font-size: 0.8125rem; }
+  #srcmenu h3 { margin: 6px 8px 2px; font-size: 0.6875rem; font-weight: 400; color: #9a9a9a; }
+  #srcmenu h3:first-child { margin-top: 2px; }
+  #srcmenu .sep, #more .sep { height: 1px; background: var(--line); margin: 4px 6px; }
+  #srcmenu button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 28px; padding: 0 8px; border: 0; border-radius: 6px;
+                    background: none; text-align: left; cursor: pointer; color: var(--text); font-size: inherit; }
+  #srcmenu button:hover, #srcmenu button:focus-visible { background: var(--soft); outline: none; }
+  #srcmenu button .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #srcmenu button .on { font-size: 0.6875rem; color: #9a9a9a; }
+  #srcmenu button.quiet { color: var(--muted); }
+  #srcmenu .none { margin: 2px 8px 6px; font-size: 0.6875rem; color: #9a9a9a; line-height: 1.4; }
+  #srcmenu .vrow { display: flex; align-items: center; border-radius: 6px; }
+  #srcmenu .vrow > button:first-child { flex: 1; min-width: 0; }
+  #srcmenu .vrow:hover, #srcmenu .vrow:focus-within, #srcmenu .vrow.more-open { background: var(--soft); }
+  #srcmenu .vrow > button, #srcmenu .vrow > button:hover, #srcmenu .vrow > button:focus-visible { background: none; }
+  #srcmenu .vrow .rm { width: 28px; min-height: 28px; padding: 0; justify-content: center; flex: none; opacity: 0; color: var(--muted); }
+  #srcmenu .vrow:hover .rm, #srcmenu .vrow:focus-within .rm, #srcmenu .vrow.more-open .rm { opacity: 1; }
+  #srcmenu .vrow .rm:hover { color: var(--text); }
+  /* rename: the name itself becomes editable, in the same place and size; no box around it */
+  #srcmenu .vrow input { flex: 1; min-width: 0; margin: 0; height: 28px; padding: 0 8px; border: 0; border-radius: 6px;
+                         background: none; outline: none; font: inherit; color: var(--text); }
+  #srcmenu .vrow.renaming { background: var(--soft); }
+  #srcmenu .vrow input::selection { background: #d4d4d4; color: var(--text); }
+  #srcmenu .up { padding: 4px 8px 6px; font-size: 0.6875rem; color: #9a9a9a; }
+  #srcmenu .up .bar { height: 2px; background: var(--soft); border-radius: 1px; margin-top: 5px; overflow: hidden; }
+  #srcmenu .up .bar i { display: block; height: 100%; background: var(--muted); width: 0; }
+  #more { position: absolute; z-index: 6; min-width: 150px; background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+          padding: 4px; font-size: 0.8125rem; }
+  #more .info { margin: 3px 8px 3px; font-size: 0.6875rem; color: #9a9a9a; white-space: nowrap; }
+  #more button { display: block; width: 100%; min-height: 26px; padding: 0 8px; border: 0; border-radius: 5px; background: none; text-align: left;
+                 cursor: pointer; color: var(--text); font-size: inherit; }
+  #more button:hover, #more button:focus-visible { background: var(--soft); outline: none; }
+  /* mark a part (P-68): drag a box on the video, Ada writes the name next to it */
+  body.canpoint #video { cursor: crosshair; touch-action: none; }
+  body.canpoint #video img { -webkit-user-drag: none; user-select: none; }
+  #mark { position: absolute; z-index: 3; border: 2px solid #fff; border-radius: 4px; box-shadow: 0 0 0 1px rgba(0,0,0,.6); pointer-events: none; }
+  #marklabel { position: absolute; z-index: 3; background: var(--card); border-radius: 8px; padding: 4px 10px; pointer-events: none;
+               box-shadow: 0 0 0 1px rgba(0,0,0,.25); max-width: 280px; }
+  #marklabel small { display: block; color: var(--muted); font-size: 0.75rem; }
+  #stage.dropping #video { outline: 2px dashed #888; outline-offset: -8px; }
+
+  body.idle #stage { cursor: none; }
+  .iconbtn { width: 44px; height: 44px; border: 0; background: none; border-radius: 10px; color: var(--muted); cursor: pointer;
+             display: flex; align-items: center; justify-content: center; flex: none; }
+  .iconbtn .icon { width: 18px; height: 18px; }
+  .iconbtn:hover:not(:disabled) { color: var(--text); background: var(--soft); }
+  .iconbtn:disabled { opacity: .3; cursor: default; }
+  .iconbtn.toggle[aria-pressed="true"] { color: var(--text); }
+  /* small screens: not designed yet */
+  #mobile-note { display: none; }
+  @media (max-width: 760px) {
+    main { display: none; }
+    #mobile-note { display: flex; height: 100vh; height: 100dvh; align-items: center; justify-content: center; padding: 24px; text-align: center; color: var(--muted); }
+  }
+  kbd { font: inherit; font-size: var(--t-small); color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; line-height: 1.5; }
+  #scene .chip kbd { margin-left: 8px; }
+  /* parts strip under the video: one slim row by default; "Parts", the chips and ‹ › share the row.
+     Pull the bar above it up for more rows (at most 40% of the column). ‹ › page through what does not fit. */
+  /* a quiet caption line ("Parts 30" and small ‹ ›) above the chips; the chips get the full width */
+  .partscard { --ph: 82px; height: var(--ph); flex: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+               display: flex; flex-direction: column; gap: 4px; padding: 6px 10px 8px 12px; min-width: 0; overflow: hidden; }
+  .partstop { display: flex; align-items: center; height: 22px; flex: none; }
+  .partslabel { display: flex; align-items: baseline; gap: 5px; margin-right: auto; white-space: nowrap; color: var(--muted); font-size: 0.75rem; }
+  .partslabel h2 { font-size: inherit; font-weight: 400; margin: 0; }
+  .pagebtns { display: flex; gap: 2px; }
+  .pagebtns .iconbtn { width: 26px; height: 22px; border-radius: 6px; }
+  .pagebtns .iconbtn .icon { width: 14px; height: 14px; }
+  /* chips in an even grid, read left to right like text; ‹ › move a page of rows at a time */
+  #scene { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); grid-auto-rows: 40px;
+           gap: 6px 8px; overflow: hidden; scroll-behavior: smooth; align-content: start; }
+  #scene::-webkit-scrollbar { display: none; }
+  #scene .chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 0 8px 0 13px; height: 40px; display: flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; min-width: 0; }
+  #scene .chip kbd { margin-left: auto; }
+  #scene .chip:hover { border-color: var(--ink); }
+  #scene .chip b, #chat .tag { font-weight: 400; letter-spacing: 0.06em; }
+  #scene .chip .k { color: var(--muted); font-size: var(--t-small); }
+  #scene .chip.unsure { border-style: dashed; }
+  #scene .chip.unsure b { color: var(--muted); }
+  #scene .empty { color: var(--muted); align-self: center; grid-column: 1 / -1; }
+
+  /* chat */
+  .chatcard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; min-height: 0; }
+  .chathead { display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 18px; border-bottom: 1px solid var(--line); min-height: 57px; }
+  .chathead h2 { margin-right: auto !important; }
+  .chatcard h2 { font-size: var(--t-h2); margin: 0; font-weight: 400; letter-spacing: -0.01em; }
+  #clearchat { min-height: 40px; color: var(--muted); }
+  #clearchat:hover { color: var(--text); }
+  .askwrap { flex: 1; position: relative; display: flex; min-width: 0; }
+  #ask { min-width: 0; width: 100%; }
+  #send { flex: none; }
+  .askwrap #ask { padding-right: 44px; }
+  #askclear { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; background: none;
+              border-radius: 8px; color: var(--muted); cursor: pointer; display: none; align-items: center; justify-content: center; }
+  #askclear:hover { color: var(--text); background: var(--soft); }
+  .askwrap.has-text #askclear { display: flex; }
+  #chat { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  #chat .hint { color: var(--muted); margin: auto; text-align: center; }
+  #chat .q { align-self: flex-end; background: var(--ink); color: #fff; border-radius: 14px 14px 4px 14px; padding: 8px 13px; max-width: min(85%, 46ch); }
+  #chat .a { align-self: flex-start; background: var(--soft); border-radius: 14px 14px 14px 4px; padding: 11px 14px; max-width: min(92%, 60ch);
+             line-height: 1.55; }
+  #chat .thinking { color: var(--muted); background: none; border: 1px dashed var(--line); }
+  #chat .thinking .dots::after { content: ""; animation: dots 1.2s steps(4) infinite; }
+  @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+  #chat .draft { color: var(--muted); background: none; border: 1px dashed var(--line); }
+  #chat .draft .checking { font-size: var(--t-small); margin-top: 4px; }
+  #chat .foot { display: flex; align-items: flex-start; gap: 6px; margin-top: 8px; font-size: var(--t-small); color: var(--muted); line-height: 1.45; }
+  /* thumbs sit at the right of the "Sources" line only; the list below gets the whole bubble width */
+  #chat .foot { position: relative; min-height: 36px; }
+  #chat .foot details { flex: 1; min-width: 0; }
+  #chat .foot summary { margin-right: 84px; }
+  #chat .foot .rate { position: absolute; top: 0; right: 0; }
+  #chat .foot summary { cursor: pointer; padding: 8px 0; }
+  #chat .foot .srclist { margin: 4px 0 0; padding: 0; list-style: none; }
+  #chat .foot .srclist .why { margin-top: 6px; color: var(--muted); }
+  #chat .rate { display: flex; align-items: center; gap: 2px; }
+  #chat .rate button { border: 0; background: none; border-radius: 8px; cursor: pointer; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: var(--muted); }
+  #chat .rate .icon { width: 18px; height: 18px; }
+  #chat .rate button:hover { color: var(--ink); background: var(--card); }
+  #chat .rate button.on { color: var(--ink); }
+  #chat .rate button.on .icon { fill: currentColor; stroke: var(--soft); }
+  #chat .rate .note { margin-left: 6px; }
+  #chat .why-box { display: flex; gap: 6px; margin-top: 8px; }
+  #chat .why-box input { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; min-height: 40px; background: var(--card); outline: none; font-size: var(--t-small); }
+  #chat .why-box input:focus { border-color: var(--ink); }
+  #chat .why-box button { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 0 14px; min-height: 40px; cursor: pointer; font-size: var(--t-small); }
+  #chat .why-box button:hover { border-color: var(--ink); }
+  #askform { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+  #ask { flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 0 14px; min-height: 48px; outline: none; }
+  #ask:focus { border-color: var(--ink); }
+  #send { width: 48px; border: 0; border-radius: 10px; background: var(--ink); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  #send:hover { background: #3a3a3a; }
+  #send .icon { width: 18px; height: 18px; stroke-width: 1.8; }
+
+</style>
+</head>
+<body>
+<main id="main">
+  <div class="center">
+    <div id="stage">
+    <div id="video"><span class="waiting">Connecting…</span></div>
+    <div id="mark" hidden></div>
+    <div id="marklabel" role="status" hidden></div>
+    <div id="srcmenu" role="menu" aria-label="Source" hidden></div>
+    <div id="more" role="menu" hidden>
+      <p class="info" id="moreinfo"></p>
+      <button type="button" role="menuitem" data-act="play">Play from start</button>
+      <button type="button" role="menuitem" data-act="rename">Rename</button>
+      <button type="button" role="menuitem" data-act="reveal" id="morereveal">Show in Finder</button>
+      <div class="sep"></div>
+      <button type="button" role="menuitem" data-act="delete">Delete</button>
+    </div>
+    <div class="controls">
+      <span id="state">Connecting</span>
+      <button class="iconbtn" id="play" type="button" aria-label="Pause" title="Pause (Space)"><svg class="icon" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
+      <button class="iconbtn" id="again" type="button" aria-label="Play again" title="Play again (R)"><svg class="icon" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+      <button class="iconbtn" id="source" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Source" title="Source (S)"><svg class="icon" viewBox="0 0 24 24"><path d="M15 10l5-3v10l-5-3"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg></button>
+      <button class="iconbtn toggle" id="showchat" type="button" aria-pressed="true" aria-label="Chat panel" title="Chat panel"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg></button>
+    </div>
+    </div>
+    <div class="gutter h" id="gutter-parts" role="separator" aria-orientation="horizontal" aria-label="Resize the parts strip" tabindex="0"
+         title="Drag up for more rows. Double click to switch between one row and the most."></div>
+    <section class="partscard" id="parts" aria-label="Parts on screen">
+      <div class="partstop">
+      <div class="partslabel" title="Click a part, or press its number, to ask about it. Dashed means Ada is unsure."><h2>Parts</h2><span class="count" id="partcount"></span></div>
+      <div class="pagebtns">
+        <button class="iconbtn" id="prevparts" type="button" aria-label="Previous parts" title="Previous parts"><svg class="icon" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="iconbtn" id="nextparts" type="button" aria-label="More parts" title="More parts"><svg class="icon" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      </div>
+      <div id="scene"><span class="empty">No parts yet</span></div>
+    </section>
+  </div>
+  <div class="gutter v" id="gutter-chat" role="separator" aria-orientation="vertical" aria-label="Resize the chat panel" tabindex="0"
+       title="Drag to resize, double click to open or close"></div>
+  <section class="chatcard" id="chatcard">
+    <div class="chathead"><h2>Ask Ada</h2><button class="btn" id="clearchat" type="button">Clear chat<kbd>C</kbd></button>
+      <button class="iconbtn" id="closechat" type="button" aria-label="Close chat" title="Close chat"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div id="chat"><p class="hint">Ask about the bench or a part, like<br>"What do you see?" or "What does D2 do?"</p></div>
+    <form id="askform">
+      <div class="askwrap"><input id="ask" autocomplete="off" placeholder="Ask a question…">
+        <button id="askclear" type="button" aria-label="Clear what you typed" title="Clear what you typed (Esc)"><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <button id="send" aria-label="Ask" title="Ask"><svg class="icon" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></button>
+    </form>
+  </section>
+</main>
+<p id="mobile-note">Mobile view is in development.<br>Please open Ada on a wider screen.</p>
+<script>
+  const video = document.getElementById("video");
+  const state = document.getElementById("state");
+  const scene = document.getElementById("scene");
+  const playBtn = document.getElementById("play");
+  // Thumb icons: outline paths after Lucide (ISC licence), redrawn here as inline SVG.
+  const THUMB = {
+    up: '<path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>',
+    down: '<path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/>',
+  };
+  const chat = document.getElementById("chat");
+  const askBox = document.getElementById("ask");
+  let img = null, lastUrl = null, paused = false;
+
+  let ws = null;
+  // Mark a part (P-68). The box is sent as shares of the whole picture; the page trims the picture's edges (object-fit: cover).
+  const mark = document.getElementById("mark"), markLabel = document.getElementById("marklabel");
+  const KIND_WORDS = { "board/module": "circuit board or module", "other": "some other part", "switch": "button or switch" };
+  const word = (k) => KIND_WORDS[k] || k;
+  let markId = 0, from = null;
+  function hideMark() { mark.hidden = markLabel.hidden = true; from = null; markId++; }
+  function label(big, small) {
+    markLabel.textContent = big;
+    if (small) { const s = document.createElement("small"); s.textContent = small; markLabel.appendChild(s); }
+    markLabel.hidden = false;
+    const W = video.clientWidth, H = video.clientHeight, b = mark.offsetTop + mark.offsetHeight + 8;
+    markLabel.style.left = Math.max(8, Math.min(mark.offsetLeft, W - markLabel.offsetWidth - 8)) + "px";
+    markLabel.style.top = (b + markLabel.offsetHeight > H - 8 ? Math.max(8, mark.offsetTop - markLabel.offsetHeight - 8) : b) + "px";
+  }
+  function showName(m) {
+    if (m.id !== markId || mark.hidden) return;
+    if (m.error) { label("Could not name that", m.error); return; }
+    const n = word(m.name);
+    label(n.charAt(0).toUpperCase() + n.slice(1), (m.sure ? "Ada is sure" : m.final ? `a guess, or maybe ${word(m.second)}` : "first guess, still looking")
+          + (m.final && m.ms !== undefined ? ` (${(m.ms / 1000).toFixed(1)} s)` : ""));
+  }
+  function at(e) { const r = video.getBoundingClientRect(); return [Math.max(0, Math.min(r.width, e.clientX - r.left)), Math.max(0, Math.min(r.height, e.clientY - r.top))]; }
+  function drawMark(a, b) {
+    mark.style.left = Math.min(a[0], b[0]) + "px"; mark.style.top = Math.min(a[1], b[1]) + "px";
+    mark.style.width = Math.abs(a[0] - b[0]) + "px"; mark.style.height = Math.abs(a[1] - b[1]) + "px";
+  }
+  video.addEventListener("dragstart", (e) => e.preventDefault());
+  video.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || !img || !document.body.classList.contains("canpoint") || !ws || ws.readyState !== 1) return;
+    hideMark(); from = at(e); video.setPointerCapture(e.pointerId);
+    ws.send(JSON.stringify({ cmd: "point_start" }));
+  });
+  video.addEventListener("pointermove", (e) => { if (from) { drawMark(from, at(e)); mark.hidden = false; } });
+  video.addEventListener("pointercancel", hideMark);
+  video.addEventListener("pointerup", (e) => {
+    if (!from) return;
+    const a = from, b = at(e); from = null;
+    if (Math.abs(a[0] - b[0]) < 8 || Math.abs(a[1] - b[1]) < 8) { hideMark(); return; }
+    drawMark(a, b); mark.hidden = false;
+    const W = video.clientWidth, H = video.clientHeight, s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+    const w = img.naturalWidth * s, h = img.naturalHeight * s, x = (W - w) / 2, y = (H - h) / 2;
+    const box = [Math.min(a[0], b[0]) - x, Math.min(a[1], b[1]) - y, Math.max(a[0], b[0]) - x, Math.max(a[1], b[1]) - y];
+    markId++; label("Looking…");
+    ws.send(JSON.stringify({ cmd: "point", id: markId, box: [box[0] / w, box[1] / h, box[2] / w, box[3] / h] }));
+  });
+  function connect() {
+    ws = new WebSocket(`ws://${location.host}/ws`);
+    ws.binaryType = "blob";
+    ws.onopen = () => { state.textContent = "Connected"; ws.send(JSON.stringify({ cmd: "sources" })); };
+    ws.onclose = () => {
+      state.textContent = "Disconnected";
+      setTimeout(connect, 1000);
+    };
+    ws.onmessage = onMessage;
+  }
+
+  function clearHint() { const h = chat.querySelector(".hint"); if (h) h.remove(); }
+
+  function onMessage(ev) {
+    if (ev.data instanceof Blob) {
+      if (!img) { video.innerHTML = ""; img = document.createElement("img"); video.appendChild(img); }
+      const url = URL.createObjectURL(ev.data);
+      img.src = url;
+      if (lastUrl) URL.revokeObjectURL(lastUrl);
+      lastUrl = url;
+      return;
+    }
+    const msg = JSON.parse(ev.data);
+    if (msg.type === "pointed") { showName(msg); }
+    if (msg.type === "status") {
+      body.classList.toggle("canpoint", !!msg.point);
+      if (msg.paused !== paused || msg.ended !== ended) { paused = msg.paused; ended = msg.ended; wake(); }
+      paused = msg.paused;
+      const word = paused ? "Play" : "Pause";
+      if (playBtn.getAttribute("aria-label") !== word) {
+        playBtn.setAttribute("aria-label", word); playBtn.title = `${word} (Space)`;
+        playBtn.querySelector("svg").innerHTML = paused ? '<path d="M8 5.5v13l10-6.5z"/>' : '<path d="M9 5v14M15 5v14"/>';
+      }
+      state.textContent = msg.kind === "none" ? "No source" : msg.ended ? "Ended" : (paused ? "Paused" : "Live");
+      onSourceStatus(msg);
+    } else if (msg.type === "sources") {
+      adaSources = msg; if (menuOpen()) fillMenu();
+      srcBtn.hidden = !msg.switchable;
+      srcBtn.title = msg.current ? `Source: ${msg.current} (S)` : "Source (S)";
+    } else if (msg.type === "video_info") {
+      if (moreFor && moreFor.path === msg.path) showInfo(msg);
+    } else if (msg.type === "source_error") {
+      if (/playing|listed videos/.test(msg.text) && !stream) upNote = msg.text;
+      else { stopCamera(); camNote = `Ada refused that source: ${msg.text}`; }
+      if (menuOpen()) fillMenu(); else openMenu();
+    } else if (msg.type === "clear") {
+      // /clear: chat only; the video and the parts list carry on
+      pending.forEach(stopThinking); pending.length = 0;
+      chat.innerHTML = '<p class="hint">Chat cleared.</p>';
+    } else if (msg.type === "reset") {
+      hideMark();
+      chat.innerHTML = ""; scene.innerHTML = '<span class="empty">No parts yet</span>';
+      pending.forEach(stopThinking); pending.length = 0;
+    } else if (msg.type === "answer") {
+      let i = pending.findIndex(p => p.qid === msg.qid);
+      if (i < 0) i = 0;
+      const wait = pending.splice(i, 1)[0];
+      if (wait) stopThinking(wait);
+      const a = document.createElement("div"); a.className = "a";
+      a.appendChild(document.createTextNode(msg.text));
+      const foot = document.createElement("div"); foot.className = "foot";
+      if (msg.sources && msg.sources.length) {
+        const d = document.createElement("details");
+        const s = document.createElement("summary"); s.textContent = `Sources (${msg.sources.length})`;
+        const list = document.createElement("ul"); list.className = "srclist";
+        for (const x of msg.sources) {
+          // "LED.md#Which leg is which" -> "[1] LED: Which leg is which"
+          const [file, title] = x.source.split("#");
+          const li = document.createElement("li");
+          const note = file.replace(/\.md$/, "");
+          li.textContent = `[${x.n}] ${note.charAt(0).toUpperCase() + note.slice(1)}: ${title || ""}`;
+          list.appendChild(li);
+        }
+        const why = document.createElement("li"); why.className = "why";
+        why.textContent = "From Ada's notes, not yet checked against datasheets.";
+        list.appendChild(why);
+        d.append(s, list); foot.appendChild(d);
+      }
+      if (msg.qid) foot.appendChild(rateButtons(msg.qid));
+      if (foot.childNodes.length) a.appendChild(foot);
+      if (wait) wait.el.replaceWith(a); else { clearHint(); chat.appendChild(a); }
+      chat.scrollTop = chat.scrollHeight;
+    } else if (msg.type === "draft") {
+      // The model's answer so far: shown greyed until the checker has passed the finished answer.
+      const w = pending.find(p => p.qid === msg.qid) || pending[0];
+      if (w) {
+        stopThinking(w); w.qid = msg.qid;
+        w.el.className = "a draft";
+        w.el.textContent = msg.text;
+        const c = document.createElement("div"); c.className = "checking"; c.textContent = "writing, not checked yet";
+        w.el.appendChild(c);
+        chat.scrollTop = chat.scrollHeight;
+      }
+    } else if (msg.type === "scene") {
+      scene.innerHTML = "";
+      if (!msg.tracks.length) scene.innerHTML = '<span class="empty">No parts yet</span>';
+      // Numbers stay with a part while it is on screen, so 2 still means D1 a second later.
+      // A part that leaves frees its number; a new part takes the smallest free one.
+      const here = new Set(msg.tracks.map(t => t.tag));
+      for (const tag of [...numberOf.keys()]) if (!here.has(tag)) numberOf.delete(tag);
+      for (const t of msg.tracks) if (Number.isInteger(t.n)) numberOf.set(t.tag, t.n);   // the server's numbers (K-37)
+      for (const t of msg.tracks) if (!numberOf.has(t.tag)) {
+        let n = 1; const used = new Set(numberOf.values()); while (used.has(n)) n++; numberOf.set(t.tag, n);
+      }
+      document.getElementById("partcount").textContent = msg.tracks.length ? msg.tracks.length : "";
+      const tracks = [...msg.tracks].sort((a, b) => numberOf.get(a.tag) - numberOf.get(b.tag));
+      // grouped by kind (kinds in order of their lowest number), then by number
+      const firstOf = new Map();
+      for (const tr of tracks) { const k = kindOf(tr); if (!firstOf.has(k)) firstOf.set(k, numberOf.get(tr.tag)); }
+      tracks.sort((a, b) => firstOf.get(kindOf(a)) - firstOf.get(kindOf(b)) || numberOf.get(a.tag) - numberOf.get(b.tag));
+      for (const tr of tracks) {
+        const kind = kindOf(tr), n = numberOf.get(tr.tag), pct = Math.round(tr.conf * 100);
+        const chip = document.createElement("button"); chip.className = "chip" + (tr.conf < 0.5 ? " unsure" : ""); chip.type = "button";
+        const b = document.createElement("b"); b.textContent = tr.tag;
+        const k = document.createElement("span"); k.className = "k"; k.textContent = kind === "board/module" ? "board" : kind;
+        const kb = document.createElement("kbd"); kb.textContent = n;
+        chip.append(b, k, kb);
+        chip.title = `${tr.tag}, ${kind}, ${pct}% sure. Click to ask what it does.`;
+        chip.dataset.n = n;
+        chip.onclick = () => askAbout(tr.tag);
+        scene.appendChild(chip);
+      }
+      pager();
+    }
+  }
+  connect();
+
+  const numberOf = new Map();   // part tag -> its number on screen
+  const tagOf = (n) => { for (const [tag, k] of numberOf) if (k === n) return tag; return null; };
+  // In the box: "/2" then Space always becomes the part's name, e.g. "D1 ". (Pressing 2 on the video asks the full question.)
+  askBox.addEventListener("input", () => {
+    const v = askBox.value;
+    // "/c" then Space clears the chat and the box, like "/c" then Enter
+    if (/(^|\s)\/c(lear)? $/i.test(v)) { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ cmd: "clear" })); askBox.value = ""; return; }
+    const m = v.match(/(^|\s)\/(\d{1,2}) $/);
+    if (!m) return;
+    const tag = tagOf(Number(m[2])); if (!tag) return;
+    askBox.value = v.slice(0, m.index) + m[1] + tag + " ";
+  });
+  // ---- Chat panel (drag to resize, far right closes, from the edge opens) and parts strip (drag up for more rows,
+  //      down to fold). Sizes are remembered in this browser if it allows. The video always keeps most of the space. ----
+  const body = document.body, mainEl = document.getElementById("main"), partsCard = document.getElementById("parts");
+  const centerEl = document.querySelector(".center");
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const CHAT = { min: 300, max: 720, close: 220 }, VIDEO_MIN_W = 480;
+  const ROW = 46;   // one row of chips: 40 px chip + 6 px gap
+  const PARTS = { min: 82, share: 0.4 };   // caption + one row; at most 40% of the video column
+  const AROUND = 42;                        // 6 + 22 caption + 4 gap + 8 padding + 2 border   // one row tall at least; at most 40% of the video column
+  const chatP = { open: store.get("ada-chat") !== "closed", w: Number(store.get("ada-chat-w")) || 360 };
+  const partsP = { want: Number(store.get("ada-parts-h3")) || PARTS.min, h: PARTS.min };
+  function layout() {
+    body.classList.toggle("no-chat", !chatP.open);
+    document.getElementById("showchat").setAttribute("aria-pressed", chatP.open);
+    mainEl.style.setProperty("--cw", (chatP.open ? chatP.w : 0) + "px");
+    const maxH = Math.max(PARTS.min, centerEl.clientHeight * PARTS.share);
+    partsP.h = Math.min(Math.max(partsP.h, PARTS.min), maxH);
+    // whole rows only, never more rows than fit in 40%. The height is yours: it does not change when parts come and go,
+    // so the video never jumps.
+    const fit = Math.max(1, Math.floor((maxH - AROUND + 6) / ROW));
+    partsP.want = partsP.want || partsP.h;
+    const rows = Math.max(1, Math.min(Math.round((partsP.want - AROUND + 6) / ROW), fit));
+    partsP.h = AROUND + rows * ROW - 6;
+    partsCard.style.setProperty("--ph", partsP.h + "px");
+    store.set("ada-chat", chatP.open ? "open" : "closed"); store.set("ada-chat-w", Math.round(chatP.w));
+    store.set("ada-parts-h3", Math.round(partsP.want));
+    pager();
+  }
+  function setChat(open) { chatP.open = open; layout(); }
+  document.getElementById("showchat").onclick = () => setChat(!chatP.open);
+  document.getElementById("closechat").onclick = () => setChat(false);
+  function onDrag(el, dir, move) {
+    el.addEventListener("pointerdown", (e) => {
+      el.setPointerCapture(e.pointerId); el.classList.add("dragging"); body.classList.add("resizing", dir);
+      const r = (dir === "v" ? mainEl : centerEl).getBoundingClientRect();
+      const mv = (ev) => { move(ev, r); layout(); };
+      const up = () => { el.classList.remove("dragging"); body.classList.remove("resizing", dir);
+                         el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); };
+      el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up);
+    });
+  }
+  const gChat = document.getElementById("gutter-chat"), gParts = document.getElementById("gutter-parts");
+  onDrag(gChat, "v", (ev, r) => {
+    const w = r.right - 16 - 8 - ev.clientX;
+    if (w < CHAT.close) { chatP.open = false; return; }
+    chatP.open = true; chatP.w = Math.max(CHAT.min, Math.min(w, CHAT.max, r.width - 48 - VIDEO_MIN_W));
+  });
+  onDrag(gParts, "h", (ev, r) => {
+    partsP.want = r.bottom - ev.clientY - 7;
+  });
+  gChat.addEventListener("dblclick", () => setChat(!chatP.open));
+  gParts.addEventListener("dblclick", () => { partsP.want = partsP.h > PARTS.min + 4 ? PARTS.min : 9999; layout(); });
+  gChat.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") setChat(!chatP.open);
+    else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); e.stopPropagation();
+      chatP.open = true; chatP.w = Math.max(CHAT.min, Math.min(chatP.w + (e.key === "ArrowLeft" ? 24 : -24), CHAT.max)); layout(); }
+  });
+  gParts.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { partsP.want = partsP.h > PARTS.min + 4 ? PARTS.min : 9999; layout(); }
+    else if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); e.stopPropagation();
+      partsP.want = partsP.h + (e.key === "ArrowUp" ? 46 : -46); layout(); }
+  });
+  // ‹ › paging: one page is the visible width of the strip
+  const prevB = document.getElementById("prevparts"), nextB = document.getElementById("nextparts");
+  function pager() {
+    const over = scene.scrollHeight > scene.clientHeight + 2;
+    prevB.hidden = nextB.hidden = !over;
+    prevB.disabled = scene.scrollTop <= 2;
+    nextB.disabled = scene.scrollTop + scene.clientHeight >= scene.scrollHeight - 2;
+  }
+  const pageStep = () => Math.max(ROW, Math.floor((scene.clientHeight + 6) / ROW) * ROW);
+  prevB.onclick = () => { scene.scrollTop -= pageStep(); };
+  nextB.onclick = () => { scene.scrollTop += pageStep(); };
+  scene.addEventListener("scroll", pager);
+  window.addEventListener("resize", layout);
+  // controls: hide 2.5 s after the mouse stops while the video plays; always shown when paused or ended
+  let idleTimer = null, ended = false;
+  function wake() {
+    body.classList.remove("idle"); clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => { if (!paused && !ended) body.classList.add("idle"); }, 2500);
+  }
+  document.getElementById("stage").addEventListener("mousemove", wake);
+  document.addEventListener("keydown", wake);
+  wake();
+  layout();
+  function clearChat() { if (ws && ws.readyState === 1) ws.send(JSON.stringify({ cmd: "clear" })); }
+  document.getElementById("clearchat").onclick = clearChat;
+  const askWrap = askBox.parentElement;
+  function syncAskClear() { askWrap.classList.toggle("has-text", askBox.value.length > 0); }
+  askBox.addEventListener("input", syncAskClear);
+  document.getElementById("askclear").onclick = () => { askBox.value = ""; syncAskClear(); askBox.focus(); };
+  let digits = "", digitTimer = null;
+  function pickDigits() {
+    const chip = scene.querySelector(`.chip[data-n="${Number(digits)}"]`);
+    digits = "";
+    if (chip) chip.click();
+  }
+  const kindOf = (tr) => tr.label.startsWith(tr.tag) ? tr.label.slice(tr.tag.length).replace(/^[\s·:-]+/, "") : tr.label;
+  function askAbout(tag) { askBox.value = `what does ${tag} do?`; syncAskClear(); askBox.focus(); }
+  // Keys for quick control. Ignored while typing, except Esc, which leaves the box.
+  document.addEventListener("keydown", (e) => {
+    const typing = e.target.tagName === "INPUT";
+    // Esc in the box: first empties what you typed, then (box already empty) leaves the box
+    if (e.key === "Escape" && typing) { if (e.target.value) { e.target.value = ""; syncAskClear(); } else e.target.blur(); return; }
+    if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "Escape" && !mark.hidden && !menuOpen()) { hideMark(); return; }
+    if (e.key === "Escape" && menuOpen()) { closeMenu(); srcBtn.focus(); return; }
+    if (e.key === "s" || e.key === "S") { e.preventDefault(); menuOpen() ? closeMenu() : openMenu(); return; }
+    if (menuOpen()) return;
+    if (e.key === " ") { e.preventDefault(); playBtn.click(); }
+    else if (e.key === "r" || e.key === "R") { document.getElementById("again").click(); }
+    else if (e.key === "c" || e.key === "C") { clearChat(); }
+    else if (e.key === "/") { e.preventDefault(); askBox.focus(); }
+    else if (/^[0-9]$/.test(e.key)) {
+      // Two digits typed quickly make one number (1 then 2 = 12). We only wait for a second digit
+      // when a two digit part exists that starts with this one, so 1 to 9 stay instant otherwise.
+      e.preventDefault();
+      digits += e.key; clearTimeout(digitTimer);
+      const n = Number(digits);
+      const longer = [...numberOf.values()].some(k => k >= 10 && String(k).startsWith(digits) && k !== n);
+      if (longer && digits.length < 2) { digitTimer = setTimeout(pickDigits, 600); } else pickDigits();
+    }
+  });
+  // A focused button would also act on Space by itself; stop that so Space always means pause or play, once.
+  document.addEventListener("keyup", (e) => { if (e.key === " " && e.target.tagName === "BUTTON") e.preventDefault(); });
+  document.getElementById("again").onclick = () => ws.send(JSON.stringify({ cmd: "restart" }));
+  playBtn.onclick = () => ws.send(JSON.stringify({ cmd: paused ? "play" : "pause" }));
+  // One "thinking" line per question, in order; each answer replaces the oldest one (answers come back in order).
+  const pending = [];
+  function startThinking() {
+    const el = document.createElement("div"); el.className = "a thinking";
+    const t0 = Date.now();
+    const draw = () => { el.innerHTML = `Thinking<span class="dots"></span> ${Math.floor((Date.now() - t0) / 1000)} s`; };
+    draw();
+    const w = { el, timer: setInterval(draw, 1000) };
+    chat.appendChild(el); chat.scrollTop = chat.scrollHeight;
+    return w;
+  }
+  function stopThinking(w) { clearInterval(w.timer); }
+  // Thumbs up/down under each answer, logged with the question's id (tools/ratings.py lists them).
+  function rateButtons(qid) {
+    const box = document.createElement("span"); box.className = "rate";
+    const note = document.createElement("span"); note.className = "note";
+    const send = (b, value, text) => {
+      if (!ws || ws.readyState !== 1) return;
+      ws.send(JSON.stringify({ cmd: "rate", qid, value, note: text }));
+      box.querySelectorAll("button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+      note.textContent = text ? `noted: ${text}` : "noted";
+    };
+    for (const value of ["up", "down"]) {
+      const b = document.createElement("button"); b.type = "button";
+      b.innerHTML = `<svg class="icon" viewBox="0 0 24 24">${THUMB[value]}</svg>`;
+      b.title = value === "up" ? "Good answer" : "Bad answer"; b.setAttribute("aria-label", b.title);
+      b.onclick = () => {
+        if (value === "up") return send(b, "up", "");
+        // our own small box instead of the browser's prompt: Enter or Send saves, Skip saves with no note
+        const answer = box.closest(".a"); if (answer.querySelector(".why-box")) return;
+        const row = document.createElement("form"); row.className = "why-box";
+        const inp = document.createElement("input"); inp.placeholder = "What was wrong? (optional)";
+        const ok = document.createElement("button"); ok.textContent = "Send";
+        const skip = document.createElement("button"); skip.type = "button"; skip.textContent = "Skip";
+        const done = (text) => { send(b, "down", text); row.remove(); };
+        row.onsubmit = (e) => { e.preventDefault(); done(inp.value.trim()); };
+        skip.onclick = () => done("");
+        row.append(inp, ok, skip); answer.appendChild(row); inp.focus();
+      };
+      box.appendChild(b);
+    }
+    box.appendChild(note);
+    return box;
+  }
+
+  // ---- Sources (K-40): a test video from Ada's folders, or a camera the browser captures ----
+  // The browser sees every camera the Mac has, the iPhone through Continuity Camera included, which OpenCV run from
+  // Terminal does not. Camera pictures go to Ada over this connection as JPEGs and stay in memory there; nothing is saved.
+  const srcBtn = document.getElementById("source");
+  const menu = document.getElementById("srcmenu");
+  const CAM_ICON = '<svg class="icon" viewBox="0 0 24 24"><path d="M15 10l5-3v10l-5-3"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg>';
+  const FILE_ICON = '<svg class="icon" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>';
+  let adaSources = { videos: [], current: "", kind: "none", switchable: true };
+  let cams = [], camNote = "", listNote = "", stream = null, camLabel = "", camTimer = null, sending = false, resumeTried = false;
+  const grab = document.createElement("video"); grab.muted = true; grab.playsInline = true;
+  const canvas = document.createElement("canvas");
+  const SEND_EVERY_MS = 66;          // at most about 15 pictures a second; Ada drops what she has no time for anyway
+  const menuOpen = () => !menu.hidden;
+
+  async function listCams() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) { cams = []; listNote = "This browser can't list cameras. Use Chrome."; return; }
+    const all = await navigator.mediaDevices.enumerateDevices();
+    cams = all.filter(d => d.kind === "videoinput");
+    listNote = cams.length ? "" : "No camera found";
+  }
+  const needsAllow = () => cams.length && cams.every(c => !c.label);
+
+  function item(icon, name, current, onPick) {
+    const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "menuitem");
+    b.innerHTML = '<span class="nm"></span>' + (current ? '<span class="on">On</span>' : "");
+    b.querySelector(".nm").textContent = name;
+    if (current) b.setAttribute("aria-current", "true");
+    b.onclick = () => { closeMenu(); onPick(); };
+    return b;
+  }
+  // Ask Chrome for camera access, so the cameras show by name. If Chrome is blocking the page, say how to unblock it:
+  // after a prompt is closed a few times Chrome blocks it without asking again.
+  const BLOCKED = "Chrome is blocking the camera here. Click the camera icon at the right end of the address bar, choose Allow, then reload the page.";
+  async function askCameras() {
+    camNote = "";
+    try {
+      const perm = navigator.permissions ? await navigator.permissions.query({ name: "camera" }).catch(() => null) : null;
+      if (perm && perm.state === "denied") throw Object.assign(new Error("denied"), { name: "NotAllowedError" });
+      const st = await navigator.mediaDevices.getUserMedia({ video: true });
+      st.getTracks().forEach(t => t.stop());
+    } catch (e) {
+      camNote = e.name === "NotAllowedError" ? BLOCKED
+        : e.name === "NotReadableError" ? "The camera is busy in another app. Close it there, then try again."
+        : e.name === "NotFoundError" ? "No camera found"
+        : `The camera did not start (${e.name}).`;
+    }
+    openMenu();
+  }
+  function note(text) { const p = document.createElement("p"); p.className = "none"; p.textContent = text; return p; }
+
+  function fillMenu() {
+    menu.innerHTML = "";
+    const h1 = document.createElement("h3"); h1.textContent = "Cameras"; menu.appendChild(h1);
+    if (needsAllow()) {
+      menu.appendChild(item(CAM_ICON, "Show cameras", false, askCameras));
+    } else {
+      cams.forEach((c, i) => menu.appendChild(item(CAM_ICON, c.label || `Camera ${i + 1}`,
+        adaSources.kind === "browser" && stream && camLabel === (c.label || `Camera ${i + 1}`), () => startCamera(c, i))));
+    }
+    if (listNote && !needsAllow()) menu.appendChild(note(listNote));
+    if (camNote) menu.appendChild(note(camNote));
+    const h2 = document.createElement("h3"); h2.textContent = "Videos"; menu.appendChild(h2);
+    if (!adaSources.videos.length) menu.appendChild(note("No videos yet."));
+    adaSources.videos.forEach(v => {
+      const on = adaSources.kind === "video" && adaSources.current === v.name;
+      const row = document.createElement("div"); row.className = "vrow"; row.dataset.path = v.path;
+      row.appendChild(item(FILE_ICON, v.name, on, () => pickVideo(v)));
+      if (!on) {
+        const rm = document.createElement("button"); rm.type = "button"; rm.className = "rm";
+        rm.setAttribute("aria-label", `More for ${v.name}`); rm.title = "More";
+        rm.innerHTML = '<svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px"><circle cx="6" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>';
+        rm.onclick = (e) => { e.stopPropagation(); openMore(rm, v); };
+        row.appendChild(rm);
+      }
+      menu.appendChild(row);
+    });
+    if (uploading) {
+      const u = document.createElement("div"); u.className = "up";
+      u.innerHTML = '<div class="t"></div><div class="bar"><i></i></div>';
+      u.querySelector(".t").textContent = `Uploading ${uploading.name}` + (uploading.left > 1 ? ` (${uploading.left - 1} more after)` : "");
+      u.querySelector("i").style.width = `${Math.round(uploading.frac * 100)}%`;
+      menu.appendChild(u); upBar = u.querySelector("i");
+    } else {
+      { const up = item(UP_ICON, "Upload videos…", false, () => picker.click()); up.classList.add("quiet");
+        const sep = document.createElement("div"); sep.className = "sep"; menu.appendChild(sep); menu.appendChild(up); }
+    }
+    if (upNote) menu.appendChild(note(upNote));
+  }
+
+  // ---- Upload (K-41): videos go into Ada's video folder; pick files, or drop them on the video ----
+  const UP_ICON = '<svg class="icon" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>';
+  const VIDEO_EXT = /\.(mov|mp4|m4v|avi|mkv)$/i;
+  // ··· on a video opens a small menu beside it with Delete (K-41). Delete moves the file to data/videos/removed/.
+  const more = document.getElementById("more");
+  let moreFor = null;
+  function openMore(btn, v) {
+    if (moreFor && moreFor.path === v.path) { closeMore(); return; }
+    closeMore(); moreFor = v;
+    const st = document.getElementById("stage").getBoundingClientRect(), r = btn.getBoundingClientRect();
+    more.hidden = false;
+    more.style.left = `${r.right - st.left - more.offsetWidth}px`;
+    more.style.top = `${r.bottom - st.top + 4}px`;
+    if (r.bottom + 4 + more.offsetHeight > st.bottom) more.style.top = `${r.top - st.top - more.offsetHeight - 4}px`;
+    btn.closest(".vrow").classList.add("more-open");
+    moreInfo.textContent = " ";
+    send({ cmd: "video_info", path: v.path });
+    more.querySelector("button").focus();
+  }
+  function closeMore() {
+    more.hidden = true; moreFor = null;
+    menu.querySelectorAll(".vrow.more-open").forEach(r => r.classList.remove("more-open"));
+  }
+  if (!/Mac/.test(navigator.platform)) document.getElementById("morereveal").textContent = "Open folder";
+  const moreInfo = document.getElementById("moreinfo");
+  function showInfo(m) {
+    const t = m.seconds == null ? "" : m.seconds >= 60 ? `${Math.floor(m.seconds / 60)} min ${Math.round(m.seconds % 60)} s` : `${Math.round(m.seconds)} s`;
+    const mb = m.bytes >= 1e9 ? `${(m.bytes / 1e9).toFixed(1)} GB` : `${Math.max(1, Math.round(m.bytes / 1e6))} MB`;
+    moreInfo.textContent = [t, mb, m.width ? `${m.width}×${m.height}` : ""].filter(Boolean).join(", ");
+  }
+  const send = (o) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); };
+  more.querySelectorAll("button[data-act]").forEach(b => b.onclick = (e) => {
+    e.stopPropagation();
+    const v = moreFor, act = b.dataset.act; closeMore();
+    if (!v) return;
+    if (act === "play") { closeMenu(); stopCamera(); send({ cmd: "source", kind: "video", path: v.path }); }
+    else if (act === "rename") renameRow(v);
+    else if (act === "reveal") send({ cmd: "reveal_video", path: v.path });
+    else if (act === "delete") send({ cmd: "remove_video", path: v.path });
+  });
+  function renameRow(v) {
+    const row = [...menu.querySelectorAll(".vrow")].find(r => r.dataset.path === v.path);
+    if (!row) return;
+    const dot = v.name.lastIndexOf("."), stem = dot > 0 ? v.name.slice(0, dot) : v.name;
+    row.innerHTML = ""; row.classList.add("renaming");
+    const box = document.createElement("input"); box.value = stem; box.setAttribute("aria-label", `New name for ${v.name}`);
+    row.appendChild(box); box.focus(); box.select();
+    let done = false;
+    const finish = (save) => {
+      if (done) return; done = true;
+      const name = box.value.trim();
+      if (save && name && name !== stem) send({ cmd: "rename_video", path: v.path, name });
+      fillMenu();
+    };
+    box.addEventListener("keydown", (e) => {
+      e.stopPropagation();
+      if (e.key === "Enter") { e.preventDefault(); finish(true); }
+      else if (e.key === "Escape") { e.preventDefault(); finish(false); }
+    });
+    box.addEventListener("blur", () => finish(true));
+    box.addEventListener("click", (e) => e.stopPropagation());
+  }
+  more.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeMore(); } });
+  document.addEventListener("click", (e) => { if (moreFor && !more.contains(e.target) && !(e.target.closest && e.target.closest(".rm"))) closeMore(); }, true);
+  menu.addEventListener("scroll", closeMore);
+  let confirmPath = null, uploading = null, upBar = null, upNote = "";
+  const picker = document.createElement("input");
+  picker.type = "file"; picker.multiple = true; picker.accept = ".mov,.mp4,.m4v,.avi,.mkv,video/*";
+  picker.onchange = () => { uploadAll([...picker.files]); picker.value = ""; };
+  async function uploadAll(files) {
+    const vids = files.filter(f => VIDEO_EXT.test(f.name));
+    upNote = vids.length < files.length ? "Only video files can be added (.mov, .mp4, .m4v, .avi, .mkv)." : "";
+    for (let i = 0; i < vids.length; i++) {
+      uploading = { name: vids[i].name, frac: 0, left: vids.length - i };
+      if (!menuOpen()) openMenu(); else fillMenu();
+      const err = await uploadOne(vids[i]);
+      if (err) upNote = `${vids[i].name} was not added: ${err}`;
+    }
+    uploading = null; if (menuOpen()) fillMenu();
+  }
+  function uploadOne(file) {
+    return new Promise((done) => {
+      const x = new XMLHttpRequest();
+      x.open("POST", "/upload");
+      x.setRequestHeader("X-Ada", "1");
+      x.setRequestHeader("X-File-Name", encodeURIComponent(file.name));
+      x.upload.onprogress = (e) => { if (e.lengthComputable && uploading) { uploading.frac = e.loaded / e.total; if (upBar) upBar.style.width = `${Math.round(uploading.frac * 100)}%`; } };
+      x.onload = () => { let r = {}; try { r = JSON.parse(x.responseText); } catch (e) {} done(x.status === 200 ? null : (r.error || `error ${x.status}`)); };
+      x.onerror = () => done("the connection to Ada broke");
+      x.send(file);
+    });
+  }
+  const stageEl = document.getElementById("stage");
+  stageEl.addEventListener("dragover", (e) => { if ([...e.dataTransfer.types].includes("Files")) { e.preventDefault(); stageEl.classList.add("dropping"); } });
+  stageEl.addEventListener("dragleave", (e) => { if (!stageEl.contains(e.relatedTarget)) stageEl.classList.remove("dropping"); });
+  stageEl.addEventListener("drop", (e) => { e.preventDefault(); stageEl.classList.remove("dropping"); uploadAll([...e.dataTransfer.files]); });
+  async function openMenu() {
+    // open at once; the camera list fills in when the browser answers (it can take a moment, or never come)
+    fillMenu(); menu.hidden = false; body.classList.add("menu-open"); srcBtn.setAttribute("aria-expanded", "true");
+    const first = menu.querySelector("button"); if (first) first.focus();
+    listCams().then(() => { if (menuOpen() && !menu.querySelector("input")) fillMenu(); }).catch(() => {});
+  }
+  function closeMenu() { confirmPath = null; closeMore(); menu.hidden = true; body.classList.remove("menu-open"); srcBtn.setAttribute("aria-expanded", "false"); }
+  srcBtn.onclick = (e) => { e.stopPropagation(); menuOpen() ? closeMenu() : openMenu(); };
+  document.addEventListener("click", (e) => { if (menuOpen() && !menu.contains(e.target) && e.target !== srcBtn) closeMenu(); });
+  menu.addEventListener("keydown", (e) => {
+    const items = [...menu.querySelectorAll("button")], i = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); (items[i + 1] || items[0]).focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); (items[i - 1] || items[items.length - 1]).focus(); }
+    else if (e.key === "Escape") { e.preventDefault(); closeMenu(); srcBtn.focus(); }
+  });
+  if (navigator.mediaDevices) navigator.mediaDevices.addEventListener("devicechange", async () => { if (menuOpen()) { await listCams(); fillMenu(); } });
+
+  function pickVideo(v) { stopCamera(); camNote = ""; if (ws && ws.readyState === 1) ws.send(JSON.stringify({ cmd: "source", kind: "video", path: v.path })); }
+
+  async function startCamera(c, i) {
+    stopCamera(); camNote = "";
+    const label = c.label || `Camera ${i + 1}`;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: false,
+        video: { deviceId: { exact: c.deviceId }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+    } catch (e) {
+      stream = null; camNote = `${label} did not start (${e.name}). Close other apps using it, then try again.`;
+      openMenu(); return;
+    }
+    camLabel = label;
+    grab.srcObject = stream; await grab.play().catch(() => {});
+    stream.getVideoTracks()[0].addEventListener("ended", () => { stopCamera(); state.textContent = "Camera lost"; });
+    if (ws && ws.readyState === 1) ws.send(JSON.stringify({ cmd: "source", kind: "browser", label }));
+    camTimer = setInterval(sendPicture, SEND_EVERY_MS);
+  }
+  function stopCamera() {
+    clearInterval(camTimer); camTimer = null; sending = false;
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    stream = null; grab.srcObject = null;
+  }
+  function sendPicture() {
+    // one picture in flight at a time, and none while paused: Ada would only freeze or drop it
+    if (sending || paused || !ws || ws.readyState !== 1 || ws.bufferedAmount > 0 || grab.readyState < 2 || !grab.videoWidth) return;
+    sending = true;
+    if (canvas.width !== grab.videoWidth) { canvas.width = grab.videoWidth; canvas.height = grab.videoHeight; }
+    canvas.getContext("2d").drawImage(grab, 0, 0);
+    canvas.toBlob((b) => { sending = false; if (b && ws && ws.readyState === 1 && stream) ws.send(b); }, "image/jpeg", 0.8);
+  }
+
+  // Nothing on yet: the empty video area just shows the source menu, open (once; closing it leaves it closed)
+  let autoOpened = false;
+  function showPick() {
+    if (img) return;
+    video.innerHTML = "";
+    if (!autoOpened && !menuOpen()) { autoOpened = true; openMenu(); }
+  }
+  function onSourceStatus(msg) {
+    adaSources.kind = msg.kind; adaSources.current = msg.source || "";
+    if (msg.kind === "none") showPick();
+    else if (msg.kind === "browser" && !stream) {
+      // the page was reloaded while Ada was on a page camera: pick the same camera up again (once)
+      if (!resumeTried) {
+        resumeTried = true;
+        listCams().then(() => {
+          const i = cams.findIndex(c => c.label && c.label === msg.source);
+          if (i >= 0) startCamera(cams[i], i); else showPick();
+        }).catch(() => showPick());
+      }
+    } else if (msg.kind !== "browser" && stream) stopCamera();   // switched elsewhere (another tab, or a video)
+  }
+  document.getElementById("askform").onsubmit = (e) => {
+    e.preventDefault();
+    const text = askBox.value.trim();
+    if (!text || !ws || ws.readyState !== 1) return;
+    // "/c" (or "/clear") at the end of the box clears the chat, and the box too, even after other words
+    if (/(^|\s)\/c(lear)?$/i.test(text)) { ws.send(JSON.stringify({ cmd: "clear" })); askBox.value = ""; syncAskClear(); return; }
+    clearHint();
+    const q = document.createElement("div"); q.className = "q"; q.textContent = text;
+    chat.appendChild(q); pending.push(startThinking());
+    ws.send(JSON.stringify({ cmd: "ask", text })); askBox.value = ""; syncAskClear();
+  };
+</script>
+</body>
+</html>

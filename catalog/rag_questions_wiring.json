@@ -1,0 +1,14 @@
+{
+  "about": "Wiring questions (P-45), LOCKED 2026-12-19 before the change for wiring answers was written and before any answer was seen. Each needs several connections, so 'facts' lists two or more that must all appear. Never tuned on, scored once. Same fields as rag_questions.json.",
+  "questions": [
+    {"q": "how do I hook up a 16x2 LCD to my arduino?", "kind": "board/module", "source": "board.md#16x2 LCD", "facts": ["RS", "D4|D4 to D7", "V0|contrast"]},
+    {"q": "how do I connect an I2C LCD to the uno?", "kind": "board/module", "source": "board.md#I2C LCD backpack", "facts": ["SDA", "A4", "A5"]},
+    {"q": "how do I wire the HC-SR04 to an arduino?", "kind": "board/module", "source": "board.md#Ultrasonic sensor (HC-SR04)", "facts": ["Trig", "Echo", "5 V|5V|VCC"]},
+    {"q": "how do I wire a relay module?", "kind": "board/module", "source": "board.md#Relay modules", "facts": ["IN", "COM", "NO"]},
+    {"q": "how do I wire a push button to an arduino pin?", "kind": "switch", "source": "switch.md#Reading a button|switch.md#Tactile push buttons", "facts": ["pull", "LOW|ground|GND"]},
+    {"q": "how do I connect a servo?", "kind": "motor", "source": "motor.md#Servo motors", "facts": ["signal", "ground|GND", "power|5 V|5V"]},
+    {"q": "how do I wire a potentiometer to an analog input?", "kind": "potentiometer", "source": "potentiometer.md#What it does", "facts": ["middle|wiper", "outer|ground|GND"]},
+    {"q": "how do I connect an LED to an arduino pin?", "kind": "LED", "source": "LED.md#What it does|resistor.md#Resistor for an LED|LED.md#Which leg is which", "facts": ["resistor", "longer|anode|+"]},
+    {"q": "how do I wire a DHT11?", "kind": "board/module", "source": "board.md#Temperature and humidity sensor (DHT11)", "facts": ["data", "pull"]}
+  ]
+}

@@ -1,0 +1,1270 @@
+0000,now,LED,0.798
+0001,now,chip,4.125
+0002,now,potentiometer or trimmer,4.687
+0003,now,circuit board or module,5.228
+0004,now,potentiometer or trimmer,5.191
+0005,now,resistor,3.900
+0006,now,circuit board or module,6.862
+0007,now,chip,4.717
+0008,now,LED,6.256
+0009,now,capacitor,6.458
+0010,now,potentiometer or trimmer,6.134
+0011,now,potentiometer or trimmer,7.152
+0012,now,circuit board or module,5.962
+0013,now,potentiometer or trimmer,5.773
+0014,now,potentiometer or trimmer,5.047
+0015,now,circuit board or module,5.701
+0016,now,LED,3.631
+0017,now,potentiometer or trimmer,4.192
+0018,now,potentiometer or trimmer,4.458
+0019,now,resistor,3.147
+0020,now,potentiometer or trimmer,3.495
+0021,now,potentiometer or trimmer,4.014
+0022,now,potentiometer or trimmer,3.440
+0023,now,potentiometer or trimmer,4.011
+0024,now,LED,3.381
+0025,now,potentiometer or trimmer,3.987
+0026,now,potentiometer or trimmer,3.909
+0027,now,resistor,3.517
+0028,now,potentiometer or trimmer,3.685
+0029,now,potentiometer or trimmer,4.395
+0030,now,potentiometer or trimmer,4.326
+0031,now,potentiometer or trimmer,4.360
+0032,now,LED,3.212
+0033,now,chip,3.296
+0034,now,chip,2.830
+0035,now,potentiometer or trimmer,3.538
+0036,now,push button or switch,3.634
+0037,now,potentiometer or trimmer,3.779
+0038,now,capacitor,3.652
+0039,now,potentiometer or trimmer,4.060
+0040,now,LED,3.341
+0041,now,circuit board or module,3.120
+0042,now,potentiometer or trimmer,3.587
+0043,now,circuit board or module,3.932
+0044,now,resistor,3.412
+0045,now,capacitor,3.680
+0046,now,potentiometer or trimmer,3.997
+0047,now,push button or switch,3.748
+0048,now,potentiometer or trimmer,5.074
+0049,now,circuit board or module,5.884
+0050,now,potentiometer or trimmer,5.060
+0051,now,chip,6.284
+0052,now,potentiometer or trimmer,5.826
+0053,now,potentiometer or trimmer,10.709
+0054,now,potentiometer or trimmer,5.897
+0055,now,resistor,4.323
+0056,now,resistor,5.779
+0057,now,circuit board or module,4.230
+0058,now,push button or switch,6.888
+0059,now,push button or switch,6.253
+0060,now,battery,4.499
+0061,now,circuit board or module,6.156
+0062,now,potentiometer or trimmer,5.088
+0063,now,LED,4.407
+0064,now,potentiometer or trimmer,3.968
+0065,now,potentiometer or trimmer,4.840
+0066,now,potentiometer or trimmer,5.962
+0067,now,resistor,4.307
+0068,now,potentiometer or trimmer,4.963
+0069,now,potentiometer or trimmer,6.490
+0070,now,resistor,5.545
+0071,now,potentiometer or trimmer,6.757
+0072,now,capacitor,6.296
+0073,now,potentiometer or trimmer,5.666
+0074,now,transistor or voltage regulator,5.934
+0075,now,potentiometer or trimmer,5.495
+0076,now,capacitor,4.269
+0077,now,potentiometer or trimmer,4.284
+0078,now,LED,3.680
+0079,now,potentiometer or trimmer,7.091
+0080,now,potentiometer or trimmer,5.392
+0081,now,potentiometer or trimmer,4.977
+0082,now,potentiometer or trimmer,5.501
+0083,now,circuit board or module,5.155
+0084,now,circuit board or module,4.656
+0085,now,chip,3.971
+0086,now,breadboard,3.304
+0087,now,transistor or voltage regulator,4.023
+0088,now,potentiometer or trimmer,4.765
+0089,now,potentiometer or trimmer,4.309
+0090,now,LED,3.890
+0091,now,capacitor,5.574
+0092,now,breadboard,3.764
+0093,now,potentiometer or trimmer,3.792
+0094,now,breadboard,3.390
+0095,now,chip,3.521
+0096,now,chip,3.532
+0097,now,chip,3.233
+0098,now,circuit board or module,3.905
+0099,now,chip,3.160
+0100,now,circuit board or module,3.646
+0101,now,chip,3.756
+0102,now,circuit board or module,3.853
+0103,now,potentiometer or trimmer,4.644
+0104,now,chip,3.908
+0105,now,transistor or voltage regulator,3.975
+0106,now,chip,4.240
+0107,now,chip,4.080
+0108,now,circuit board or module,4.316
+0109,now,chip,3.572
+0110,now,chip,3.686
+0111,now,chip,3.871
+0112,now,potentiometer or trimmer,4.911
+0113,now,transistor or voltage regulator,4.443
+0114,now,push button or switch,4.097
+0115,now,potentiometer or trimmer,5.412
+0116,now,potentiometer or trimmer,4.294
+0117,now,potentiometer or trimmer,3.728
+0118,now,potentiometer or trimmer,5.315
+0119,now,potentiometer or trimmer,4.712
+0120,now,potentiometer or trimmer,4.476
+0121,now,potentiometer or trimmer,4.273
+0122,now,breadboard,4.965
+0123,now,breadboard,4.036
+0124,now,circuit board or module,3.708
+0125,now,potentiometer or trimmer,4.396
+0126,now,potentiometer or trimmer,4.758
+0127,now,potentiometer or trimmer,4.385
+0128,now,potentiometer or trimmer,4.384
+0129,now,potentiometer or trimmer,4.642
+0130,now,fuse,3.858
+0131,now,potentiometer or trimmer,4.199
+0132,now,potentiometer or trimmer,4.953
+0133,now,potentiometer or trimmer,5.591
+0134,now,potentiometer or trimmer,6.313
+0135,now,potentiometer or trimmer,4.538
+0136,now,potentiometer or trimmer,4.985
+0137,now,chip,4.994
+0138,now,chip,3.536
+0139,now,push button or switch,5.313
+0140,now,battery,5.927
+0141,now,potentiometer or trimmer,4.021
+0142,now,resistor,3.753
+0143,now,potentiometer or trimmer,4.064
+0144,now,potentiometer or trimmer,4.130
+0145,now,capacitor,4.345
+0146,now,circuit board or module,4.692
+0147,now,potentiometer or trimmer,4.020
+0148,now,LED,3.679
+0149,now,potentiometer or trimmer,5.472
+0150,now,potentiometer or trimmer,4.835
+0151,now,resistor,3.430
+0152,now,potentiometer or trimmer,3.650
+0153,now,potentiometer or trimmer,4.033
+0154,now,push button or switch,4.122
+0155,now,potentiometer or trimmer,4.744
+0156,now,potentiometer or trimmer,4.756
+0157,now,resistor,4.283
+0158,now,potentiometer or trimmer,4.100
+0159,now,LED,3.511
+0160,now,potentiometer or trimmer,3.779
+0161,now,capacitor,4.354
+0162,now,resistor,4.012
+0163,now,potentiometer or trimmer,4.703
+0164,now,resistor,3.837
+0165,now,capacitor,3.447
+0166,now,diode,4.576
+0167,now,capacitor,4.091
+0168,now,resistor,3.994
+0169,now,resistor,4.301
+0170,now,potentiometer or trimmer,4.304
+0171,now,capacitor,3.662
+0172,now,chip,3.634
+0173,now,potentiometer or trimmer,5.366
+0174,now,potentiometer or trimmer,3.684
+0175,now,potentiometer or trimmer,4.347
+0176,now,resistor,3.047
+0177,now,chip,2.953
+0178,now,capacitor,2.883
+0179,now,capacitor,3.316
+0180,now,resistor,3.328
+0181,now,resistor,3.327
+0182,now,resistor,3.438
+0183,now,resistor,3.435
+0184,now,resistor,3.200
+0185,now,potentiometer or trimmer,3.539
+0186,now,potentiometer or trimmer,4.835
+0187,now,LED,3.241
+0188,now,potentiometer or trimmer,4.030
+0189,now,potentiometer or trimmer,4.008
+0190,now,capacitor,3.718
+0191,now,potentiometer or trimmer,4.316
+0192,now,circuit board or module,3.731
+0193,now,battery,2.660
+0194,now,battery,3.317
+0195,now,potentiometer or trimmer,3.948
+0196,now,motor or servo,3.799
+0197,now,motor or servo,3.137
+0198,now,LED,2.953
+0199,now,potentiometer or trimmer,3.323
+0000,list_first,LED,0.449
+0001,list_first,chip,2.925
+0002,list_first,potentiometer or trimmer,2.115
+0003,list_first,circuit board or module,1.902
+0004,list_first,chip,1.465
+0005,list_first,resistor,1.842
+0006,list_first,circuit board or module,2.079
+0007,list_first,chip,1.686
+0008,list_first,LED,2.715
+0009,list_first,capacitor,2.762
+0010,list_first,potentiometer or trimmer,2.660
+0011,list_first,potentiometer or trimmer,3.099
+0012,list_first,circuit board or module,2.948
+0013,list_first,potentiometer or trimmer,4.921
+0014,list_first,motor or servo,3.436
+0015,list_first,circuit board or module,4.984
+0016,list_first,LED,1.849
+0017,list_first,capacitor,2.035
+0018,list_first,LED,2.884
+0019,list_first,chip,2.418
+0020,list_first,potentiometer or trimmer,3.318
+0021,list_first,chip,1.819
+0022,list_first,potentiometer or trimmer,3.815
+0023,list_first,resistor,3.159
+0024,list_first,LED,2.601
+0025,list_first,potentiometer or trimmer,4.321
+0026,list_first,resistor,1.758
+0027,list_first,resistor,1.987
+0028,list_first,chip,1.991
+0029,list_first,potentiometer or trimmer,4.473
+0030,list_first,potentiometer or trimmer,4.289
+0031,list_first,potentiometer or trimmer,4.175
+0032,list_first,LED,2.663
+0033,list_first,chip,2.607
+0034,list_first,chip,1.705
+0035,list_first,potentiometer or trimmer,3.190
+0036,list_first,push button or switch,2.856
+0037,list_first,motor or servo,2.888
+0038,list_first,capacitor,2.757
+0039,list_first,potentiometer or trimmer,4.194
+0040,list_first,LED,1.528
+0041,list_first,circuit board or module,2.750
+0042,list_first,potentiometer or trimmer,3.545
+0043,list_first,circuit board or module,4.114
+0044,list_first,resistor,1.924
+0045,list_first,capacitor,4.438
+0046,list_first,potentiometer or trimmer,4.725
+0047,list_first,push button or switch,3.249
+0048,list_first,circuit board or module,4.708
+0049,list_first,circuit board or module,2.809
+0050,list_first,potentiometer or trimmer,2.971
+0051,list_first,chip,3.797
+0052,list_first,potentiometer or trimmer,2.989
+0053,list_first,potentiometer or trimmer,2.798
+0054,list_first,LED,2.799
+0055,list_first,resistor,1.810
+0056,list_first,resistor,2.764
+0057,list_first,circuit board or module,2.261
+0058,list_first,push button or switch,2.710
+0059,list_first,push button or switch,2.852
+0060,list_first,battery,1.506
+0061,list_first,circuit board or module,4.175
+0062,list_first,transistor or voltage regulator,2.160
+0063,list_first,LED,2.615
+0064,list_first,breadboard,1.827
+0065,list_first,resistor,1.837
+0066,list_first,transistor or voltage regulator,2.971
+0067,list_first,resistor,1.866
+0068,list_first,transistor or voltage regulator,3.150
+0069,list_first,transistor or voltage regulator,2.909
+0070,list_first,resistor,1.806
+0071,list_first,potentiometer or trimmer,2.941
+0072,list_first,capacitor,3.944
+0073,list_first,potentiometer or trimmer,3.074
+0074,list_first,transistor or voltage regulator,2.143
+0075,list_first,potentiometer or trimmer,1.957
+0076,list_first,capacitor,1.694
+0077,list_first,potentiometer or trimmer,2.333
+0078,list_first,battery,2.557
+0079,list_first,potentiometer or trimmer,3.062
+0080,list_first,chip,2.606
+0081,list_first,potentiometer or trimmer,2.996
+0082,list_first,potentiometer or trimmer,3.837
+0083,list_first,circuit board or module,3.068
+0084,list_first,circuit board or module,1.866
+0085,list_first,chip,1.474
+0086,list_first,circuit board or module,3.023
+0087,list_first,transistor or voltage regulator,2.071
+0088,list_first,chip,2.636
+0089,list_first,resistor,2.423
+0090,list_first,potentiometer or trimmer,2.303
+0091,list_first,capacitor,2.889
+0092,list_first,circuit board or module,2.000
+0093,list_first,potentiometer or trimmer,2.376
+0094,list_first,breadboard,2.670
+0095,list_first,chip,2.587
+0096,list_first,chip,1.840
+0097,list_first,chip,1.838
+0098,list_first,circuit board or module,3.054
+0099,list_first,chip,2.452
+0100,list_first,circuit board or module,3.157
+0101,list_first,chip,1.917
+0102,list_first,circuit board or module,2.947
+0103,list_first,chip,1.852
+0104,list_first,chip,1.851
+0105,list_first,chip,3.012
+0106,list_first,chip,2.612
+0107,list_first,chip,2.679
+0108,list_first,circuit board or module,2.882
+0109,list_first,chip,2.561
+0110,list_first,chip,2.715
+0111,list_first,chip,2.631
+0112,list_first,transistor or voltage regulator,3.162
+0113,list_first,chip,2.531
+0114,list_first,push button or switch,2.677
+0115,list_first,chip,4.697
+0116,list_first,potentiometer or trimmer,2.747
+0117,list_first,chip,2.010
+0118,list_first,potentiometer or trimmer,2.548
+0119,list_first,potentiometer or trimmer,2.415
+0120,list_first,potentiometer or trimmer,2.249
+0121,list_first,potentiometer or trimmer,1.944
+0122,list_first,circuit board or module,4.506
+0123,list_first,circuit board or module,3.073
+0124,list_first,circuit board or module,3.290
+0125,list_first,potentiometer or trimmer,2.814
+0126,list_first,potentiometer or trimmer,2.676
+0127,list_first,potentiometer or trimmer,2.659
+0128,list_first,resistor,1.632
+0129,list_first,resistor,3.204
+0130,list_first,fuse,2.124
+0131,list_first,potentiometer or trimmer,2.760
+0132,list_first,potentiometer or trimmer,4.849
+0133,list_first,potentiometer or trimmer,5.598
+0134,list_first,potentiometer or trimmer,4.823
+0135,list_first,chip,1.848
+0136,list_first,potentiometer or trimmer,4.479
+0137,list_first,chip,2.995
+0138,list_first,chip,1.704
+0139,list_first,chip,3.574
+0140,list_first,battery,3.656
+0141,list_first,resistor,2.657
+0142,list_first,resistor,1.642
+0143,list_first,potentiometer or trimmer,2.576
+0144,list_first,chip,1.678
+0145,list_first,chip,2.856
+0146,list_first,circuit board or module,3.153
+0147,list_first,potentiometer or trimmer,3.070
+0148,list_first,circuit board or module,1.932
+0149,list_first,potentiometer or trimmer,4.595
+0150,list_first,circuit board or module,2.867
+0151,list_first,resistor,2.717
+0152,list_first,potentiometer or trimmer,3.026
+0153,list_first,resistor,1.762
+0154,list_first,push button or switch,2.871
+0155,list_first,potentiometer or trimmer,3.837
+0156,list_first,potentiometer or trimmer,2.863
+0157,list_first,potentiometer or trimmer,2.951
+0158,list_first,resistor,1.758
+0159,list_first,capacitor,1.680
+0160,list_first,potentiometer or trimmer,3.121
+0161,list_first,capacitor,1.916
+0162,list_first,resistor,1.565
+0163,list_first,capacitor,1.916
+0164,list_first,resistor,1.587
+0165,list_first,capacitor,2.788
+0166,list_first,resistor,1.768
+0167,list_first,capacitor,1.936
+0168,list_first,resistor,1.958
+0169,list_first,resistor,1.640
+0170,list_first,resistor,2.837
+0171,list_first,capacitor,2.638
+0172,list_first,chip,1.562
+0173,list_first,potentiometer or trimmer,3.968
+0174,list_first,resistor,2.404
+0175,list_first,capacitor,2.904
+0176,list_first,resistor,1.808
+0177,list_first,chip,2.550
+0178,list_first,LED,2.432
+0179,list_first,resistor,1.822
+0180,list_first,resistor,2.018
+0181,list_first,resistor,1.772
+0182,list_first,resistor,1.866
+0183,list_first,resistor,1.614
+0184,list_first,resistor,1.833
+0185,list_first,potentiometer or trimmer,3.461
+0186,list_first,potentiometer or trimmer,4.221
+0187,list_first,LED,2.548
+0188,list_first,potentiometer or trimmer,3.260
+0189,list_first,capacitor,3.707
+0190,list_first,chip,4.088
+0191,list_first,not a part,3.372
+0192,list_first,circuit board or module,3.101
+0193,list_first,transistor or voltage regulator,2.845
+0194,list_first,battery,2.411
+0195,list_first,circuit board or module,4.040
+0196,list_first,motor or servo,2.625
+0197,list_first,motor or servo,2.666
+0198,list_first,circuit board or module,2.062
+0199,list_first,circuit board or module,3.250
+0000,small,LED,0.462
+0001,small,chip,1.659
+0002,small,chip,1.687
+0003,small,circuit board or module,1.863
+0004,small,potentiometer or trimmer,2.012
+0005,small,potentiometer or trimmer,1.967
+0006,small,circuit board or module,1.871
+0007,small,LED,1.534
+0008,small,LED,1.681
+0009,small,capacitor,1.798
+0010,small,potentiometer or trimmer,2.005
+0011,small,potentiometer or trimmer,1.993
+0012,small,circuit board or module,1.867
+0013,small,potentiometer or trimmer,1.940
+0014,small,transistor or voltage regulator,1.961
+0015,small,circuit board or module,1.856
+0016,small,LED,3.048
+0017,small,capacitor,1.680
+0018,small,LED,1.487
+0019,small,chip,1.679
+0020,small,potentiometer or trimmer,2.084
+0021,small,chip,1.612
+0022,small,potentiometer or trimmer,2.100
+0023,small,resistor,1.649
+0024,small,LED,1.533
+0025,small,potentiometer or trimmer,1.966
+0026,small,resistor,1.624
+0027,small,resistor,1.574
+0028,small,transistor or voltage regulator,1.979
+0029,small,capacitor,1.821
+0030,small,potentiometer or trimmer,2.172
+0031,small,potentiometer or trimmer,2.172
+0032,small,LED,1.542
+0033,small,chip,1.553
+0034,small,chip,1.964
+0035,small,potentiometer or trimmer,1.976
+0036,small,potentiometer or trimmer,2.066
+0037,small,motor or servo,1.654
+0038,small,capacitor,1.682
+0039,small,capacitor,1.701
+0040,small,LED,1.483
+0041,small,circuit board or module,2.082
+0042,small,potentiometer or trimmer,1.934
+0043,small,circuit board or module,1.873
+0044,small,resistor,1.576
+0045,small,capacitor,1.666
+0046,small,transistor or voltage regulator,1.945
+0047,small,motor or servo,1.772
+0048,small,circuit board or module,2.028
+0049,small,circuit board or module,3.259
+0050,small,potentiometer or trimmer,2.005
+0051,small,chip,1.474
+0052,small,potentiometer or trimmer,2.133
+0053,small,potentiometer or trimmer,1.942
+0054,small,capacitor,1.667
+0055,small,resistor,1.556
+0056,small,resistor,1.604
+0057,small,circuit board or module,1.923
+0058,small,push button or switch,2.458
+0059,small,push button or switch,1.881
+0060,small,battery,3.283
+0061,small,circuit board or module,2.090
+0062,small,transistor or voltage regulator,1.902
+0063,small,LED,1.623
+0064,small,breadboard,1.644
+0065,small,potentiometer or trimmer,2.093
+0066,small,potentiometer or trimmer,1.999
+0067,small,potentiometer or trimmer,1.959
+0068,small,resistor,1.578
+0069,small,potentiometer or trimmer,1.974
+0070,small,resistor,1.549
+0071,small,potentiometer or trimmer,1.971
+0072,small,capacitor,1.807
+0073,small,potentiometer or trimmer,3.619
+0074,small,transistor or voltage regulator,2.003
+0075,small,chip,1.497
+0076,small,capacitor,1.765
+0077,small,circuit board or module,2.032
+0078,small,potentiometer or trimmer,2.147
+0079,small,potentiometer or trimmer,2.121
+0080,small,potentiometer or trimmer,1.949
+0081,small,potentiometer or trimmer,1.965
+0082,small,chip,1.529
+0083,small,circuit board or module,2.218
+0084,small,circuit board or module,1.851
+0085,small,chip,1.501
+0086,small,circuit board or module,1.887
+0087,small,potentiometer or trimmer,2.128
+0088,small,LED,1.614
+0089,small,resistor,3.243
+0090,small,potentiometer or trimmer,2.081
+0091,small,capacitor,1.649
+0092,small,transistor or voltage regulator,2.492
+0093,small,chip,2.935
+0094,small,breadboard,4.925
+0095,small,chip,4.849
+0096,small,chip,4.872
+0097,small,chip,4.852
+0098,small,circuit board or module,4.689
+0099,small,chip,2.143
+0100,small,circuit board or module,4.222
+0101,small,chip,2.331
+0102,small,circuit board or module,4.941
+0103,small,chip,2.378
+0104,small,chip,4.403
+0105,small,chip,4.291
+0106,small,chip,2.748
+0107,small,chip,4.680
+0108,small,circuit board or module,3.374
+0109,small,chip,5.463
+0110,small,chip,4.996
+0111,small,chip,4.515
+0112,small,transistor or voltage regulator,5.428
+0113,small,transistor or voltage regulator,5.645
+0114,small,push button or switch,3.085
+0115,small,chip,5.020
+0116,small,resistor,4.516
+0117,small,chip,2.479
+0118,small,potentiometer or trimmer,5.630
+0119,small,resistor,2.395
+0120,small,potentiometer or trimmer,5.057
+0121,small,potentiometer or trimmer,3.355
+0122,small,circuit board or module,4.433
+0123,small,circuit board or module,4.492
+0124,small,circuit board or module,4.509
+0125,small,potentiometer or trimmer,4.846
+0126,small,potentiometer or trimmer,5.795
+0127,small,resistor,4.083
+0128,small,chip,4.948
+0129,small,resistor,3.459
+0130,small,fuse,4.587
+0131,small,potentiometer or trimmer,5.271
+0132,small,potentiometer or trimmer,5.480
+0133,small,circuit board or module,5.169
+0134,small,potentiometer or trimmer,3.034
+0135,small,chip,3.960
+0136,small,potentiometer or trimmer,2.599
+0137,small,chip,4.759
+0138,small,chip,2.892
+0139,small,battery,5.016
+0140,small,battery,5.123
+0141,small,resistor,5.253
+0142,small,resistor,2.856
+0143,small,potentiometer or trimmer,5.898
+0144,small,potentiometer or trimmer,4.966
+0145,small,capacitor,4.682
+0146,small,circuit board or module,2.970
+0147,small,resistor,5.054
+0148,small,circuit board or module,3.562
+0149,small,push button or switch,4.584
+0150,small,resistor,4.717
+0151,small,resistor,4.601
+0152,small,potentiometer or trimmer,4.910
+0153,small,resistor,2.881
+0154,small,potentiometer or trimmer,6.381
+0155,small,potentiometer or trimmer,3.391
+0156,small,potentiometer or trimmer,5.352
+0157,small,potentiometer or trimmer,5.512
+0158,small,resistor,4.406
+0159,small,LED,4.534
+0160,small,resistor,2.557
+0161,small,diode,4.454
+0162,small,resistor,5.064
+0163,small,capacitor,4.759
+0164,small,resistor,4.159
+0165,small,capacitor,4.877
+0166,small,resistor,2.839
+0167,small,capacitor,5.011
+0168,small,resistor,2.921
+0169,small,resistor,4.754
+0170,small,resistor,5.321
+0171,small,transistor or voltage regulator,3.627
+0172,small,chip,4.327
+0173,small,potentiometer or trimmer,2.874
+0174,small,potentiometer or trimmer,4.744
+0175,small,LED,4.484
+0176,small,resistor,3.330
+0177,small,chip,4.620
+0178,small,diode,4.267
+0179,small,resistor,2.691
+0180,small,resistor,5.487
+0181,small,resistor,3.118
+0182,small,resistor,4.415
+0183,small,resistor,4.295
+0184,small,resistor,3.041
+0185,small,potentiometer or trimmer,4.624
+0186,small,potentiometer or trimmer,2.802
+0187,small,LED,4.047
+0188,small,potentiometer or trimmer,2.266
+0189,small,potentiometer or trimmer,3.794
+0190,small,circuit board or module,2.165
+0191,small,chip,2.739
+0192,small,circuit board or module,5.558
+0193,small,potentiometer or trimmer,4.979
+0194,small,battery,4.025
+0195,small,potentiometer or trimmer,5.360
+0196,small,motor or servo,3.162
+0197,small,motor or servo,4.576
+0198,small,resistor,1.945
+0199,small,LED,1.803
+0000,four,LED,0.479
+0001,four,circuit board or module,3.210
+0002,four,push button or switch,2.900
+0003,four,circuit board or module,2.713
+0004,four,motor or servo,2.084
+0005,four,motor or servo,2.026
+0006,four,circuit board or module,2.564
+0007,four,LED,3.691
+0008,four,LED,2.278
+0009,four,capacitor,2.620
+0010,four,resistor,2.500
+0011,four,LED,2.479
+0012,four,circuit board or module,3.624
+0013,four,motor or servo,2.471
+0014,four,motor or servo,3.007
+0015,four,circuit board or module,3.876
+0016,four,LED,3.679
+0017,four,fuse,2.669
+0018,four,LED,2.515
+0019,four,capacitor,4.196
+0020,four,potentiometer or trimmer,3.923
+0021,four,chip,2.459
+0022,four,another electronic part,3.778
+0023,four,inductor or coil,2.775
+0024,four,fuse,3.103
+0025,four,capacitor,3.012
+0026,four,resistor,3.075
+0027,four,push button or switch,3.090
+0028,four,push button or switch,2.187
+0029,four,capacitor,2.969
+0030,four,capacitor,2.580
+0031,four,capacitor,3.403
+0032,four,fuse,2.163
+0033,four,chip,1.700
+0034,four,transistor or voltage regulator,3.069
+0035,four,potentiometer or trimmer,3.635
+0036,four,motor or servo,2.711
+0037,four,battery,2.620
+0038,four,capacitor,1.760
+0039,four,capacitor,1.712
+0040,four,chip,2.489
+0041,four,circuit board or module,2.524
+0042,four,potentiometer or trimmer,2.742
+0043,four,circuit board or module,1.889
+0044,four,resistor,2.306
+0045,four,capacitor,1.917
+0046,four,chip,1.588
+0047,four,inductor or coil,2.770
+0048,four,potentiometer or trimmer,2.650
+0049,four,circuit board or module,2.650
+0050,four,potentiometer or trimmer,2.903
+0051,four,chip,2.409
+0052,four,potentiometer or trimmer,2.769
+0053,four,potentiometer or trimmer,2.897
+0054,four,LED,1.661
+0055,four,resistor,1.661
+0056,four,resistor,2.437
+0057,four,circuit board or module,2.659
+0058,four,switch,2.497
+0059,four,push button or switch,2.740
+0060,four,battery,2.312
+0061,four,circuit board or module,2.747
+0062,four,transistor or voltage regulator,2.062
+0063,four,LED,2.258
+0064,four,resistor,1.741
+0065,four,transistor or voltage regulator,2.354
+0066,four,transistor or voltage regulator,2.548
+0067,four,resistor,1.704
+0068,four,motor or servo,2.388
+0069,four,potentiometer or trimmer,2.898
+0070,four,resistor,1.625
+0071,four,transistor or voltage regulator,1.913
+0072,four,capacitor,1.619
+0073,four,potentiometer or trimmer,2.742
+0074,four,transistor or voltage regulator,2.426
+0075,four,transistor or voltage regulator,2.001
+0076,four,transistor or voltage regulator,1.883
+0077,four,transistor or voltage regulator,2.010
+0078,four,chip,1.568
+0079,four,potentiometer or trimmer,1.963
+0080,four,LED,1.615
+0081,four,LED,1.611
+0082,four,transistor or voltage regulator,2.041
+0083,four,circuit board or module,1.939
+0084,four,circuit board or module,2.736
+0085,four,chip,1.712
+0086,four,breadboard,1.741
+0087,four,capacitor,2.514
+0088,four,LED,3.447
+0089,four,diode,2.525
+0090,four,LED,3.422
+0091,four,capacitor,2.131
+0092,four,breadboard,1.838
+0093,four,another electronic part,3.650
+0094,four,breadboard,4.134
+0095,four,chip,3.463
+0096,four,chip,3.839
+0097,four,chip,4.097
+0098,four,circuit board or module,4.602
+0099,four,chip,3.014
+0100,four,circuit board or module,4.332
+0101,four,chip,3.689
+0102,four,circuit board or module,4.139
+0103,four,circuit board or module,3.685
+0104,four,chip,4.130
+0105,four,chip,4.298
+0106,four,chip,4.488
+0107,four,chip,4.364
+0108,four,circuit board or module,4.415
+0109,four,chip,5.080
+0110,four,chip,3.939
+0111,four,chip,5.147
+0112,four,inductor or coil,5.474
+0113,four,transistor or voltage regulator,4.934
+0114,four,push button or switch,4.890
+0115,four,LED,4.895
+0116,four,resistor,4.408
+0117,four,chip,4.713
+0118,four,capacitor,3.370
+0119,four,resistor,4.349
+0120,four,battery,3.491
+0121,four,capacitor,3.782
+0122,four,fuse,4.094
+0123,four,breadboard,4.184
+0124,four,circuit board or module,2.964
+0125,four,inductor or coil,3.923
+0126,four,fuse,3.899
+0127,four,push button or switch,4.513
+0128,four,fuse,2.654
+0129,four,fuse,3.951
+0130,four,fuse,2.600
+0131,four,push button or switch,3.419
+0132,four,fuse,3.900
+0133,four,transistor or voltage regulator,4.225
+0134,four,push button or switch,4.320
+0135,four,transistor or voltage regulator,4.281
+0136,four,potentiometer or trimmer,4.363
+0137,four,chip,2.601
+0138,four,chip,3.377
+0139,four,capacitor,3.036
+0140,four,capacitor,3.589
+0141,four,resistor,3.426
+0142,four,fuse,2.974
+0143,four,capacitor,2.308
+0144,four,motor or servo,4.329
+0145,four,motor or servo,4.118
+0146,four,circuit board or module,4.576
+0147,four,LED,2.986
+0148,four,another electronic part,3.405
+0149,four,push button or switch,4.332
+0150,four,circuit board or module,3.550
+0151,four,resistor,2.845
+0152,four,capacitor,4.477
+0153,four,fuse,4.284
+0154,four,potentiometer or trimmer,4.528
+0155,four,potentiometer or trimmer,4.276
+0156,four,potentiometer or trimmer,4.630
+0157,four,circuit board or module,4.358
+0158,four,resistor,3.249
+0159,four,capacitor,3.850
+0160,four,capacitor,3.096
+0161,four,another electronic part,3.292
+0162,four,resistor,2.326
+0163,four,capacitor,3.510
+0164,four,fuse,3.780
+0165,four,capacitor,3.282
+0166,four,capacitor,4.412
+0167,four,capacitor,3.541
+0168,four,resistor,3.938
+0169,four,resistor,2.735
+0170,four,battery,3.351
+0171,four,motor or servo,3.033
+0172,four,chip,3.219
+0173,four,another electronic part,2.865
+0174,four,capacitor,3.645
+0175,four,capacitor,2.775
+0176,four,resistor,2.771
+0177,four,chip,3.388
+0178,four,capacitor,3.629
+0179,four,capacitor,4.118
+0180,four,fuse,3.118
+0181,four,resistor,3.808
+0182,four,resistor,3.356
+0183,four,resistor,2.271
+0184,four,resistor,2.506
+0185,four,resistor,2.909
+0186,four,another electronic part,3.877
+0187,four,LED,2.978
+0188,four,capacitor,3.740
+0189,four,motor or servo,3.118
+0190,four,inductor or coil,3.839
+0191,four,push button or switch,4.049
+0192,four,circuit board or module,4.485
+0193,four,motor or servo,4.076
+0194,four,battery,3.175
+0195,four,motor or servo,4.866
+0196,four,motor or servo,4.217
+0197,four,motor or servo,4.199
+0198,four,LED,4.183
+0199,four,motor or servo,3.420
+0200,list_first,chip,5.281
+0201,list_first,chip,5.084
+0202,list_first,potentiometer or trimmer,6.735
+0203,list_first,chip,5.906
+0204,list_first,chip,5.811
+0205,list_first,chip,2.871
+0206,list_first,potentiometer or trimmer,8.182
+0207,list_first,chip,5.649
+0208,list_first,chip,6.469
+0209,list_first,potentiometer or trimmer,5.709
+0210,list_first,chip,6.022
+0211,list_first,chip,4.965
+0212,list_first,chip,2.346
+0213,list_first,chip,4.888
+0214,list_first,chip,3.475
+0215,list_first,chip,5.146
+0216,list_first,chip,2.737
+0217,list_first,chip,4.373
+0218,list_first,chip,2.823
+0219,list_first,chip,4.968
+0220,list_first,potentiometer or trimmer,6.250
+0221,list_first,chip,2.970
+0222,list_first,chip,4.403
+0223,list_first,potentiometer or trimmer,8.060
+0224,list_first,circuit board or module,3.510
+0225,list_first,circuit board or module,5.800
+0226,list_first,circuit board or module,4.936
+0227,list_first,chip,6.250
+0228,list_first,chip,6.803
+0229,list_first,potentiometer or trimmer,5.045
+0230,list_first,chip,5.482
+0231,list_first,capacitor,4.421
+0232,list_first,capacitor,4.890
+0233,list_first,chip,4.189
+0234,list_first,circuit board or module,5.728
+0235,list_first,potentiometer or trimmer,4.373
+0236,list_first,potentiometer or trimmer,5.785
+0237,list_first,breadboard,4.621
+0238,list_first,circuit board or module,5.064
+0239,list_first,potentiometer or trimmer,6.247
+0240,list_first,potentiometer or trimmer,7.499
+0241,list_first,push button or switch,4.811
+0242,list_first,potentiometer or trimmer,6.267
+0243,list_first,capacitor,5.832
+0244,list_first,LED,6.410
+0245,list_first,resistor,4.723
+0246,list_first,circuit board or module,6.254
+0247,list_first,capacitor,3.396
+0248,list_first,chip,4.822
+0249,list_first,potentiometer or trimmer,5.181
+0250,list_first,chip,4.020
+0251,list_first,resistor,5.665
+0252,list_first,chip,4.585
+0253,list_first,LED,2.515
+0254,list_first,resistor,6.695
+0255,list_first,resistor,4.241
+0256,list_first,resistor,4.899
+0257,list_first,resistor,4.726
+0258,list_first,resistor,4.801
+0259,list_first,potentiometer or trimmer,4.244
+0260,list_first,resistor,3.970
+0261,list_first,resistor,2.921
+0262,list_first,chip,5.730
+0263,list_first,chip,5.274
+0264,list_first,chip,4.542
+0265,list_first,chip,7.413
+0266,list_first,battery,6.178
+0267,list_first,capacitor,4.929
+0268,list_first,resistor,4.098
+0269,list_first,chip,5.949
+0270,list_first,resistor,5.891
+0271,list_first,resistor,5.422
+0272,list_first,resistor,4.883
+0273,list_first,chip,4.536
+0274,list_first,circuit board or module,5.915
+0275,list_first,potentiometer or trimmer,4.822
+0276,list_first,chip,6.630
+0277,list_first,battery,4.379
+0278,list_first,circuit board or module,4.817
+0279,list_first,circuit board or module,3.345
+0280,list_first,chip,5.675
+0281,list_first,capacitor,4.770
+0282,list_first,capacitor,4.111
+0283,list_first,chip,6.351
+0284,list_first,resistor,3.403
+0285,list_first,chip,4.409
+0286,list_first,resistor,4.944
+0287,list_first,resistor,2.979
+0288,list_first,capacitor,5.283
+0289,list_first,resistor,5.049
+0290,list_first,resistor,4.954
+0291,list_first,potentiometer or trimmer,4.060
+0292,list_first,LED,5.945
+0293,list_first,chip,3.646
+0294,list_first,resistor,4.134
+0295,list_first,chip,2.686
+0296,list_first,resistor,5.899
+0297,list_first,potentiometer or trimmer,4.053
+0298,list_first,circuit board or module,5.583
+0299,list_first,capacitor,4.364
+0300,list_first,resistor,5.646
+0301,list_first,LED,6.264
+0302,list_first,resistor,5.479
+0303,list_first,resistor,4.575
+0304,list_first,resistor,5.082
+0305,list_first,LED,5.111
+0306,list_first,LED,4.030
+0307,list_first,chip,5.132
+0308,list_first,resistor,6.060
+0309,list_first,chip,4.298
+0310,list_first,chip,7.027
+0311,list_first,transistor or voltage regulator,5.016
+0312,list_first,potentiometer or trimmer,6.106
+0313,list_first,battery,4.852
+0314,list_first,chip,4.164
+0315,list_first,capacitor,3.707
+0316,list_first,chip,2.253
+0317,list_first,resistor,3.828
+0318,list_first,circuit board or module,2.689
+0319,list_first,circuit board or module,4.544
+0320,list_first,inductor or coil,2.466
+0321,list_first,potentiometer or trimmer,3.530
+0322,list_first,potentiometer or trimmer,5.656
+0323,list_first,chip,3.956
+0324,list_first,chip,4.263
+0325,list_first,LED,2.422
+0326,list_first,chip,3.933
+0327,list_first,potentiometer or trimmer,4.094
+0328,list_first,breadboard,3.815
+0329,list_first,circuit board or module,4.110
+0330,list_first,chip,2.282
+0331,list_first,potentiometer or trimmer,4.823
+0332,list_first,capacitor,5.475
+0333,list_first,potentiometer or trimmer,3.788
+0334,list_first,chip,3.602
+0335,list_first,capacitor,3.881
+0336,list_first,chip,2.151
+0337,list_first,chip,3.285
+0338,list_first,potentiometer or trimmer,2.559
+0339,list_first,capacitor,2.210
+0340,list_first,potentiometer or trimmer,5.510
+0341,list_first,chip,3.315
+0342,list_first,chip,3.744
+0343,list_first,chip,3.016
+0344,list_first,capacitor,4.089
+0345,list_first,chip,3.566
+0346,list_first,resistor,3.171
+0347,list_first,potentiometer or trimmer,3.737
+0348,list_first,LED,4.633
+0349,list_first,resistor,4.424
+0350,list_first,capacitor,2.977
+0351,list_first,capacitor,5.426
+0352,list_first,transistor or voltage regulator,3.334
+0353,list_first,resistor,4.384
+0354,list_first,resistor,4.995
+0355,list_first,chip,4.800
+0356,list_first,potentiometer or trimmer,3.853
+0357,list_first,transistor or voltage regulator,4.373
+0358,list_first,circuit board or module,4.515
+0359,list_first,chip,4.162
+0360,list_first,potentiometer or trimmer,6.306
+0361,list_first,potentiometer or trimmer,7.191
+0362,list_first,transistor or voltage regulator,5.736
+0363,list_first,capacitor,4.749
+0364,list_first,capacitor,4.687
+0365,list_first,LED,4.786
+0366,list_first,resistor,2.416
+0367,list_first,circuit board or module,6.025
+0368,list_first,chip,2.308
+0369,list_first,potentiometer or trimmer,5.914
+0370,list_first,potentiometer or trimmer,5.193
+0371,list_first,capacitor,4.553
+0372,list_first,resistor,3.951
+0373,list_first,potentiometer or trimmer,4.467
+0374,list_first,resistor,4.087
+0375,list_first,LED,4.679
+0376,list_first,transistor or voltage regulator,4.726
+0377,list_first,transistor or voltage regulator,2.872
+0378,list_first,potentiometer or trimmer,5.030
+0379,list_first,resistor,2.255
+0380,list_first,chip,5.875
+0381,list_first,potentiometer or trimmer,3.488
+0382,list_first,potentiometer or trimmer,5.315
+0383,list_first,circuit board or module,5.796
+0384,list_first,chip,4.587
+0385,list_first,potentiometer or trimmer,6.791
+0386,list_first,potentiometer or trimmer,5.165
+0387,list_first,chip,6.482
+0388,list_first,potentiometer or trimmer,4.498
+0389,list_first,chip,4.394
+0390,list_first,capacitor,5.158
+0391,list_first,potentiometer or trimmer,6.463
+0392,list_first,chip,6.356
+0393,list_first,potentiometer or trimmer,6.253
+0394,list_first,capacitor,4.207
+0395,list_first,resistor,5.334
+0396,list_first,resistor,4.458
+0397,list_first,resistor,5.565
+0398,list_first,potentiometer or trimmer,6.970
+0399,list_first,chip,5.569
+0400,list_first,resistor,2.868
+0401,list_first,chip,5.850
+0402,list_first,resistor,4.959
+0403,list_first,chip,5.606
+0404,list_first,transistor or voltage regulator,4.225
+0405,list_first,chip,6.530
+0406,list_first,chip,8.780
+0407,list_first,circuit board or module,5.857
+0408,list_first,circuit board or module,4.920
+0409,list_first,potentiometer or trimmer,7.815
+0410,list_first,potentiometer or trimmer,7.094
+0411,list_first,potentiometer or trimmer,6.934
+0412,list_first,chip,4.543
+0413,list_first,chip,5.617
+0414,list_first,resistor,4.247
+0415,list_first,transistor or voltage regulator,7.312
+0416,list_first,potentiometer or trimmer,7.469
+0417,list_first,capacitor,5.278
+0418,list_first,resistor,4.704
+0419,list_first,resistor,5.051
+0420,list_first,resistor,4.444
+0421,list_first,LED,4.929
+0422,list_first,potentiometer or trimmer,3.614
+0423,list_first,resistor,4.593
+0424,list_first,resistor,4.645
+0425,list_first,resistor,2.544
+0426,list_first,resistor,4.403
+0427,list_first,push button or switch,4.399
+0428,list_first,transistor or voltage regulator,4.382
+0429,list_first,circuit board or module,5.919
+0430,list_first,circuit board or module,7.271
+0431,list_first,LED,4.547
+0432,list_first,circuit board or module,5.134
+0433,list_first,chip,5.310
+0434,list_first,circuit board or module,6.778
+0435,list_first,circuit board or module,3.199
+0436,list_first,motor or servo,4.564
+0437,list_first,circuit board or module,4.794
+0438,list_first,circuit board or module,4.204
+0439,list_first,circuit board or module,4.401
+0440,list_first,motor or servo,5.709
+0441,list_first,circuit board or module,4.013
+0442,list_first,circuit board or module,4.067
+0443,list_first,motor or servo,3.615
+0444,list_first,circuit board or module,4.625
+0445,list_first,motor or servo,3.514
+0446,list_first,potentiometer or trimmer,5.927
+0447,list_first,circuit board or module,4.885
+0448,list_first,circuit board or module,4.676
+0449,list_first,circuit board or module,3.013
+0450,list_first,circuit board or module,4.713
+0451,list_first,inductor or coil,4.668
+0452,list_first,circuit board or module,2.364
+0453,list_first,circuit board or module,4.249
+0454,list_first,LED,3.541
+0455,list_first,LED,5.031
+0456,list_first,LED,3.737
+0457,list_first,potentiometer or trimmer,4.520
+0458,list_first,potentiometer or trimmer,6.315
+0459,list_first,chip,4.487
+0460,list_first,LED,5.589
+0461,list_first,LED,4.885
+0462,list_first,LED,3.778
+0463,list_first,LED,5.337
+0464,list_first,chip,2.825
+0465,list_first,LED,5.120
+0466,list_first,LED,3.726
+0467,list_first,potentiometer or trimmer,6.082
+0468,list_first,potentiometer or trimmer,4.233
+0469,list_first,transistor or voltage regulator,5.806
+0470,list_first,LED,4.936
+0471,list_first,LED,4.559
+0472,list_first,LED,3.795
+0473,list_first,LED,5.202
+0474,list_first,LED,3.796
+0475,list_first,LED,4.445
+0476,list_first,LED,4.513
+0477,list_first,LED,3.830
+0478,list_first,potentiometer or trimmer,4.966
+0479,list_first,capacitor,3.756
+0480,list_first,potentiometer or trimmer,6.242
+0481,list_first,chip,2.287
+0482,list_first,circuit board or module,4.615
+0483,list_first,LED,5.427
+0484,list_first,chip,4.787
+0485,list_first,resistor,2.151
+0486,list_first,chip,1.983
+0487,list_first,potentiometer or trimmer,2.632
+0488,list_first,LED,5.247
+0489,list_first,chip,4.237
+0490,list_first,LED,4.535
+0491,list_first,potentiometer or trimmer,4.458
+0492,list_first,chip,2.322
+0493,list_first,potentiometer or trimmer,4.467
+0494,list_first,LED,4.727
+0495,list_first,chip,5.130
+0496,list_first,chip,5.181
+0497,list_first,resistor,2.210
+0498,list_first,circuit board or module,4.288
+0499,list_first,LED,4.855
+0500,list_first,chip,4.870
+0501,list_first,potentiometer or trimmer,4.893
+0502,list_first,capacitor,5.717
+0503,list_first,resistor,4.847
+0504,list_first,potentiometer or trimmer,5.299
+0505,list_first,chip,4.763
+0506,list_first,chip,4.641
+0507,list_first,capacitor,5.583
+0508,list_first,capacitor,5.379
+0509,list_first,capacitor,4.456
+0510,list_first,circuit board or module,4.316
+0511,list_first,resistor,2.042
+0512,list_first,potentiometer or trimmer,2.979
+0513,list_first,resistor,2.321
+0514,list_first,resistor,3.720
+0515,list_first,chip,1.915
+0516,list_first,chip,3.856
+0517,list_first,capacitor,5.515
+0518,list_first,capacitor,6.281
+0519,list_first,circuit board or module,5.533
+0520,list_first,transistor or voltage regulator,4.565
+0521,list_first,chip,2.236
+0522,list_first,transistor or voltage regulator,4.539
+0523,list_first,resistor,2.008
+0524,list_first,chip,1.810
+0525,list_first,potentiometer or trimmer,2.270
+0526,list_first,capacitor,4.606
+0527,list_first,capacitor,4.408
+0528,list_first,potentiometer or trimmer,5.626
+0529,list_first,circuit board or module,4.256
+0530,list_first,resistor,2.004
+0531,list_first,potentiometer or trimmer,4.527
+0532,list_first,resistor,1.928
+0533,list_first,resistor,3.474
+0534,list_first,chip,1.641
+0535,list_first,chip,1.622
+0536,list_first,capacitor,4.170
+0537,list_first,circuit board or module,3.939
+0538,list_first,chip,4.075
+0539,list_first,potentiometer or trimmer,4.003
+0540,list_first,transistor or voltage regulator,4.242
+0541,list_first,circuit board or module,2.388
+0542,list_first,LED,3.985
+0543,list_first,potentiometer or trimmer,3.894
+0544,list_first,transistor or voltage regulator,3.575
+0545,list_first,circuit board or module,2.183
+0546,list_first,chip,3.055
+0547,list_first,potentiometer or trimmer,3.813
+0548,list_first,transistor or voltage regulator,3.759
+0549,list_first,circuit board or module,1.883
+0550,list_first,LED,3.197
+0551,list_first,potentiometer or trimmer,4.740
+0552,list_first,transistor or voltage regulator,4.676
+0553,list_first,transistor or voltage regulator,4.567
+0554,list_first,chip,3.889
+0555,list_first,potentiometer or trimmer,4.909
+0556,list_first,diode,3.485
+0557,list_first,transistor or voltage regulator,4.563
+0558,list_first,chip,3.736
+0559,list_first,transistor or voltage regulator,5.491
+0560,list_first,circuit board or module,4.252
+0561,list_first,chip,4.096
+0562,list_first,transistor or voltage regulator,3.948
+0563,list_first,transistor or voltage regulator,2.481
+0564,list_first,chip,4.751
+0565,list_first,transistor or voltage regulator,3.994
+0566,list_first,transistor or voltage regulator,2.291
+0567,list_first,chip,3.692
+0568,list_first,potentiometer or trimmer,3.330
+0569,list_first,chip,2.781
+0570,list_first,circuit board or module,2.892
+0571,list_first,circuit board or module,2.807
+0572,list_first,circuit board or module,2.779
+0573,list_first,circuit board or module,2.800
+0574,list_first,circuit board or module,2.803
+0575,list_first,chip,2.521
+0576,list_first,circuit board or module,2.858
+0577,list_first,chip,2.581
+0578,list_first,circuit board or module,2.959
+0579,list_first,chip,2.401
+0580,list_first,circuit board or module,2.846
+0581,list_first,chip,2.487
+0582,list_first,circuit board or module,2.816
+0583,list_first,circuit board or module,2.879
+0584,list_first,circuit board or module,2.920
+0585,list_first,chip,2.791
+0586,list_first,circuit board or module,3.167
+0587,list_first,potentiometer or trimmer,4.732
+0588,list_first,potentiometer or trimmer,6.035
+0589,list_first,potentiometer or trimmer,4.938
+0590,list_first,chip,5.036
+0591,list_first,chip,5.621
+0592,list_first,chip,3.054
+0593,list_first,circuit board or module,4.913
+0594,list_first,circuit board or module,3.771
+0595,list_first,potentiometer or trimmer,3.724
+0596,list_first,chip,4.275
+0597,list_first,chip,2.968
+0598,list_first,chip,4.379
+0599,list_first,chip,2.892
+0600,list_first,potentiometer or trimmer,3.398
+0601,list_first,chip,3.838
+0602,list_first,chip,2.715
+0603,list_first,chip,2.502
+0604,list_first,chip,4.018
+0605,list_first,chip,2.804
+0606,list_first,chip,2.537
+0607,list_first,chip,2.646
+0608,list_first,chip,2.467
+0609,list_first,chip,3.587
+0610,list_first,chip,2.959
+0611,list_first,chip,2.500
+0612,list_first,circuit board or module,4.118
+0613,list_first,potentiometer or trimmer,4.884
+0614,list_first,chip,3.709
+0615,list_first,chip,2.437
+0616,list_first,chip,2.708
+0617,list_first,circuit board or module,4.413
+0618,list_first,potentiometer or trimmer,2.955
+0619,list_first,chip,2.436
+0620,list_first,chip,2.550
+0621,list_first,LED,4.171
+0622,list_first,LED,3.617
+0623,list_first,transistor or voltage regulator,3.571
+0624,list_first,chip,3.227
+0625,list_first,chip,4.537
+0626,list_first,circuit board or module,4.665
+0627,list_first,battery,4.040
+0628,list_first,circuit board or module,2.131
+0629,list_first,circuit board or module,2.085
+0630,list_first,circuit board or module,2.206
+0631,list_first,circuit board or module,2.155
+0632,list_first,circuit board or module,2.277
+0633,list_first,resistor,1.545
+0634,list_first,capacitor,2.662
+0635,list_first,resistor,1.574
+0636,list_first,transistor or voltage regulator,2.950
+0637,list_first,chip,2.580
+0638,list_first,resistor,1.587
+0639,list_first,transistor or voltage regulator,3.170
+0640,list_first,chip,3.145
+0641,list_first,resistor,2.075
+0642,list_first,transistor or voltage regulator,3.765
+0643,list_first,resistor,1.966
+0644,list_first,potentiometer or trimmer,4.013
+0645,list_first,chip,2.807
+0646,list_first,resistor,1.647
+0647,list_first,resistor,2.836
+0648,list_first,resistor,1.646
+0649,list_first,potentiometer or trimmer,3.162
+0650,list_first,resistor,1.802
+0651,list_first,resistor,2.524
+0652,list_first,chip,2.461
+0653,list_first,breadboard,2.631
+0654,list_first,chip,1.509
+0655,list_first,transistor or voltage regulator,2.236
+0656,list_first,LED,1.675
+0657,list_first,potentiometer or trimmer,2.226
+0658,list_first,resistor,1.864
+0659,list_first,potentiometer or trimmer,3.017
+0660,list_first,LED,2.529
+0661,list_first,LED,1.697
+0662,list_first,LED,3.979
+0663,list_first,chip,1.730
+0664,list_first,potentiometer or trimmer,2.286
+0665,list_first,chip,1.824
+0666,list_first,chip,1.769
+0667,list_first,resistor,2.084
+0668,list_first,resistor,1.905
+0669,list_first,chip,1.791

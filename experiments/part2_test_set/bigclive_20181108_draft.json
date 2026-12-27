@@ -1,0 +1,1873 @@
+{
+ "video": "bigclive_20181108",
+ "drafted_by": "Claude (general AI), from the frame images; must be checked by Bank",
+ "frames": {
+  "12.2": [
+   {
+    "kind": "ignore",
+    "box": [
+     315,
+     860,
+     1260,
+     55
+    ],
+    "value": null,
+    "note": "LED bar (strip of SMD LEDs and resistors, D39)"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     345,
+     780,
+     1180,
+     220
+    ],
+    "value": null,
+    "note": "main board inside the housing"
+   },
+   {
+    "kind": "battery",
+    "box": [
+     685,
+     780,
+     220,
+     140
+    ],
+    "value": null,
+    "note": "NiMH battery pack"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     1035,
+     800,
+     480,
+     200
+    ],
+    "value": null,
+    "note": "parts under the clear plastic film (transformer, capacitors): ignore"
+   },
+   {
+    "kind": "buzzer",
+    "box": [
+     1260,
+     915,
+     55,
+     55
+    ],
+    "value": null,
+    "note": "black round buzzer"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1315,
+     915,
+     30,
+     45
+    ],
+    "value": null,
+    "note": "red DIP switch"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     1585,
+     700,
+     45,
+     50
+    ],
+    "value": null,
+    "note": "indicator LED in the front panel"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1640,
+     690,
+     75,
+     65
+    ],
+    "value": null,
+    "note": "red test push button"
+   }
+  ],
+  "178.89": [
+   {
+    "kind": "ignore",
+    "box": [
+     325,
+     515,
+     1270,
+     60
+    ],
+    "value": null,
+    "note": "LED bar (strip of SMD LEDs and resistors, D39)"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     360,
+     470,
+     1165,
+     215
+    ],
+    "value": null,
+    "note": "main board inside the housing"
+   },
+   {
+    "kind": "battery",
+    "box": [
+     700,
+     460,
+     220,
+     155
+    ],
+    "value": null,
+    "note": "NiMH battery pack"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     1050,
+     480,
+     480,
+     210
+    ],
+    "value": null,
+    "note": "parts under the clear plastic film (transformer, capacitors): ignore"
+   },
+   {
+    "kind": "buzzer",
+    "box": [
+     1270,
+     600,
+     55,
+     60
+    ],
+    "value": null,
+    "note": "black round buzzer"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1325,
+     605,
+     35,
+     50
+    ],
+    "value": null,
+    "note": "red DIP switch"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     1610,
+     345,
+     50,
+     50
+    ],
+    "value": null,
+    "note": "indicator LED in the front panel"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1665,
+     340,
+     70,
+     65
+    ],
+    "value": null,
+    "note": "red test push button"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     0,
+     770,
+     330,
+     310
+    ],
+    "value": null,
+    "note": "red mains test box (product)"
+   }
+  ],
+  "224.05": [
+   {
+    "kind": "ignore",
+    "box": [
+     325,
+     515,
+     1270,
+     60
+    ],
+    "value": null,
+    "note": "LED bar (strip of SMD LEDs and resistors, D39)"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     360,
+     470,
+     1165,
+     215
+    ],
+    "value": null,
+    "note": "main board inside the housing"
+   },
+   {
+    "kind": "battery",
+    "box": [
+     700,
+     460,
+     220,
+     155
+    ],
+    "value": null,
+    "note": "NiMH battery pack"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     1050,
+     480,
+     480,
+     210
+    ],
+    "value": null,
+    "note": "parts under the clear plastic film (transformer, capacitors): ignore"
+   },
+   {
+    "kind": "buzzer",
+    "box": [
+     1270,
+     600,
+     55,
+     60
+    ],
+    "value": null,
+    "note": "black round buzzer"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1325,
+     605,
+     35,
+     50
+    ],
+    "value": null,
+    "note": "red DIP switch"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     1610,
+     345,
+     50,
+     50
+    ],
+    "value": null,
+    "note": "indicator LED in the front panel"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1665,
+     340,
+     70,
+     65
+    ],
+    "value": null,
+    "note": "red test push button"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     0,
+     770,
+     330,
+     310
+    ],
+    "value": null,
+    "note": "red mains test box (product)"
+   }
+  ],
+  "234.74": [
+   {
+    "kind": "ignore",
+    "box": [
+     325,
+     515,
+     1270,
+     60
+    ],
+    "value": null,
+    "note": "LED bar (strip of SMD LEDs and resistors, D39)"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     360,
+     470,
+     1165,
+     215
+    ],
+    "value": null,
+    "note": "main board inside the housing"
+   },
+   {
+    "kind": "battery",
+    "box": [
+     700,
+     460,
+     220,
+     155
+    ],
+    "value": null,
+    "note": "NiMH battery pack"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     1050,
+     480,
+     480,
+     210
+    ],
+    "value": null,
+    "note": "parts under the clear plastic film (transformer, capacitors): ignore"
+   },
+   {
+    "kind": "buzzer",
+    "box": [
+     1270,
+     600,
+     55,
+     60
+    ],
+    "value": null,
+    "note": "black round buzzer"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1325,
+     605,
+     35,
+     50
+    ],
+    "value": null,
+    "note": "red DIP switch"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     1610,
+     345,
+     50,
+     50
+    ],
+    "value": null,
+    "note": "indicator LED in the front panel"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1665,
+     340,
+     70,
+     65
+    ],
+    "value": null,
+    "note": "red test push button"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     0,
+     770,
+     330,
+     310
+    ],
+    "value": null,
+    "note": "red mains test box (product)"
+   }
+  ],
+  "338.67": [
+   {
+    "kind": "ignore",
+    "box": [
+     455,
+     535,
+     1210,
+     80
+    ],
+    "value": null,
+    "note": "LED bar (strip of SMD LEDs and resistors, D39)"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     480,
+     500,
+     1130,
+     200
+    ],
+    "value": null,
+    "note": "main board inside the housing"
+   },
+   {
+    "kind": "battery",
+    "box": [
+     765,
+     495,
+     225,
+     150
+    ],
+    "value": null,
+    "note": "NiMH battery pack"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     1110,
+     480,
+     500,
+     200
+    ],
+    "value": null,
+    "note": "parts under the clear plastic film (transformer, capacitors): ignore"
+   },
+   {
+    "kind": "buzzer",
+    "box": [
+     1345,
+     610,
+     55,
+     60
+    ],
+    "value": null,
+    "note": "black round buzzer"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1400,
+     605,
+     30,
+     50
+    ],
+    "value": null,
+    "note": "red DIP switch"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     1680,
+     340,
+     45,
+     45
+    ],
+    "value": null,
+    "note": "indicator LED in the front panel"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1745,
+     330,
+     65,
+     60
+    ],
+    "value": null,
+    "note": "red test push button"
+   }
+  ],
+  "385.58": [
+   {
+    "kind": "ignore",
+    "box": [
+     245,
+     165,
+     1125,
+     75
+    ],
+    "value": null,
+    "note": "LED bar (strip of SMD LEDs and resistors, D39)"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     565,
+     540,
+     1180,
+     240
+    ],
+    "value": null,
+    "note": "main board inside the housing"
+   },
+   {
+    "kind": "battery",
+    "box": [
+     915,
+     550,
+     215,
+     60
+    ],
+    "value": null,
+    "note": "NiMH battery pack"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     1250,
+     580,
+     320,
+     200
+    ],
+    "value": null,
+    "note": "parts under the clear plastic film (transformer, capacitors): ignore"
+   },
+   {
+    "kind": "buzzer",
+    "box": [
+     1490,
+     715,
+     45,
+     55
+    ],
+    "value": null,
+    "note": "black round buzzer"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1540,
+     700,
+     30,
+     45
+    ],
+    "value": null,
+    "note": "red DIP switch"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     800,
+     615,
+     45,
+     25
+    ],
+    "value": null,
+    "note": "red DIP switch (M/NM)"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     1855,
+     460,
+     50,
+     50
+    ],
+    "value": null,
+    "note": "indicator LED in the front panel"
+   },
+   {
+    "kind": "tool: screwdriver",
+    "box": [
+     760,
+     640,
+     320,
+     330
+    ],
+    "value": null,
+    "note": "screwdriver in hand"
+   }
+  ],
+  "388.54": [
+   {
+    "kind": "ignore",
+    "box": [
+     245,
+     165,
+     1125,
+     75
+    ],
+    "value": null,
+    "note": "LED bar (strip of SMD LEDs and resistors, D39)"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     440,
+     540,
+     1160,
+     210
+    ],
+    "value": null,
+    "note": "main board inside the housing"
+   },
+   {
+    "kind": "battery",
+    "box": [
+     770,
+     550,
+     230,
+     135
+    ],
+    "value": null,
+    "note": "NiMH battery pack"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     1120,
+     550,
+     420,
+     200
+    ],
+    "value": null,
+    "note": "parts under the clear plastic film (transformer, capacitors): ignore"
+   },
+   {
+    "kind": "buzzer",
+    "box": [
+     1345,
+     690,
+     55,
+     55
+    ],
+    "value": null,
+    "note": "black round buzzer"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1400,
+     670,
+     30,
+     45
+    ],
+    "value": null,
+    "note": "red DIP switch"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     660,
+     620,
+     50,
+     30
+    ],
+    "value": null,
+    "note": "red DIP switch (M/NM)"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     1695,
+     420,
+     45,
+     45
+    ],
+    "value": null,
+    "note": "indicator LED in the front panel"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1755,
+     410,
+     70,
+     60
+    ],
+    "value": null,
+    "note": "red test push button"
+   }
+  ],
+  "406.97": [
+   {
+    "kind": "ignore",
+    "box": [
+     260,
+     90,
+     1110,
+     160
+    ],
+    "value": null,
+    "note": "LED bar (strip of SMD LEDs and resistors, D39)"
+   }
+  ],
+  "442.64": [
+   {
+    "kind": "ignore",
+    "box": [
+     195,
+     0,
+     720,
+     275
+    ],
+    "value": null,
+    "note": "LED bar (strip of SMD LEDs and resistors, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     1360,
+     820,
+     320,
+     180
+    ],
+    "value": null,
+    "note": "parts under the clear plastic film (transformer, capacitors): ignore"
+   },
+   {
+    "kind": "buzzer",
+    "box": [
+     1530,
+     950,
+     55,
+     55
+    ],
+    "value": null,
+    "note": "black round buzzer"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1585,
+     935,
+     35,
+     50
+    ],
+    "value": null,
+    "note": "red DIP switch"
+   }
+  ],
+  "477.05": [
+   {
+    "kind": "ignore",
+    "box": [
+     195,
+     0,
+     720,
+     275
+    ],
+    "value": null,
+    "note": "LED bar (strip of SMD LEDs and resistors, D39)"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     455,
+     575,
+     1180,
+     220
+    ],
+    "value": null,
+    "note": "main board inside the housing"
+   },
+   {
+    "kind": "battery",
+    "box": [
+     800,
+     600,
+     230,
+     135
+    ],
+    "value": null,
+    "note": "NiMH battery pack"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     1150,
+     600,
+     370,
+     200
+    ],
+    "value": null,
+    "note": "parts under the clear plastic film (transformer, capacitors): ignore"
+   },
+   {
+    "kind": "buzzer",
+    "box": [
+     1380,
+     740,
+     50,
+     55
+    ],
+    "value": null,
+    "note": "black round buzzer"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1435,
+     730,
+     30,
+     45
+    ],
+    "value": null,
+    "note": "red DIP switch"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     690,
+     665,
+     45,
+     25
+    ],
+    "value": null,
+    "note": "red DIP switch (M/NM)"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     1730,
+     500,
+     45,
+     45
+    ],
+    "value": null,
+    "note": "indicator LED in the front panel"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1785,
+     490,
+     70,
+     60
+    ],
+    "value": null,
+    "note": "red test push button"
+   },
+   {
+    "kind": "tool: screwdriver",
+    "box": [
+     1780,
+     580,
+     140,
+     140
+    ],
+    "value": null,
+    "note": "screwdriver, partly off frame"
+   }
+  ],
+  "493.92": [
+   {
+    "kind": "ignore",
+    "box": [
+     195,
+     0,
+     720,
+     275
+    ],
+    "value": null,
+    "note": "LED bar (strip of SMD LEDs and resistors, D39)"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     460,
+     590,
+     1170,
+     215
+    ],
+    "value": null,
+    "note": "main board inside the housing"
+   },
+   {
+    "kind": "battery",
+    "box": [
+     800,
+     610,
+     230,
+     135
+    ],
+    "value": null,
+    "note": "NiMH battery pack"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     1150,
+     610,
+     380,
+     200
+    ],
+    "value": null,
+    "note": "parts under the clear plastic film (transformer, capacitors): ignore"
+   },
+   {
+    "kind": "buzzer",
+    "box": [
+     1380,
+     750,
+     50,
+     50
+    ],
+    "value": null,
+    "note": "black round buzzer"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1430,
+     740,
+     30,
+     45
+    ],
+    "value": null,
+    "note": "red DIP switch"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     1735,
+     505,
+     45,
+     45
+    ],
+    "value": null,
+    "note": "indicator LED in the front panel"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1790,
+     490,
+     70,
+     60
+    ],
+    "value": null,
+    "note": "red test push button"
+   }
+  ],
+  "840.4": [
+   {
+    "kind": "ignore",
+    "box": [
+     200,
+     0,
+     700,
+     250
+    ],
+    "value": null,
+    "note": "LED bar (strip of SMD LEDs and resistors, D39)"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     515,
+     55,
+     1405,
+     400
+    ],
+    "value": null,
+    "note": "main board, out of the housing"
+   },
+   {
+    "kind": "inductor",
+    "box": [
+     810,
+     200,
+     115,
+     110
+    ],
+    "value": null,
+    "note": "yellow transformer"
+   },
+   {
+    "kind": "inductor",
+    "box": [
+     1010,
+     230,
+     80,
+     80
+    ],
+    "value": null,
+    "note": "common mode choke ML0901"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     1005,
+     195,
+     45,
+     40
+    ],
+    "value": null,
+    "note": "blue Y capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     1045,
+     195,
+     55,
+     40
+    ],
+    "value": null,
+    "note": "blue Y capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     1040,
+     285,
+     70,
+     50
+    ],
+    "value": null,
+    "note": "yellow X capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     525,
+     235,
+     55,
+     55
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     765,
+     255,
+     50,
+     50
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     770,
+     195,
+     40,
+     45
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     930,
+     195,
+     25,
+     30
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     580,
+     230,
+     55,
+     60
+    ],
+    "value": null,
+    "note": "black round part, not sure what it is"
+   },
+   {
+    "kind": "buzzer",
+    "box": [
+     775,
+     125,
+     60,
+     70
+    ],
+    "value": null,
+    "note": "black round buzzer"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     750,
+     125,
+     30,
+     60
+    ],
+    "value": null,
+    "note": "red DIP switch"
+   },
+   {
+    "kind": "inductor",
+    "box": [
+     845,
+     135,
+     35,
+     35
+    ],
+    "value": null,
+    "note": "small coil"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     735,
+     235,
+     20,
+     30
+    ],
+    "value": null,
+    "note": "small green LED"
+   },
+   {
+    "kind": "battery",
+    "box": [
+     1250,
+     250,
+     290,
+     190
+    ],
+    "value": null,
+    "note": "NiMH battery pack"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1595,
+     340,
+     40,
+     35
+    ],
+    "value": null,
+    "note": "red DIP switch (M/NM)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     705,
+     115,
+     45,
+     30
+    ],
+    "value": null,
+    "note": "small unidentified parts (crystal or chip)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     865,
+     175,
+     30,
+     30
+    ],
+    "value": null,
+    "note": "small unidentified parts (crystal or chip)"
+   }
+  ],
+  "845.12": [
+   {
+    "kind": "ignore",
+    "box": [
+     200,
+     0,
+     800,
+     270
+    ],
+    "value": null,
+    "note": "LED bar (strip of SMD LEDs and resistors, D39)"
+   },
+   {
+    "kind": "tool: multimeter",
+    "box": [
+     1590,
+     440,
+     330,
+     330
+    ],
+    "value": null,
+    "note": "yellow multimeter, partly hidden"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     370,
+     85,
+     1520,
+     430
+    ],
+    "value": null,
+    "note": "main board, out of the housing"
+   },
+   {
+    "kind": "inductor",
+    "box": [
+     655,
+     240,
+     120,
+     120
+    ],
+    "value": null,
+    "note": "yellow transformer"
+   },
+   {
+    "kind": "inductor",
+    "box": [
+     870,
+     250,
+     80,
+     70
+    ],
+    "value": null,
+    "note": "common mode choke ML0901"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     850,
+     230,
+     45,
+     30
+    ],
+    "value": null,
+    "note": "blue Y capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     895,
+     230,
+     40,
+     30
+    ],
+    "value": null,
+    "note": "blue Y capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     870,
+     315,
+     75,
+     55
+    ],
+    "value": null,
+    "note": "yellow X capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     390,
+     270,
+     45,
+     50
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     625,
+     235,
+     40,
+     45
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     615,
+     300,
+     45,
+     45
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     830,
+     340,
+     50,
+     50
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     775,
+     240,
+     25,
+     30
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     445,
+     265,
+     50,
+     55
+    ],
+    "value": null,
+    "note": "black round part, not sure what it is"
+   },
+   {
+    "kind": "buzzer",
+    "box": [
+     625,
+     165,
+     65,
+     65
+    ],
+    "value": null,
+    "note": "black round buzzer"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     600,
+     165,
+     30,
+     55
+    ],
+    "value": null,
+    "note": "red DIP switch"
+   },
+   {
+    "kind": "inductor",
+    "box": [
+     700,
+     170,
+     30,
+     30
+    ],
+    "value": null,
+    "note": "small coil"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     590,
+     265,
+     20,
+     25
+    ],
+    "value": null,
+    "note": "small green LED"
+   },
+   {
+    "kind": "battery",
+    "box": [
+     1100,
+     290,
+     270,
+     175
+    ],
+    "value": null,
+    "note": "NiMH battery pack"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1440,
+     375,
+     40,
+     30
+    ],
+    "value": null,
+    "note": "red DIP switch (M/NM)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     555,
+     150,
+     45,
+     25
+    ],
+    "value": null,
+    "note": "small unidentified parts (crystal or chip)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     715,
+     205,
+     35,
+     25
+    ],
+    "value": null,
+    "note": "small unidentified parts (crystal or chip)"
+   }
+  ],
+  "927.46": [
+   {
+    "kind": "ignore",
+    "box": [
+     195,
+     0,
+     720,
+     275
+    ],
+    "value": null,
+    "note": "LED bar (strip of SMD LEDs and resistors, D39)"
+   },
+   {
+    "kind": "tool: screwdriver",
+    "box": [
+     980,
+     910,
+     100,
+     170
+    ],
+    "value": null,
+    "note": "screwdriver lying on the bench"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     455,
+     400,
+     1275,
+     245
+    ],
+    "value": null,
+    "note": "main board, out of the housing"
+   },
+   {
+    "kind": "inductor",
+    "box": [
+     735,
+     490,
+     95,
+     100
+    ],
+    "value": null,
+    "note": "yellow transformer"
+   },
+   {
+    "kind": "inductor",
+    "box": [
+     905,
+     480,
+     60,
+     60
+    ],
+    "value": null,
+    "note": "common mode choke ML0901"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     895,
+     460,
+     35,
+     25
+    ],
+    "value": null,
+    "note": "blue Y capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     930,
+     460,
+     40,
+     25
+    ],
+    "value": null,
+    "note": "blue Y capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     920,
+     525,
+     70,
+     50
+    ],
+    "value": null,
+    "note": "yellow X capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     480,
+     550,
+     40,
+     45
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     705,
+     490,
+     30,
+     35
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     700,
+     540,
+     40,
+     45
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     885,
+     545,
+     40,
+     45
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     840,
+     480,
+     20,
+     25
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     520,
+     535,
+     45,
+     55
+    ],
+    "value": null,
+    "note": "black round part, not sure what it is"
+   },
+   {
+    "kind": "buzzer",
+    "box": [
+     700,
+     425,
+     50,
+     55
+    ],
+    "value": null,
+    "note": "black round buzzer"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     680,
+     430,
+     25,
+     50
+    ],
+    "value": null,
+    "note": "red DIP switch"
+   },
+   {
+    "kind": "inductor",
+    "box": [
+     760,
+     430,
+     25,
+     25
+    ],
+    "value": null,
+    "note": "small coil"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     660,
+     525,
+     20,
+     25
+    ],
+    "value": null,
+    "note": "small green LED"
+   },
+   {
+    "kind": "battery",
+    "box": [
+     1115,
+     480,
+     235,
+     150
+    ],
+    "value": null,
+    "note": "NiMH battery pack"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1400,
+     525,
+     35,
+     25
+    ],
+    "value": null,
+    "note": "red DIP switch (M/NM)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     630,
+     430,
+     45,
+     25
+    ],
+    "value": null,
+    "note": "small unidentified parts (crystal or chip)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     795,
+     455,
+     30,
+     25
+    ],
+    "value": null,
+    "note": "small unidentified parts (crystal or chip)"
+   }
+  ],
+  "970.4": [
+   {
+    "kind": "ignore",
+    "box": [
+     140,
+     430,
+     460,
+     650
+    ],
+    "value": null,
+    "note": "HOPI plug-in power meter (D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     680,
+     130,
+     1180,
+     140
+    ],
+    "value": null,
+    "note": "LED bar (strip of SMD LEDs and resistors, D39), lit"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     800,
+     975,
+     260,
+     105
+    ],
+    "value": null,
+    "note": "red mains test box (product)"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     875,
+     405,
+     45,
+     25
+    ],
+    "value": null,
+    "note": "red DIP switch (M/NM)"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     595,
+     270,
+     1235,
+     270
+    ],
+    "value": null,
+    "note": "main board, out of the housing"
+   },
+   {
+    "kind": "inductor",
+    "box": [
+     1475,
+     315,
+     110,
+     100
+    ],
+    "value": null,
+    "note": "yellow transformer"
+   },
+   {
+    "kind": "inductor",
+    "box": [
+     1345,
+     380,
+     65,
+     45
+    ],
+    "value": null,
+    "note": "common mode choke ML0901"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     1345,
+     420,
+     35,
+     25
+    ],
+    "value": null,
+    "note": "blue Y capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     1385,
+     420,
+     35,
+     25
+    ],
+    "value": null,
+    "note": "blue Y capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     1330,
+     340,
+     75,
+     50
+    ],
+    "value": null,
+    "note": "yellow X capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     1395,
+     315,
+     40,
+     50
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     1575,
+     340,
+     40,
+     45
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     1595,
+     375,
+     30,
+     35
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     1460,
+     395,
+     30,
+     30
+    ],
+    "value": null,
+    "note": "electrolytic capacitor"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     1715,
+     290,
+     55,
+     60
+    ],
+    "value": null,
+    "note": "black round part, not sure what it is"
+   },
+   {
+    "kind": "buzzer",
+    "box": [
+     1565,
+     405,
+     55,
+     50
+    ],
+    "value": null,
+    "note": "black round buzzer"
+   },
+   {
+    "kind": "switch",
+    "box": [
+     1620,
+     405,
+     25,
+     45
+    ],
+    "value": null,
+    "note": "red DIP switch"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     1625,
+     345,
+     15,
+     20
+    ],
+    "value": null,
+    "note": "small green LED"
+   },
+   {
+    "kind": "battery",
+    "box": [
+     985,
+     300,
+     230,
+     160
+    ],
+    "value": null,
+    "note": "NiMH battery pack"
+   }
+  ]
+ }
+}

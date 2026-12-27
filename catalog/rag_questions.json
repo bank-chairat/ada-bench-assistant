@@ -1,0 +1,30 @@
+{
+  "about": "Scripted questions for Ada's RAG (D58 step 6). source = the note section that holds the answer (null when the notes do not cover it, so the right answer is 'not sure'). facts = every item must appear in the answer, case ignored; 'a|b' means either. tag + kind = asked about a detected part, as in the app.",
+  "questions": [
+    {"q": "which leg of the LED is the anode?", "kind": "LED", "source": "LED.md#Which leg is which", "facts": ["longer"]},
+    {"q": "does an LED need a resistor?", "kind": "LED", "source": "LED.md#What it does", "facts": ["resistor"]},
+    {"q": "what is the forward voltage of a red LED?", "kind": "LED", "source": "LED.md#Typical values", "facts": ["1.8|2.2"]},
+    {"q": "what does D6 do?", "tag": "D6", "kind": "LED", "source": "LED.md#What it does", "facts": ["light"]},
+    {"q": "what does brown black red gold mean on a resistor?", "kind": "resistor", "source": "resistor.md#Colour code", "facts": ["1000|1 kohm|1k"]},
+    {"q": "what resistor should I use for a red LED on 5 V?", "kind": "resistor", "source": "resistor.md#Resistor for an LED", "facts": ["150|220"]},
+    {"q": "what does R2 do?", "tag": "R2", "kind": "resistor", "source": "resistor.md#What it does", "facts": ["current"]},
+    {"q": "what does 104 mean on a ceramic capacitor?", "kind": "capacitor", "source": "capacitor.md#Ceramic capacitor codes", "facts": ["100 nF|100000 pF"]},
+    {"q": "which leg of an electrolytic capacitor is negative?", "kind": "capacitor", "source": "capacitor.md#Electrolytic capacitors", "facts": ["stripe|shorter"]},
+    {"q": "what does C3 do?", "tag": "C3", "kind": "capacitor", "source": "capacitor.md#What it does", "facts": ["charge"]},
+    {"q": "where is pin 1 on a chip?", "kind": "chip", "source": "chip.md#Pin numbering", "facts": ["notch|dot"]},
+    {"q": "which pin of a 555 is the output?", "kind": "chip", "source": "chip.md#555 timer", "facts": ["3"]},
+    {"q": "what does U5 do?", "tag": "U5", "kind": "chip", "source": null, "facts": []},
+    {"q": "what does A1 do?", "tag": "A1", "kind": "board/module", "source": "board.md#Arduino Uno|board.md#Modules", "facts": []},
+    {"q": "how much current can an Arduino pin give?", "kind": "board/module", "source": "board.md#Arduino Uno", "facts": ["20 mA"]},
+    {"q": "how are the holes of a breadboard connected?", "kind": "breadboard", "source": "breadboard.md#How the holes are connected", "facts": ["5|rows"]},
+    {"q": "how do I read a push button on an Arduino?", "kind": "switch", "source": "switch.md#Reading a button", "facts": ["pull"]},
+    {"q": "why does my transistor need a diode across the motor?", "kind": "transistor", "source": "transistor.md#Motors and coils", "facts": ["spike|flyback"]},
+    {"q": "which transistor should switch a motor?", "kind": "transistor", "source": "transistor.md#Packages", "facts": ["TIP31|TIP120|TO-220"]},
+    {"q": "which end of a diode is the cathode?", "kind": "diode", "source": "diode.md#What it does", "facts": ["stripe"]},
+    {"q": "how do I control a servo?", "kind": "motor", "source": "motor.md#Servo motors", "facts": ["pulse"]},
+    {"q": "what is the difference between an active and a passive buzzer?", "kind": "buzzer", "source": "buzzer.md#Active and passive buzzers", "facts": ["tone|signal"]},
+    {"q": "what does the middle pin of a potentiometer do?", "kind": "potentiometer", "source": "potentiometer.md#What it does", "facts": ["wiper"]},
+    {"q": "what is the maximum current of a 2N2222?", "kind": "transistor", "source": null, "facts": []},
+    {"q": "how do I flash firmware onto an ESP32?", "kind": "board/module", "source": null, "facts": []}
+  ]
+}

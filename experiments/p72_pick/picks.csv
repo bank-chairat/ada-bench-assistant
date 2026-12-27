@@ -1,0 +1,1152 @@
+0151,pick,potentiometer
+0135,pick,chip
+0346,pick,motor
+0076,pick,switch
+0080,pick,chip
+0197,pick,"switch: push button or lever, often a round button on"
+0181,pick,capacitor
+0067,pick,resistor
+0239,pick,transistor
+0177,pick,fuse
+0074,pick,capacitor
+0136,pick,capacitor
+0203,pick,diode
+0190,pick,something else
+0158,pick,resistor
+0304,pick,LED
+0156,pick,LED
+0180,pick,chip
+0068,pick,resistor
+0260,pick,switch
+0021,pick,capacitor
+0044,pick,capacitor
+0307,pick,transistor
+0101,pick,breadboard
+0231,pick,chip
+0108,pick,potentiometer
+0262,pick,resistor
+0032,pick,LED
+0178,pick,chip
+0174,pick,chip
+0189,pick,capacitor
+0310,pick,transistor
+0208,pick,capacitor
+0267,pick,resistor
+0308,pick,capacitor
+0196,pick,switch
+0137,pick,resistor
+0334,pick,something else
+0273,pick,potentiometer
+0302,pick,resistor
+0217,pick,switch
+0069,pick,resistor
+0116,pick,resistor
+0113,pick,switch
+0345,pick,LED
+0204,pick,transistor
+0235,pick,chip
+0271,pick,transistor
+0022,pick,potentiometer
+0303,pick,resistor
+0276,pick,switch
+0330,pick,resistor
+0014,pick,capacitor
+0154,pick,transistor
+0283,pick,resistor
+0088,pick,capacitor
+0038,pick,LED
+0211,pick,capacitor
+0081,pick,chip
+0163,pick,LED
+0131,pick,circuit board
+0147,pick,transistor
+0270,pick,motor
+0185,pick,transistor
+0051,pick,chip
+0351,pick,potentiometer
+0153,pick,transistor
+0020,pick,capacitor
+0305,pick,motor
+0111,pick,something else
+0019,pick,something else
+0036,pick,chip
+0134,pick,LED
+0207,pick,capacitor
+0152,pick,transistor
+0228,pick,chip
+0058,pick,resistor
+0222,pick,potentiometer
+0103,pick,breadboard
+0133,pick,transistor
+0230,pick,resistor
+0165,pick,transistor
+0314,pick,motor
+0023,pick,capacitor
+0000,pick,resistor
+0263,pick,chip
+0341,pick,LED
+0043,pick,capacitor
+0171,pick,something else
+0167,pick,capacitor
+0327,pick,resistor
+0127,pick,LED
+0028,pick,fuse
+0003,pick,resistor
+0033,pick,buzzer
+0285,pick,capacitor
+0332,pick,motor
+0246,pick,capacitor
+0309,pick,capacitor
+0241,pick,something else
+0258,pick,LED
+0301,pick,resistor
+0106,pick,"switch: push button or lever, often a round button on"
+0264,pick,resistor
+0282,pick,resistor: small tube with colored bands and a wire at
+0317,pick,resistor
+0062,pick,switch
+0331,pick,resistor
+0234,pick,chip
+0205,pick,circuit board
+0265,pick,resistor
+0248,pick,LED
+0243,pick,switch
+0215,pick,fuse
+0055,pick,chip
+0092,pick,potentiometer
+0004,pick,resistor
+0232,pick,chip
+0057,pick,resistor
+0164,pick,resistor
+0253,pick,resistor
+0146,pick,resistor: small tube with colored bands and a wire at
+0329,pick,resistor
+0223,pick,LED
+0191,pick,switch
+0254,pick,resistor
+0159,pick,breadboard
+0046,pick,resistor
+0216,pick,inductor
+0257,pick,capacitor
+0089,pick,capacitor
+0078,pick,LED
+0323,pick,resistor
+0141,pick,resistor
+0145,pick,transistor
+0281,pick,resistor: small tube with colored bands and a wire at
+0048,pick,chip
+0224,pick,switch
+0184,pick,chip
+0138,pick,transistor
+0161,pick,chip
+0261,pick,resistor: small tube with colored bands and a wire at
+0121,pick,potentiometer
+0290,pick,resistor
+0236,pick,chip
+0247,pick,resistor
+0353,pick,motor
+0119,pick,switch
+0148,pick,transistor
+0016,pick,breadboard
+0354,pick,circuit board
+0194,pick,potentiometer
+0122,pick,switch
+0321,pick,resistor
+0007,pick,capacitor
+0226,pick,LED
+0336,pick,capacitor
+0326,pick,resistor
+0233,pick,chip
+0344,pick,LED
+0296,pick,resistor: small tube with colored bands and a wire at
+0090,pick,switch
+0348,pick,capacitor
+0183,pick,chip
+0049,pick,resistor
+0013,pick,resistor
+0139,pick,LED
+0053,pick,chip
+0272,pick,capacitor
+0284,pick,LED
+0335,pick,capacitor
+0315,pick,LED
+0025,pick,circuit board
+0252,pick,resistor
+0120,pick,switch
+0059,pick,resistor
+0157,pick,circuit board
+0245,pick,resistor
+0318,pick,chip
+0064,pick,LED
+0027,pick,circuit board
+0338,pick,fuse
+0352,pick,LED
+0124,pick,battery
+0287,pick,LED
+0179,pick,chip
+0188,pick,transistor
+0005,pick,resistor
+0238,pick,chip
+0160,pick,circuit board
+0129,pick,something else
+0259,pick,potentiometer
+0102,pick,something else
+0047,pick,chip
+0182,pick,chip
+0293,pick,capacitor
+0063,pick,chip
+0325,pick,resistor
+0280,pick,chip
+0030,pick,transistor
+0105,pick,LED
+0274,pick,motor
+0054,pick,capacitor
+0219,pick,chip
+0001,pick,capacitor
+0002,pick,something else
+0128,pick,circuit board
+0117,pick,resistor
+0073,pick,resistor: small tube with colored bands and a wire at
+0306,pick,chip
+0066,pick,resistor
+0324,pick,resistor
+0042,pick,LED
+0186,pick,chip
+0085,pick,LED
+0328,pick,resistor
+0209,pick,chip
+0070,pick,resistor
+0320,pick,battery
+0091,pick,capacitor
+0052,pick,chip
+0079,pick,LED
+0227,pick,switch
+0337,pick,circuit board
+0024,pick,circuit board
+0006,pick,something else
+0126,pick,circuit board
+0087,pick,capacitor
+0256,pick,resistor
+0011,pick,resistor
+0187,pick,transistor
+0026,pick,LED
+0322,pick,resistor
+0097,pick,resistor
+0045,pick,switch
+0130,pick,potentiometer
+0086,pick,LED
+0269,pick,resistor
+0199,pick,"switch: push button or lever, often a round button on"
+0313,pick,capacitor
+0118,pick,something else
+0166,pick,LED
+0093,pick,capacitor
+0110,pick,circuit board
+0200,pick,"switch: push button or lever, often a round button on"
+0295,pick,chip
+0031,pick,buzzer
+0008,pick,resistor
+0082,pick,capacitor
+0350,pick,"something else: another part, such as a display, connector"
+0071,pick,"switch: push button or lever, often a round button on"
+0162,pick,capacitor
+0084,pick,buzzer
+0312,pick,potentiometer
+0244,pick,resistor
+0297,pick,resistor
+0249,pick,capacitor
+0144,pick,LED
+0210,pick,capacitor
+0029,pick,potentiometer
+0010,pick,LED
+0266,pick,resistor
+0149,pick,capacitor
+0112,pick,buzzer
+0218,pick,chip
+0347,pick,chip
+0142,pick,LED
+0195,pick,switch
+0343,pick,potentiometer
+0333,pick,switch
+0095,pick,resistor
+0255,pick,resistor
+0355,pick,LED
+0250,pick,capacitor
+0286,pick,capacitor
+0075,pick,chip
+0202,pick,switch
+0279,pick,chip
+0342,pick,LED
+0340,pick,LED
+0169,pick,resistor
+0017,pick,circuit board
+0300,pick,resistor
+0094,pick,resistor
+0172,pick,potentiometer
+0114,pick,capacitor
+0035,pick,LED
+0125,pick,something else
+0212,pick,capacitor
+0275,pick,something else
+0170,pick,resistor: small tube with colored bands and a wire at
+0096,pick,resistor
+0083,pick,buzzer
+0349,pick,potentiometer
+0292,pick,capacitor
+0104,pick,transistor
+0077,pick,LED
+0039,pick,LED
+0100,pick,circuit board
+0176,pick,diode
+0221,pick,chip
+0012,pick,diode
+0240,pick,chip
+0291,pick,resistor
+0237,pick,chip
+0143,pick,transistor
+0268,pick,resistor: small tube with colored bands and a wire at
+0061,pick,resistor
+0123,pick,battery
+0099,pick,switch
+0109,pick,resistor
+0015,pick,LED
+0193,pick,switch
+0220,pick,chip
+0155,pick,capacitor
+0018,pick,LED
+0168,pick,chip
+0037,pick,resistor
+0201,pick,transistor
+0319,pick,LED
+0251,pick,resistor
+0294,pick,capacitor
+0140,pick,LED
+0277,pick,potentiometer
+0339,pick,LED
+0225,pick,LED
+0072,pick,switch
+0311,pick,buzzer
+0356,pick,LED
+0288,pick,chip
+0132,pick,chip
+0107,pick,breadboard
+0192,pick,switch
+0175,pick,chip
+0299,pick,resistor
+0056,pick,LED
+0065,pick,resistor
+0009,pick,LED
+0060,pick,resistor
+0150,pick,LED
+0298,pick,resistor
+0316,pick,circuit board
+0098,pick,transistor
+0173,pick,chip
+0242,pick,something else
+0206,pick,potentiometer
+0289,pick,LED
+0115,pick,resistor
+0214,pick,potentiometer
+0198,pick,chip
+0050,pick,capacitor
+0040,pick,potentiometer
+0278,pick,circuit board
+0034,pick,capacitor
+0213,pick,capacitor
+0041,pick,LED
+0229,pick,resistor
+0151,open,buzzer
+0135,open,breadboard
+0346,open,motor
+0076,open,switch
+0080,open,transistor
+0197,open,switch
+0181,open,chip
+0067,open,resistor
+0239,open,transistor
+0177,open,capacitor
+0074,open,chip
+0136,open,potentiometer
+0203,open,switch
+0190,open,circuit board
+0158,open,potentiometer
+0304,open,buzzer
+0156,open,battery
+0180,open,capacitor
+0068,open,resistor
+0260,open,potentiometer
+0021,open,diode
+0044,open,capacitor
+0307,open,chip
+0101,open,resistor
+0231,open,transistor
+0108,open,buzzer
+0262,open,resistor
+0032,open,fuse
+0178,open,chip
+0174,open,chip
+0189,open,potentiometer
+0310,open,switch
+0208,open,potentiometer
+0267,open,resistor
+0308,open,circuit board
+0196,open,chip
+0137,open,resistor
+0334,open,diode
+0273,open,potentiometer
+0302,open,resistor
+0217,open,fuse
+0069,open,resistor
+0116,open,resistor: small tube with colored bands and a wire at
+0113,open,potentiometer
+0345,open,LED
+0204,open,chip
+0235,open,chip
+0271,open,motor
+0022,open,potentiometer
+0303,open,resistor
+0276,open,potentiometer
+0330,open,resistor
+0014,open,chip
+0154,open,chip
+0283,open,resistor
+0088,open,capacitor
+0038,open,LED
+0211,open,resistor
+0081,open,chip
+0163,open,chip
+0131,open,buzzer
+0147,open,chip
+0270,open,transistor
+0185,open,chip
+0051,open,resistor
+0351,open,chip
+0153,open,transistor
+0020,open,capacitor
+0305,open,capacitor
+0111,open,potentiometer
+0019,open,motor
+0036,open,motor
+0134,open,LED
+0207,open,potentiometer
+0152,open,potentiometer
+0228,open,transistor
+0058,open,resistor
+0222,open,motor
+0103,open,fuse
+0133,open,motor
+0230,open,resistor
+0165,open,transistor
+0314,open,potentiometer
+0023,open,potentiometer
+0000,open,resistor
+0263,open,potentiometer
+0341,open,"switch: push button or lever, often a round button on"
+0043,open,"switch: push button or lever, often a round button on"
+0171,open,switch
+0167,open,capacitor
+0327,open,resistor
+0127,open,LED
+0028,open,"motor: metal can with a shaft, or a servo"
+0003,open,resistor
+0033,open,switch
+0285,open,capacitor
+0332,open,buzzer
+0246,open,fuse
+0309,open,capacitor
+0241,open,battery
+0258,open,fuse
+0301,open,resistor
+0106,open,switch
+0264,open,resistor
+0282,open,resistor
+0317,open,resistor
+0062,open,switch
+0331,open,resistor
+0234,open,chip
+0205,open,circuit board
+0265,open,resistor
+0248,open,fuse
+0243,open,potentiometer
+0215,open,fuse
+0055,open,potentiometer
+0092,open,potentiometer
+0004,open,resistor
+0232,open,chip
+0057,open,resistor
+0164,open,diode
+0253,open,resistor
+0146,open,resistor
+0329,open,resistor
+0223,open,capacitor
+0191,open,buzzer
+0254,open,resistor: small tube with colored bands and a wire at
+0159,open,breadboard
+0046,open,transistor
+0216,open,fuse
+0257,open,capacitor
+0089,open,fuse
+0078,open,resistor
+0323,open,resistor
+0141,open,resistor
+0145,open,diode
+0281,open,resistor
+0048,open,chip
+0224,open,potentiometer
+0184,open,chip
+0138,open,transistor
+0161,open,chip
+0261,open,resistor
+0121,open,switch
+0290,open,resistor
+0236,open,chip
+0247,open,potentiometer
+0353,open,potentiometer
+0119,open,switch
+0148,open,buzzer
+0016,open,fuse
+0354,open,resistor: small tube with colored bands and a wire at
+0194,open,potentiometer
+0122,open,switch
+0321,open,resistor
+0007,open,transistor
+0226,open,potentiometer
+0336,open,capacitor
+0326,open,resistor
+0233,open,chip: flat black rectangle with rows of metal legs on two
+0344,open,LED
+0296,open,resistor
+0090,open,buzzer
+0348,open,battery
+0183,open,chip
+0049,open,resistor
+0013,open,diode
+0139,open,diode
+0053,open,potentiometer
+0272,open,potentiometer
+0284,open,diode
+0335,open,fuse
+0315,open,diode
+0025,open,circuit board
+0252,open,resistor
+0120,open,switch
+0059,open,resistor
+0157,open,capacitor
+0245,open,resistor
+0318,open,chip
+0064,open,LED
+0027,open,circuit board
+0338,open,potentiometer
+0352,open,motor
+0124,open,battery
+0287,open,diode
+0179,open,chip
+0188,open,chip
+0005,open,resistor
+0238,open,chip
+0160,open,chip
+0129,open,circuit board
+0259,open,resistor
+0102,open,LED
+0047,open,something else
+0182,open,chip
+0293,open,diode
+0063,open,transistor
+0325,open,resistor
+0280,open,chip
+0030,open,buzzer
+0105,open,LED
+0274,open,diode
+0054,open,transistor
+0219,open,fuse
+0001,open,capacitor
+0002,open,something else
+0128,open,circuit board
+0117,open,resistor: small tube with colored bands and a wire at
+0073,open,resistor
+0306,open,chip
+0066,open,resistor
+0324,open,resistor
+0042,open,LED
+0186,open,chip
+0085,open,LED
+0328,open,resistor
+0209,open,potentiometer
+0070,open,resistor
+0320,open,diode
+0091,open,capacitor
+0052,open,potentiometer
+0079,open,LED
+0227,open,buzzer
+0337,open,circuit board
+0024,open,circuit board
+0006,open,chip
+0126,open,LED
+0087,open,capacitor
+0256,open,resistor
+0011,open,resistor
+0187,open,transistor
+0026,open,potentiometer
+0322,open,resistor
+0097,open,diode
+0045,open,"potentiometer: round knob, or small square block with"
+0130,open,potentiometer
+0086,open,LED
+0269,open,resistor
+0199,open,potentiometer
+0313,open,capacitor
+0118,open,something else
+0166,open,diode
+0093,open,capacitor
+0110,open,potentiometer
+0200,open,"switch: push button or lever, often a round button on"
+0295,open,chip
+0031,open,buzzer
+0008,open,resistor
+0082,open,capacitor
+0350,open,something else
+0071,open,switch
+0162,open,chip
+0084,open,buzzer
+0312,open,potentiometer
+0244,open,fuse
+0297,open,resistor: small tube with colored bands and a wire at
+0249,open,capacitor
+0144,open,LED
+0210,open,capacitor
+0029,open,capacitor
+0010,open,LED
+0266,open,resistor
+0149,open,capacitor
+0112,open,potentiometer
+0218,open,fuse
+0347,open,potentiometer
+0142,open,LED
+0195,open,buzzer
+0343,open,resistor
+0333,open,switch
+0095,open,resistor: small tube with colored bands and a wire at
+0255,open,resistor
+0355,open,chip
+0250,open,LED
+0286,open,diode
+0075,open,"motor: metal can with a shaft, or a servo"
+0202,open,switch
+0279,open,chip
+0342,open,LED
+0340,open,LED
+0169,open,resistor
+0017,open,chip
+0300,open,resistor
+0094,open,resistor
+0172,open,breadboard
+0114,open,LED
+0035,open,LED
+0125,open,something else
+0212,open,chip
+0275,open,resistor
+0170,open,resistor
+0096,open,resistor
+0083,open,potentiometer
+0349,open,chip
+0292,open,capacitor
+0104,open,potentiometer
+0077,open,resistor
+0039,open,LED
+0100,open,resistor: small tube with colored bands and a wire at
+0176,open,transistor
+0221,open,chip
+0012,open,potentiometer
+0240,open,transistor
+0291,open,resistor
+0237,open,chip
+0143,open,transistor
+0268,open,resistor
+0061,open,resistor
+0123,open,battery
+0099,open,switch
+0109,open,breadboard
+0015,open,LED
+0193,open,potentiometer
+0220,open,resistor
+0155,open,LED
+0018,open,LED
+0168,open,transistor
+0037,open,resistor
+0201,open,buzzer
+0319,open,diode
+0251,open,resistor: small tube with colored bands and a wire at
+0294,open,capacitor
+0140,open,LED
+0277,open,potentiometer
+0339,open,motor
+0225,open,inductor
+0072,open,LED
+0311,open,motor
+0356,open,LED
+0288,open,chip
+0132,open,transistor
+0107,open,breadboard
+0192,open,buzzer
+0175,open,chip: flat black rectangle with rows of metal legs on two
+0299,open,resistor
+0056,open,potentiometer
+0065,open,resistor
+0009,open,battery
+0060,open,resistor: small tube with colored bands and a wire at
+0150,open,switch
+0298,open,resistor
+0316,open,circuit board
+0098,open,LED
+0173,open,chip
+0242,open,something else
+0206,open,potentiometer
+0289,open,buzzer
+0115,open,resistor
+0214,open,circuit board
+0198,open,buzzer
+0050,open,resistor
+0040,open,potentiometer
+0278,open,resistor
+0034,open,chip
+0213,open,capacitor
+0041,open,LED
+0229,open,resistor
+0542,pick,battery
+0567,pick,resistor
+0768,pick,resistor
+0496,pick,chip
+0437,pick,potentiometer
+0621,pick,capacitor
+0611,pick,chip
+0688,pick,capacitor
+0463,pick,resistor
+0767,pick,capacitor
+0502,pick,chip
+0358,pick,LED
+0558,pick,resistor
+0455,pick,battery
+0703,pick,buzzer
+0646,pick,chip
+0559,pick,resistor
+0370,pick,diode
+0753,pick,buzzer
+0719,pick,buzzer
+0362,pick,LED
+0475,pick,inductor
+0747,pick,diode
+0373,pick,LED
+0364,pick,diode
+0548,pick,capacitor
+0540,pick,buzzer
+0479,pick,circuit board
+0619,pick,transistor
+0595,pick,resistor
+0554,pick,LED
+0446,pick,"switch: push button or lever, often a round button on"
+0781,pick,chip
+0728,pick,potentiometer
+0414,pick,circuit board
+0517,pick,chip
+0783,pick,capacitor
+0648,pick,capacitor
+0449,pick,chip
+0425,pick,potentiometer
+0375,pick,capacitor
+0774,pick,resistor
+0645,pick,transistor
+0634,pick,LED
+0368,pick,diode
+0757,pick,capacitor
+0528,pick,chip
+0545,pick,resistor
+0773,pick,connector
+0381,pick,diode
+0628,pick,resistor
+0792,pick,capacitor
+0388,pick,breadboard
+0762,pick,something else
+0489,pick,LED
+0683,pick,capacitor
+0572,pick,circuit board
+0406,pick,motor
+0692,pick,capacitor
+0529,pick,chip
+0400,pick,breadboard
+0550,pick,potentiometer
+0403,pick,circuit board
+0639,pick,capacitor
+0733,pick,LED
+0544,pick,capacitor
+0491,pick,resistor
+0721,pick,capacitor
+0675,pick,resistor
+0371,pick,diode
+0379,pick,capacitor
+0531,pick,resistor
+0578,pick,capacitor
+0495,pick,LED
+0607,pick,capacitor
+0478,pick,diode
+0552,pick,resistor
+0715,pick,chip
+0477,pick,transistor
+0787,pick,resistor
+0622,pick,chip
+0523,pick,chip
+0605,pick,capacitor
+0359,pick,LED
+0697,pick,resistor
+0722,pick,buzzer
+0509,pick,capacitor
+0691,pick,capacitor
+0374,pick,chip
+0433,pick,LED
+0481,pick,chip
+0749,pick,diode
+0585,pick,LED
+0393,pick,potentiometer
+0561,pick,capacitor
+0444,pick,potentiometer
+0484,pick,transistor
+0689,pick,capacitor
+0674,pick,LED
+0513,pick,chip
+0672,pick,capacitor
+0684,pick,buzzer
+0586,pick,fuse
+0497,pick,LED
+0782,pick,LED
+0660,pick,resistor
+0734,pick,capacitor
+0443,pick,potentiometer
+0659,pick,LED
+0629,pick,capacitor
+0575,pick,chip
+0401,pick,potentiometer
+0536,pick,capacitor
+0499,pick,chip
+0441,pick,resistor
+0587,pick,chip
+0745,pick,potentiometer
+0468,pick,chip
+0738,pick,something else
+0418,pick,chip
+0440,pick,potentiometer
+0500,pick,capacitor
+0521,pick,chip
+0695,pick,LED
+0790,pick,chip
+0429,pick,circuit board
+0657,pick,capacitor
+0717,pick,breadboard
+0640,pick,resistor
+0789,pick,resistor
+0727,pick,buzzer
+0494,pick,something else
+0382,pick,chip
+0635,pick,diode
+0535,pick,capacitor
+0503,pick,chip
+0686,pick,chip
+0651,pick,chip
+0662,pick,buzzer
+0736,pick,potentiometer
+0451,pick,chip
+0652,pick,something else
+0565,pick,capacitor
+0396,pick,breadboard
+0525,pick,chip
+0712,pick,circuit board
+0655,pick,capacitor
+0398,pick,breadboard
+0508,pick,capacitor
+0376,pick,potentiometer
+0574,pick,capacitor
+0658,pick,diode
+0471,pick,chip
+0488,pick,chip
+0711,pick,potentiometer
+0424,pick,potentiometer
+0392,pick,breadboard
+0549,pick,capacitor
+0791,pick,chip
+0538,pick,LED
+0685,pick,chip
+0746,pick,inductor
+0664,pick,chip
+0557,pick,resistor
+0514,pick,resistor
+0777,pick,diode
+0452,pick,circuit board
+0618,pick,capacitor
+0625,pick,capacitor
+0460,pick,capacitor
+0615,pick,chip
+0632,pick,capacitor
+0541,pick,chip
+0601,pick,capacitor
+0442,pick,chip
+0560,pick,capacitor
+0532,pick,capacitor
+0498,pick,LED
+0737,pick,chip
+0438,pick,potentiometer
+0435,pick,chip
+0649,pick,LED
+0643,pick,transistor
+0420,pick,LED
+0623,pick,chip
+0771,pick,capacitor
+0665,pick,resistor
+0404,pick,circuit board
+0754,pick,transistor
+0701,pick,capacitor
+0434,pick,capacitor
+0579,pick,capacitor
+0445,pick,capacitor
+0784,pick,capacitor
+0707,pick,buzzer
+0520,pick,chip
+0386,pick,chip
+0515,pick,capacitor
+0604,pick,resistor
+0606,pick,chip
+0793,pick,capacitor
+0570,pick,chip
+0378,pick,chip
+0543,pick,chip
+0776,pick,chip
+0661,pick,resistor
+0522,pick,chip
+0740,pick,capacitor
+0710,pick,something else
+0539,pick,LED
+0716,pick,capacitor
+0410,pick,potentiometer
+0377,pick,transistor
+0698,pick,resistor
+0761,pick,resistor
+0505,pick,chip
+0369,pick,capacitor
+0764,pick,resistor
+0391,pick,potentiometer
+0486,pick,chip
+0450,pick,LED
+0448,pick,chip
+0732,pick,diode
+0647,pick,capacitor
+0596,pick,resistor
+0633,pick,capacitor
+0518,pick,chip
+0411,pick,potentiometer
+0426,pick,something else
+0742,pick,capacitor
+0534,pick,transistor
+0766,pick,capacitor
+0593,pick,resistor
+0510,pick,capacitor
+0650,pick,resistor
+0527,pick,capacitor
+0696,pick,LED
+0642,pick,resistor
+0526,pick,switch
+0599,pick,resistor
+0395,pick,circuit board
+0504,pick,chip
+0569,pick,capacitor
+0453,pick,battery
+0556,pick,resistor
+0473,pick,chip
+0725,pick,motor
+0493,pick,switch
+0490,pick,resistor
+0671,pick,capacitor
+0612,pick,chip
+0739,pick,switch
+0636,pick,resistor
+0466,pick,resistor
+0626,pick,LED
+0419,pick,potentiometer
+0533,pick,capacitor
+0760,pick,breadboard
+0474,pick,transistor
+0758,pick,chip
+0405,pick,circuit board
+0476,pick,something else
+0421,pick,switch
+0415,pick,transistor
+0436,pick,chip
+0472,pick,resistor
+0600,pick,resistor
+0709,pick,potentiometer
+0487,pick,chip
+0439,pick,switch
+0724,pick,battery
+0603,pick,capacitor
+0616,pick,transistor
+0519,pick,chip
+0571,pick,battery
+0705,pick,capacitor
+0673,pick,resistor
+0409,pick,something else
+0583,pick,capacitor
+0465,pick,chip
+0786,pick,chip
+0597,pick,potentiometer
+0591,pick,circuit board
+0743,pick,capacitor
+0729,pick,transistor
+0690,pick,resistor
+0779,pick,capacitor
+0553,pick,resistor
+0412,pick,chip
+0763,pick,capacitor
+0744,pick,diode
+0394,pick,breadboard
+0537,pick,capacitor
+0678,pick,resistor
+0620,pick,chip
+0427,pick,switch
+0765,pick,chip
+0723,pick,circuit board
+0772,pick,capacitor
+0769,pick,chip
+0399,pick,potentiometer
+0794,pick,something else
+0670,pick,chip
+0576,pick,chip
+0366,pick,capacitor
+0682,pick,chip
+0524,pick,chip
+0624,pick,capacitor
+0780,pick,something else
+0667,pick,buzzer
+0397,pick,potentiometer
+0384,pick,potentiometer
+0770,pick,chip
+0428,pick,chip
+0512,pick,chip
+0485,pick,chip
+0454,pick,circuit board
+0592,pick,transistor
+0676,pick,resistor
+0730,pick,chip
+0483,pick,capacitor
+0467,pick,buzzer
+0387,pick,capacitor
+0588,pick,resistor
+0731,pick,switch
+0577,pick,chip
+0752,pick,diode
+0713,pick,motor
+0602,pick,capacitor
+0492,pick,resistor
+0726,pick,LED
+0511,pick,resistor
+0687,pick,chip
+0582,pick,capacitor
+0459,pick,circuit board
+0501,pick,chip
+0589,pick,capacitor
+0756,pick,capacitor
+0613,pick,LED
+0641,pick,something else
+0430,pick,LED
+0638,pick,capacitor
+0677,pick,resistor
+0457,pick,circuit board
+0447,pick,chip
+0580,pick,resistor
+0627,pick,chip
+0383,pick,capacitor
+0507,pick,switch
+0563,pick,battery
+0637,pick,capacitor
+0417,pick,chip
+0551,pick,fuse
+0357,pick,diode
+0568,pick,resistor
+0617,pick,circuit board
+0720,pick,circuit board
+0413,pick,chip
+0631,pick,resistor
+0482,pick,resistor
+0656,pick,capacitor
+0516,pick,chip
+0668,pick,buzzer
+0755,pick,resistor
+0748,pick,transistor
+0462,pick,chip
+0360,pick,LED
+0458,pick,circuit board
+0562,pick,chip
+0614,pick,buzzer
+0480,pick,chip
+0365,pick,diode
+0609,pick,battery
+0735,pick,potentiometer
+0680,pick,transistor
+0608,pick,buzzer
+0610,pick,chip
+0423,pick,circuit board
+0704,pick,capacitor
+0408,pick,potentiometer
+0653,pick,capacitor
+0547,pick,capacitor
+0759,pick,capacitor
+0564,pick,capacitor
+0389,pick,potentiometer
+0367,pick,transistor
+0679,pick,resistor
+0700,pick,resistor
+0714,pick,breadboard
+0469,pick,circuit board
+0416,pick,capacitor
+0402,pick,breadboard
+0681,pick,resistor
+0390,pick,breadboard
+0385,pick,LED
+0555,pick,LED
+0581,pick,capacitor
+0718,pick,circuit board
+0584,pick,resistor
+0694,pick,resistor
+0778,pick,capacitor
+0598,pick,resistor
+0506,pick,chip
+0785,pick,LED
+0644,pick,chip
+0775,pick,resistor
+0788,pick,resistor
+0461,pick,transistor
+0407,pick,potentiometer
+0431,pick,LED
+0702,pick,capacitor
+0464,pick,something else
+0380,pick,LED
+0432,pick,potentiometer
+0630,pick,LED
+0546,pick,chip
+0663,pick,buzzer
+0706,pick,motor
+0654,pick,capacitor
+0590,pick,something else
+0741,pick,capacitor
+0666,pick,chip
+0470,pick,switch
+0594,pick,capacitor
+0363,pick,diode
+0422,pick,chip
+0361,pick,diode
+0708,pick,capacitor
+0530,pick,switch
+0456,pick,circuit board
+0751,pick,LED
+0699,pick,resistor
+0573,pick,chip
+0372,pick,something else
+0566,pick,transistor
+0669,pick,chip
+0750,pick,potentiometer
+0693,pick,resistor

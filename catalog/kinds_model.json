@@ -1,0 +1,41 @@
+{
+ "about": "D44: Ada is trained directly on our kinds. 'hidden' = things Ada should learn to tell apart but never show or score (pin headers, IC sockets, heat sinks, fuse holders). Detector class name -> kind; null = hidden.",
+ "classes": [
+  "resistor",
+  "potentiometer",
+  "capacitor",
+  "diode",
+  "LED",
+  "transistor",
+  "chip",
+  "inductor",
+  "fuse",
+  "switch",
+  "battery",
+  "buzzer",
+  "motor",
+  "board/module",
+  "breadboard",
+  "other",
+  "hidden"
+ ],
+ "to_kind": {
+  "resistor": "resistor",
+  "potentiometer": "potentiometer",
+  "capacitor": "capacitor",
+  "diode": "diode",
+  "LED": "LED",
+  "transistor": "transistor",
+  "chip": "chip",
+  "inductor": "inductor",
+  "fuse": "fuse",
+  "switch": "switch",
+  "battery": "battery",
+  "buzzer": "buzzer",
+  "motor": "motor",
+  "board/module": "board/module",
+  "breadboard": "breadboard",
+  "other": "other",
+  "hidden": null
+ }
+}

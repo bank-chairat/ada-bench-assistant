@@ -1,0 +1,151 @@
+n,picture,kind,conf,name,reply,seconds
+1,data/commons/train/images/c0000.jpg,board/module,0.92,Arduino Uno,Arduino Uno,4.2
+2,data/commons/train/images/c0000.jpg,chip,0.91,,another chip,4.1
+3,data/commons/train/images/c0000.jpg,chip,0.87,,can't tell,3.9
+4,data/commons/train/images/c0001.jpg,board/module,0.93,Arduino Nano,Arduino Nano,2.9
+5,data/commons/train/images/c0004.jpg,board/module,0.94,Arduino Uno,Arduino Uno,4.2
+6,data/commons/train/images/c0004.jpg,board/module,0.89,,sensor or display module,2.5
+7,data/commons/train/images/c0004.jpg,chip,0.74,,can't tell,2.5
+8,data/commons/train/images/c0004.jpg,chip,0.74,,can't tell,3.0
+9,data/commons/train/images/c0004.jpg,chip,0.58,,can't tell,3.6
+10,data/commons/train/images/c0006.jpg,board/module,0.92,Arduino Uno,Arduino Uno,4.3
+11,data/commons/train/images/c0006.jpg,chip,0.82,ATmega328P,ATmega328P,2.6
+12,data/commons/train/images/c0007.jpg,board/module,0.92,Arduino Nano,Arduino Nano,4.8
+13,data/commons/train/images/c0007.jpg,chip,0.89,,can't tell,2.2
+14,data/commons/train/images/c0008.jpg,board/module,0.92,Arduino Uno,Arduino Uno,3.7
+15,data/commons/train/images/c0008.jpg,board/module,0.77,,sensor or display module,2.4
+16,data/commons/train/images/c0009.jpg,board/module,0.92,Arduino Uno,Arduino Uno,3.0
+17,data/commons/train/images/c0009.jpg,board/module,0.84,,sensor or display module,2.4
+18,data/commons/train/images/c0010.jpg,board/module,0.92,Arduino Uno,Arduino Uno,3.6
+19,data/commons/train/images/c0010.jpg,board/module,0.89,,sensor or display module,2.4
+20,data/commons/train/images/c0010.jpg,chip,0.71,ATmega328P,ATmega328P,2.6
+21,data/commons/train/images/c0011.jpg,board/module,0.93,Arduino Uno,Arduino Uno,3.7
+22,data/commons/train/images/c0011.jpg,board/module,0.89,,sensor or display module,2.4
+23,data/commons/train/images/c0011.jpg,chip,0.8,ATmega328P,ATmega328P,2.8
+24,data/commons/train/images/c0012.jpg,board/module,0.89,Arduino Uno,Arduino Uno,4.0
+25,data/commons/train/images/c0014.jpg,board/module,0.9,,sensor or display module,3.6
+26,data/commons/train/images/c0014.jpg,board/module,0.9,Arduino Uno,Arduino Uno,4.1
+27,data/commons/train/images/c0014.jpg,board/module,0.61,,can't tell,2.3
+28,data/commons/train/images/c0015.jpg,board/module,0.88,Arduino Uno,Arduino Uno,3.1
+29,data/commons/train/images/c0017.jpg,board/module,0.83,Arduino Uno,Arduino Uno,3.3
+30,data/commons/train/images/c0018.jpg,board/module,0.9,,sensor or display module,3.3
+31,data/commons/train/images/c0018.jpg,board/module,0.87,Arduino Uno,Arduino Uno,2.3
+32,data/commons/train/images/c0018.jpg,chip,0.58,ATmega328P,ATmega328P,2.8
+33,data/commons/train/images/c0019.jpg,board/module,0.9,Arduino Uno,Arduino Uno,3.8
+34,data/commons/train/images/c0021.jpg,board/module,0.91,Arduino Uno,Arduino Uno,2.1
+35,data/commons/train/images/c0022_f0.jpg,board/module,0.87,Arduino Uno,Arduino Uno,3.4
+36,data/commons/train/images/c0022_f1.jpg,board/module,0.81,Arduino Uno,Arduino Uno,3.1
+37,data/commons/train/images/c0022_f2.jpg,board/module,0.9,Arduino Uno,Arduino Uno,3.2
+38,data/commons/train/images/c0022_f3.jpg,board/module,0.94,Arduino Uno,Arduino Uno,4.4
+39,data/commons/train/images/c0022_f3.jpg,chip,0.76,ATmega328P,ATmega328P,2.9
+40,data/commons/train/images/c0022_f3.jpg,chip,0.67,,can't tell,2.3
+41,data/commons/train/images/c0022_f4.jpg,board/module,0.91,Arduino Uno,Arduino Uno,2.2
+42,data/commons/train/images/c0022_f5.jpg,board/module,0.92,Arduino Uno,Arduino Uno,3.8
+43,data/commons/train/images/c0022_f5.jpg,chip,0.77,ATmega328P,ATmega328P,2.7
+44,data/commons/train/images/c0023_f0.jpg,board/module,0.86,Arduino Uno,Arduino Uno,3.3
+45,data/commons/train/images/c0023_f1.jpg,board/module,0.83,Arduino Uno,Arduino Uno,2.3
+46,data/commons/train/images/c0023_f2.jpg,board/module,0.92,Arduino Uno,Arduino Uno,3.2
+47,data/commons/train/images/c0023_f3.jpg,board/module,0.93,Arduino Uno,Arduino Uno,3.8
+48,data/commons/train/images/c0023_f3.jpg,chip,0.8,ATmega328P,ATmega328P,3.0
+49,data/commons/train/images/c0023_f3.jpg,chip,0.56,,can't tell,2.7
+50,data/commons/train/images/c0023_f4.jpg,board/module,0.9,Arduino Uno,Arduino Uno,2.3
+51,data/commons/train/images/c0023_f5.jpg,board/module,0.94,Arduino Uno,Arduino Uno,3.9
+52,data/commons/train/images/c0023_f5.jpg,chip,0.69,ATmega328P,ATmega328P,3.0
+53,data/commons/train/images/c0023_f5.jpg,chip,0.42,,can't tell,2.5
+54,data/commons/train/images/c0024.jpg,board/module,0.89,Arduino Uno,Arduino Uno,3.3
+55,data/commons/train/images/c0024.jpg,chip,0.7,,can't tell,2.5
+56,data/commons/train/images/c0032.jpg,board/module,0.91,Arduino Uno,Arduino Uno,4.6
+57,data/commons/train/images/c0032.jpg,chip,0.42,ATmega328P,ATmega328P,2.6
+58,data/commons/train/images/c0033.jpg,board/module,0.9,Arduino Uno,Arduino Uno,3.0
+59,data/commons/train/images/c0036.jpg,board/module,0.89,Arduino Uno,Arduino Uno,2.9
+60,data/commons/train/images/c0036.jpg,board/module,0.79,,sensor or display module,2.4
+61,data/commons/train/images/c0038.jpg,board/module,0.82,Arduino Nano,Arduino Nano,2.1
+62,data/commons/train/images/c0038.jpg,board/module,0.43,Arduino Uno,Arduino Uno,3.0
+63,data/commons/train/images/c0041.jpg,board/module,0.88,Arduino Nano,Arduino Nano,2.1
+64,data/commons/train/images/c0041.jpg,board/module,0.85,,sensor or display module,2.6
+65,data/commons/train/images/c0043.jpg,board/module,0.94,Arduino Uno,Arduino Uno,3.8
+66,data/commons/train/images/c0048.jpg,board/module,0.91,Arduino Uno,Arduino Uno,3.5
+67,data/commons/train/images/c0049.jpg,board/module,0.89,Arduino Uno,Arduino Uno,2.8
+68,data/commons/train/images/c0050.jpg,board/module,0.93,Arduino Uno,Arduino Uno,3.2
+69,data/commons/train/images/c0051.jpg,board/module,0.92,Arduino Uno,Arduino Uno,3.4
+70,data/commons/train/images/c0052.jpg,board/module,0.92,Arduino Uno,Arduino Uno,3.5
+71,data/commons/train/images/c0053.jpg,board/module,0.89,Arduino Uno,Arduino Uno,3.1
+72,data/commons/train/images/c0054.jpg,board/module,0.93,,sensor or display module,4.3
+73,data/commons/train/images/c0054.jpg,board/module,0.88,Arduino Nano,Arduino Nano,3.7
+74,data/commons/train/images/c0056.jpg,board/module,0.9,,sensor or display module,4.0
+75,data/commons/train/images/c0056.jpg,board/module,0.88,ESP32 board,ESP32 board,3.6
+76,data/commons/train/images/c0056.jpg,board/module,0.59,,can't tell,2.2
+77,data/commons/train/images/c0057_f0.jpg,board/module,0.91,,sensor or display module,3.2
+78,data/commons/train/images/c0057_f0.jpg,board/module,0.86,,can't tell,2.3
+79,data/commons/train/images/c0057_f1.jpg,board/module,0.91,,sensor or display module,3.2
+80,data/commons/train/images/c0057_f1.jpg,board/module,0.88,,can't tell,2.5
+81,data/commons/train/images/c0057_f2.jpg,board/module,0.91,,sensor or display module,3.1
+82,data/commons/train/images/c0057_f2.jpg,board/module,0.88,,can't tell,2.2
+83,data/commons/train/images/c0057_f2.jpg,board/module,0.58,,can't tell,2.5
+84,data/commons/train/images/c0057_f3.jpg,board/module,0.91,,sensor or display module,3.2
+85,data/commons/train/images/c0057_f3.jpg,board/module,0.88,,can't tell,2.4
+86,data/commons/train/images/c0057_f4.jpg,board/module,0.91,,sensor or display module,3.1
+87,data/commons/train/images/c0057_f4.jpg,board/module,0.88,,can't tell,2.3
+88,data/commons/train/images/c0057_f5.jpg,board/module,0.91,,sensor or display module,3.2
+89,data/commons/train/images/c0057_f5.jpg,board/module,0.86,,can't tell,2.2
+90,data/commons/train/images/c0058.jpg,board/module,0.89,Arduino Uno,Arduino Uno,2.0
+91,data/commons/train/images/c0058.jpg,chip,0.65,ATmega328P,ATmega328P,2.9
+92,data/commons/train/images/c0060.jpg,board/module,0.61,,sensor or display module,3.4
+93,data/commons/train/images/c0066.jpg,board/module,0.66,Arduino Uno,Arduino Uno,2.2
+94,data/commons/train/images/c0066.jpg,board/module,0.59,,can't tell,2.3
+95,data/commons/train/images/c0067.jpg,board/module,0.92,Arduino Uno,Arduino Uno,4.1
+96,data/commons/train/images/c0068.jpg,board/module,0.93,Arduino Uno,Arduino Uno,4.8
+97,data/commons/train/images/c0074.jpg,board/module,0.41,,can't tell,3.7
+98,data/commons/train/images/c0079.jpg,board/module,0.74,,sensor or display module,2.3
+99,data/commons/train/images/c0079.jpg,board/module,0.43,ESP32 board,ESP32 board,2.7
+100,data/commons/train/images/c0082.jpg,board/module,0.84,ESP32 board,ESP32 board,3.1
+101,data/commons/train/images/c0088.jpg,board/module,0.89,Arduino Uno,Arduino Uno,3.7
+102,data/commons/train/images/c0088.jpg,board/module,0.48,,can't tell,2.3
+103,data/commons/train/images/c0089.jpg,board/module,0.9,Arduino Uno,Arduino Uno,4.3
+104,data/commons/train/images/c0103.jpg,board/module,0.91,Arduino Uno,Arduino Uno,3.5
+105,data/commons/train/images/c0103.jpg,board/module,0.9,,sensor or display module,3.8
+106,data/commons/train/images/c0108.jpg,board/module,0.79,Arduino Uno,Arduino Uno,3.6
+107,data/commons/train/images/c0112.jpg,board/module,0.87,Arduino Uno,Arduino Uno,3.5
+108,data/commons/train/images/c0118.jpg,board/module,0.85,Arduino Uno,Arduino Uno,3.9
+109,data/commons/train/images/c0118.jpg,board/module,0.81,,sensor or display module,3.5
+110,data/commons/train/images/c0118.jpg,chip,0.6,ATmega328P,ATmega328P,2.6
+111,data/commons/train/images/c0119.jpg,board/module,0.86,Arduino Uno,Arduino Uno,3.6
+112,data/commons/train/images/c0120.jpg,board/module,0.9,Arduino Uno,Arduino Uno,3.7
+113,data/commons/train/images/c0121.jpg,board/module,0.9,Arduino Uno,Arduino Uno,4.1
+114,data/commons/train/images/c0123.jpg,chip,0.9,,can't tell,2.4
+115,data/commons/train/images/c0123.jpg,board/module,0.89,Arduino Uno,Arduino Uno,3.9
+116,data/commons/train/images/c0123.jpg,chip,0.88,,can't tell,2.5
+117,data/commons/train/images/c0123.jpg,chip,0.8,,can't tell,2.3
+118,data/commons/train/images/c0124.jpg,board/module,0.86,,sensor or display module,3.8
+119,data/commons/train/images/c0124.jpg,chip,0.6,,can't tell,2.5
+120,data/commons/train/images/c0124.jpg,chip,0.51,ATmega328P,ATmega328P,2.8
+121,data/commons/train/images/c0133.jpg,board/module,0.72,Arduino Uno,Arduino Uno,2.1
+122,data/commons/train/images/c0134.jpg,board/module,0.9,Arduino Uno,Arduino Uno,3.0
+123,data/commons/train/images/c0134.jpg,board/module,0.81,,sensor or display module,2.4
+124,data/commons/train/images/c0138.jpg,board/module,0.91,Arduino Uno,Arduino Uno,3.6
+125,data/commons/train/images/c0138.jpg,chip,0.87,ATmega328P,ATmega328P,2.9
+126,data/commons/train/images/c0138.jpg,chip,0.66,,can't tell,2.5
+127,data/commons/train/images/c0138.jpg,chip,0.65,ATmega328P,ATmega328P,2.6
+128,data/commons/train/images/c0140.jpg,board/module,0.88,Arduino Uno,Arduino Uno,4.0
+129,data/commons/train/images/c0140.jpg,chip,0.86,,can't tell,2.5
+130,data/commons/train/images/c0141.jpg,board/module,0.92,Arduino Uno,Arduino Uno,3.0
+131,data/commons/train/images/c0141.jpg,chip,0.64,,can't tell,2.3
+132,data/commons/train/images/c0142.jpg,board/module,0.89,Arduino Uno,Arduino Uno,3.7
+133,data/commons/train/images/c0142.jpg,board/module,0.88,,can't tell,3.5
+134,data/commons/train/images/c0143.jpg,board/module,0.91,Arduino Uno,Arduino Uno,2.9
+135,data/commons/train/images/c0143.jpg,board/module,0.9,,sensor or display module,3.9
+136,data/commons/train/images/c0144.jpg,board/module,0.92,Arduino Uno,Arduino Uno,3.1
+137,data/commons/train/images/c0144.jpg,board/module,0.88,,sensor or display module,4.1
+138,data/commons/train/images/c0145.jpg,board/module,0.93,Arduino Uno,Arduino Uno,3.6
+139,data/commons/train/images/c0145.jpg,chip,0.7,,can't tell,2.3
+140,data/commons/train/images/c0145.jpg,board/module,0.66,,sensor or display module,2.5
+141,data/commons/train/images/c0147.jpg,board/module,0.83,Arduino Uno,Arduino Uno,3.5
+142,data/commons/train/images/c0152.jpg,board/module,0.87,Arduino Uno,Arduino Uno,3.5
+143,data/commons/train/images/c0152.jpg,chip,0.76,,can't tell,3.4
+144,data/commons/train/images/c0153.jpg,board/module,0.79,Arduino Uno,Arduino Uno,2.1
+145,data/commons/train/images/c0156.jpg,board/module,0.84,Arduino Uno,Arduino Uno,3.9
+146,data/commons/train/images/c0156.jpg,chip,0.56,ATmega328P,ATmega328P,3.0
+147,data/commons/train/images/c0159.jpg,board/module,0.9,Arduino Uno,Arduino Uno,3.8
+148,data/commons/train/images/c0159.jpg,chip,0.83,,can't tell,2.4
+149,data/commons/train/images/c0163.jpg,board/module,0.88,Arduino Uno,Arduino Uno,3.1
+150,data/commons/train/images/c0164.jpg,chip,0.9,ATmega328P,ATmega328P,2.8

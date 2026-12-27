@@ -1,0 +1,421 @@
+{
+ "video": "bigclive_20190203",
+ "drafted_by": "Claude (general AI), from the frame images; must be checked by Bank",
+ "frames": {
+  "5.49": [
+   {
+    "kind": "ignore",
+    "box": [
+     175,
+     225,
+     335,
+     180
+    ],
+    "value": null,
+    "note": "lamp still in its packaging (D39)"
+   }
+  ],
+  "29.01": [
+   {
+    "kind": "ignore",
+    "box": [
+     218,
+     200,
+     317,
+     155
+    ],
+    "value": null,
+    "note": "whole lamp (product, D39)"
+   }
+  ],
+  "86.93": [
+   {
+    "kind": "ignore",
+    "box": [
+     296,
+     170,
+     280,
+     135
+    ],
+    "value": null,
+    "note": "whole lamp (product, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     160,
+     325,
+     170,
+     155
+    ],
+    "value": null,
+    "note": "red mains test box (product); fuses inside, check"
+   }
+  ],
+  "150.44": [
+   {
+    "kind": "ignore",
+    "box": [
+     240,
+     190,
+     290,
+     185
+    ],
+    "value": null,
+    "note": "whole lamp (product, D39); small tool tip hidden in hand, skipped"
+   }
+  ],
+  "230.98": [
+   {
+    "kind": "ignore",
+    "box": [
+     315,
+     178,
+     310,
+     130
+    ],
+    "value": null,
+    "note": "diffuser with LED strip stuck in it (D39)"
+   },
+   {
+    "kind": "tool: pliers/cutters",
+    "box": [
+     770,
+     240,
+     84,
+     180
+    ],
+    "value": null,
+    "note": "pliers, partly off frame"
+   }
+  ],
+  "235.47": [
+   {
+    "kind": "ignore",
+    "box": [
+     40,
+     135,
+     700,
+     290
+    ],
+    "value": null,
+    "note": "diffuser with LED strip stuck in it (D39)"
+   }
+  ],
+  "288.0": [
+   {
+    "kind": "ignore",
+    "box": [
+     210,
+     195,
+     295,
+     60
+    ],
+    "value": null,
+    "note": "LED strip (D39)"
+   },
+   {
+    "kind": "tool: pliers/cutters",
+    "box": [
+     748,
+     190,
+     106,
+     250
+    ],
+    "value": null,
+    "note": "pliers"
+   }
+  ],
+  "327.54": [
+   {
+    "kind": "ignore",
+    "box": [
+     400,
+     250,
+     80,
+     105
+    ],
+    "value": null,
+    "note": "LED driver in its case (product, D39)"
+   },
+   {
+    "kind": "tool: pliers/cutters",
+    "box": [
+     720,
+     190,
+     134,
+     180
+    ],
+    "value": null,
+    "note": "pliers"
+   }
+  ],
+  "397.9": [
+   {
+    "kind": "ignore",
+    "box": [
+     0,
+     130,
+     390,
+     350
+    ],
+    "value": null,
+    "note": "red mains test box (product); fuses inside, check"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     430,
+     95,
+     105,
+     60
+    ],
+    "value": null,
+    "note": "LED driver in its case (product, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     540,
+     195,
+     95,
+     250
+    ],
+    "value": null,
+    "note": "LED strip (D39), under hand"
+   },
+   {
+    "kind": "tool: pliers/cutters",
+    "box": [
+     700,
+     200,
+     154,
+     150
+    ],
+    "value": null,
+    "note": "pliers"
+   }
+  ],
+  "407.79": [
+   {
+    "kind": "ignore",
+    "box": [
+     0,
+     140,
+     390,
+     340
+    ],
+    "value": null,
+    "note": "red mains test box (product); fuses inside, check"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     425,
+     95,
+     100,
+     60
+    ],
+    "value": null,
+    "note": "LED driver in its case (product, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     520,
+     170,
+     40,
+     130
+    ],
+    "value": null,
+    "note": "LED strip (D39), partly under magnifier"
+   }
+  ],
+  "515.2": [
+   {
+    "kind": "tool: multimeter",
+    "box": [
+     0,
+     190,
+     200,
+     290
+    ],
+    "value": null,
+    "note": "yellow multimeter, blurry, partly off frame"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     140,
+     225,
+     250,
+     255
+    ],
+    "value": null,
+    "note": "red mains test box (product); fuses inside, check"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     730,
+     240,
+     124,
+     120
+    ],
+    "value": null,
+    "note": "clamp meter (not in tool list, D39), partly hidden"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     360,
+     200,
+     100,
+     70
+    ],
+    "value": null,
+    "note": "LED strip (D39), blurry under hand"
+   }
+  ],
+  "627.74": [
+   {
+    "kind": "ignore",
+    "box": [
+     488,
+     110,
+     115,
+     50
+    ],
+    "value": null,
+    "note": "LED driver in its case (product, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     400,
+     170,
+     100,
+     155
+    ],
+    "value": null,
+    "note": "LED strip (D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     740,
+     220,
+     114,
+     260
+    ],
+    "value": null,
+    "note": "clamp meter (not in tool list, D39)"
+   }
+  ],
+  "659.73": [
+   {
+    "kind": "ignore",
+    "box": [
+     490,
+     100,
+     95,
+     65
+    ],
+    "value": null,
+    "note": "LED driver in its case (product, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     430,
+     150,
+     70,
+     160
+    ],
+    "value": null,
+    "note": "LED strip (D39), in hand"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     760,
+     200,
+     94,
+     240
+    ],
+    "value": null,
+    "note": "clamp meter (not in tool list, D39), partly behind hand"
+   }
+  ],
+  "674.32": [
+   {
+    "kind": "ignore",
+    "box": [
+     465,
+     300,
+     95,
+     60
+    ],
+    "value": null,
+    "note": "LED driver in its case (product, D39), under diffuser"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     755,
+     190,
+     99,
+     290
+    ],
+    "value": null,
+    "note": "clamp meter (not in tool list, D39)"
+   }
+  ],
+  "741.78": [
+   {
+    "kind": "board/module",
+    "box": [
+     440,
+     225,
+     100,
+     75
+    ],
+    "value": null,
+    "note": "bare driver board out of its case"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     440,
+     225,
+     100,
+     75
+    ],
+    "value": null,
+    "note": "small parts on the board (blue block, green round part): too small to name, check"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     520,
+     175,
+     90,
+     60
+    ],
+    "value": null,
+    "note": "LED strip (D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     740,
+     200,
+     114,
+     280
+    ],
+    "value": null,
+    "note": "clamp meter (not in tool list, D39)"
+   }
+  ]
+ }
+}

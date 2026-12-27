@@ -1,0 +1,408 @@
+{
+ "video": "scanlime_008",
+ "drafted_by": "Claude (general AI), from the frame images; must be checked by Bank",
+ "frames": {
+  "176.84": [
+   {
+    "kind": "board/module",
+    "box": [
+     140,
+     110,
+     420,
+     150
+    ],
+    "value": null,
+    "note": "bare kit PCB (no parts yet) with USB plug, in wooden holder"
+   }
+  ],
+  "251.98": [
+   {
+    "kind": "board/module",
+    "box": [
+     120,
+     35,
+     520,
+     320
+    ],
+    "value": null,
+    "note": "bare kit PCB"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     90,
+     220,
+     360,
+     140
+    ],
+    "value": null,
+    "note": "loose kit parts, out of focus (resistors, LED, trimmer)"
+   }
+  ],
+  "372.6": [],
+  "405.76": [
+   {
+    "kind": "board/module",
+    "box": [
+     0,
+     40,
+     530,
+     260
+    ],
+    "value": null,
+    "note": "bare PCB, motion blur"
+   }
+  ],
+  "570.51": [
+   {
+    "kind": "board/module",
+    "box": [
+     410,
+     160,
+     230,
+     80
+    ],
+    "value": null,
+    "note": "PCB edge, behind hand"
+   }
+  ],
+  "943.31": [
+   {
+    "kind": "board/module",
+    "box": [
+     160,
+     65,
+     480,
+     295
+    ],
+    "value": null,
+    "note": "kit PCB"
+   },
+   {
+    "kind": "resistor",
+    "box": [
+     240,
+     168,
+     65,
+     32
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "resistor",
+    "box": [
+     215,
+     240,
+     65,
+     32
+    ],
+    "value": null,
+    "note": "blue resistor near the \"p=I\u00b7V\" print; box may be off, check"
+   },
+   {
+    "kind": "resistor",
+    "box": [
+     320,
+     195,
+     62,
+     42
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "resistor",
+    "box": [
+     500,
+     292,
+     75,
+     38
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "tool: pliers/cutters",
+    "box": [
+     0,
+     0,
+     320,
+     75
+    ],
+    "value": null,
+    "note": "cutters, blurred, top edge"
+   }
+  ],
+  "1071.64": [
+   {
+    "kind": "board/module",
+    "box": [
+     180,
+     0,
+     460,
+     360
+    ],
+    "value": null,
+    "note": "kit PCB close-up; grey tool tip unclear, skipped"
+   }
+  ],
+  "1125.02": [
+   {
+    "kind": "LED",
+    "box": [
+     265,
+     155,
+     82,
+     58
+    ],
+    "value": null,
+    "note": "green 5 mm LED"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     395,
+     25,
+     95,
+     95
+    ],
+    "value": null,
+    "note": "clear 5 mm LED (or phototransistor; check)"
+   },
+   {
+    "kind": "transistor",
+    "box": [
+     318,
+     150,
+     142,
+     100
+    ],
+    "value": null,
+    "note": "black TO-92 transistor"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     590,
+     215,
+     50,
+     145
+    ],
+    "value": null,
+    "note": "PCB edge"
+   }
+  ],
+  "1166.85": [
+   {
+    "kind": "tool: pliers/cutters",
+    "box": [
+     0,
+     30,
+     500,
+     110
+    ],
+    "value": null,
+    "note": "flush cutters, blurred foreground"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     270,
+     140,
+     260,
+     220
+    ],
+    "value": null,
+    "note": "kit PCB"
+   },
+   {
+    "kind": "resistor",
+    "box": [
+     305,
+     195,
+     30,
+     62
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "resistor",
+    "box": [
+     343,
+     185,
+     30,
+     62
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "resistor",
+    "box": [
+     375,
+     262,
+     32,
+     58
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     345,
+     262,
+     35,
+     40
+    ],
+    "value": null,
+    "note": "small orange round part, unsure (ceramic capacitor?)"
+   }
+  ],
+  "1314.57": [],
+  "1367.05": [],
+  "1378.63": [],
+  "1439.47": [
+   {
+    "kind": "tool: screwdriver",
+    "box": [
+     510,
+     90,
+     130,
+     270
+    ],
+    "value": null,
+    "note": "red/black precision screwdriver, blurred"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     250,
+     10,
+     180,
+     130
+    ],
+    "value": null,
+    "note": "PCB, blurred behind hand"
+   }
+  ],
+  "1479.67": [
+   {
+    "kind": "board/module",
+    "box": [
+     20,
+     20,
+     525,
+     200
+    ],
+    "value": null,
+    "note": "finished kit PCB, back side"
+   }
+  ],
+  "1567.51": [
+   {
+    "kind": "ignore",
+    "box": [
+     100,
+     0,
+     540,
+     260
+    ],
+    "value": null,
+    "note": "oscilloscope (tool not in list, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     0,
+     255,
+     235,
+     75
+    ],
+    "value": null,
+    "note": "USB power bank and USB power meter (products)"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     180,
+     283,
+     150,
+     42
+    ],
+    "value": null,
+    "note": "finished kit PCB plugged in"
+   }
+  ],
+  "1655.17": [
+   {
+    "kind": "board/module",
+    "box": [
+     170,
+     140,
+     395,
+     85
+    ],
+    "value": null,
+    "note": "finished kit PCB"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     208,
+     212,
+     32,
+     45
+    ],
+    "value": null,
+    "note": "green LED"
+   },
+   {
+    "kind": "chip",
+    "box": [
+     345,
+     175,
+     45,
+     40
+    ],
+    "value": null,
+    "note": "8-pin DIP chip (LM331)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     230,
+     170,
+     110,
+     55
+    ],
+    "value": null,
+    "note": "small resistors and parts, too small to separate"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     440,
+     170,
+     100,
+     70
+    ],
+    "value": null,
+    "note": "white part and clear LED/phototransistor, unsure"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     390,
+     180,
+     45,
+     45
+    ],
+    "value": null,
+    "note": "yellow round part, unsure"
+   }
+  ]
+ }
+}

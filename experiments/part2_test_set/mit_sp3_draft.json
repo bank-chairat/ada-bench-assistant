@@ -1,0 +1,1514 @@
+{
+ "video": "mit_sp3",
+ "drafted_by": "Claude (general AI), from the frame images; must be checked by Bank",
+ "frames": {
+  "16.22": [],
+  "20.33": [],
+  "30.63": [
+   {
+    "kind": "ignore",
+    "box": [
+     195,
+     255,
+     365,
+     105
+    ],
+    "value": null,
+    "note": "arm and hand over the bench, too blurry to separate parts"
+   }
+  ],
+  "33.31": [
+   {
+    "kind": "breadboard",
+    "box": [
+     160,
+     238,
+     170,
+     62
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     335,
+     222,
+     150,
+     55
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     162,
+     240,
+     160,
+     48
+    ],
+    "value": null,
+    "note": "yellow button row"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     338,
+     215,
+     135,
+     45
+    ],
+    "value": null,
+    "note": "red button row"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     386,
+     170,
+     14,
+     14
+    ],
+    "value": null,
+    "note": "red LED in the card, off"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     455,
+     285,
+     70,
+     70
+    ],
+    "value": "Arduino Mega",
+    "note": "mostly under the hand"
+   }
+  ],
+  "44.51": [
+   {
+    "kind": "breadboard",
+    "box": [
+     195,
+     270,
+     165,
+     45
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     360,
+     240,
+     150,
+     55
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     200,
+     268,
+     155,
+     40
+    ],
+    "value": null,
+    "note": "yellow button row"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     365,
+     240,
+     130,
+     40
+    ],
+    "value": null,
+    "note": "red button row"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     397,
+     200,
+     16,
+     16
+    ],
+    "value": null,
+    "note": "red LED, lit"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     340,
+     305,
+     200,
+     55
+    ],
+    "value": "Arduino Mega",
+    "note": "cut off at the bottom"
+   }
+  ],
+  "47.54": [
+   {
+    "kind": "breadboard",
+    "box": [
+     200,
+     265,
+     165,
+     50
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     380,
+     232,
+     155,
+     58
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     220,
+     265,
+     145,
+     35
+    ],
+    "value": null,
+    "note": "yellow button row"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     380,
+     235,
+     125,
+     40
+    ],
+    "value": null,
+    "note": "red button row"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     241,
+     218,
+     14,
+     14
+    ],
+    "value": null,
+    "note": "yellow LED, lit"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     410,
+     199,
+     12,
+     12
+    ],
+    "value": null,
+    "note": "red LED, off"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     350,
+     300,
+     200,
+     60
+    ],
+    "value": "Arduino Mega",
+    "note": "cut off at the bottom"
+   }
+  ],
+  "56.64": [
+   {
+    "kind": "breadboard",
+    "box": [
+     200,
+     262,
+     165,
+     52
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     380,
+     235,
+     150,
+     55
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     210,
+     262,
+     145,
+     35
+    ],
+    "value": null,
+    "note": "yellow button row"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     375,
+     238,
+     125,
+     35
+    ],
+    "value": null,
+    "note": "red button row"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     411,
+     195,
+     12,
+     12
+    ],
+    "value": null,
+    "note": "red LED, off"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     343,
+     305,
+     200,
+     55
+    ],
+    "value": "Arduino Mega",
+    "note": "cut off at the bottom"
+   }
+  ],
+  "64.43": [
+   {
+    "kind": "breadboard",
+    "box": [
+     205,
+     245,
+     160,
+     50
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     380,
+     225,
+     150,
+     55
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     210,
+     245,
+     145,
+     35
+    ],
+    "value": null,
+    "note": "yellow button row"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     375,
+     228,
+     125,
+     35
+    ],
+    "value": null,
+    "note": "red button row"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     414,
+     180,
+     12,
+     12
+    ],
+    "value": null,
+    "note": "red LED, off"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     338,
+     288,
+     200,
+     60
+    ],
+    "value": "Arduino Mega",
+    "note": ""
+   }
+  ],
+  "69.29": [
+   {
+    "kind": "breadboard",
+    "box": [
+     200,
+     238,
+     155,
+     50
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     355,
+     205,
+     165,
+     70
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     215,
+     238,
+     130,
+     35
+    ],
+    "value": null,
+    "note": "yellow button row"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     375,
+     210,
+     125,
+     40
+    ],
+    "value": null,
+    "note": "red button row"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     410,
+     172,
+     16,
+     16
+    ],
+    "value": null,
+    "note": "red LED, lit"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     338,
+     272,
+     192,
+     60
+    ],
+    "value": "Arduino Mega",
+    "note": ""
+   }
+  ],
+  "86.81": [
+   {
+    "kind": "breadboard",
+    "box": [
+     225,
+     295,
+     140,
+     45
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     370,
+     270,
+     140,
+     55
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     232,
+     292,
+     125,
+     33
+    ],
+    "value": null,
+    "note": "yellow button row"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     375,
+     272,
+     120,
+     35
+    ],
+    "value": null,
+    "note": "red button row"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     421,
+     235,
+     15,
+     15
+    ],
+    "value": null,
+    "note": "red LED, lit"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     370,
+     328,
+     145,
+     32
+    ],
+    "value": "Arduino Mega",
+    "note": "cut off at the bottom"
+   }
+  ],
+  "91.03": [
+   {
+    "kind": "breadboard",
+    "box": [
+     215,
+     292,
+     145,
+     48
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     375,
+     270,
+     140,
+     58
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     228,
+     290,
+     130,
+     35
+    ],
+    "value": null,
+    "note": "yellow button row"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     372,
+     275,
+     120,
+     35
+    ],
+    "value": null,
+    "note": "red button row"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     415,
+     237,
+     15,
+     15
+    ],
+    "value": null,
+    "note": "red LED, lit"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     370,
+     330,
+     140,
+     30
+    ],
+    "value": "Arduino Mega",
+    "note": "cut off at the bottom"
+   }
+  ],
+  "101.59": [
+   {
+    "kind": "breadboard",
+    "box": [
+     215,
+     290,
+     145,
+     48
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     370,
+     270,
+     145,
+     55
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     230,
+     290,
+     125,
+     35
+    ],
+    "value": null,
+    "note": "yellow button row"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     375,
+     275,
+     120,
+     35
+    ],
+    "value": null,
+    "note": "red button row"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     417,
+     236,
+     14,
+     14
+    ],
+    "value": null,
+    "note": "red LED, lit"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     375,
+     330,
+     140,
+     30
+    ],
+    "value": "Arduino Mega",
+    "note": "cut off at the bottom"
+   }
+  ],
+  "115.62": [
+   {
+    "kind": "breadboard",
+    "box": [
+     318,
+     248,
+     65,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     385,
+     238,
+     70,
+     28
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     322,
+     240,
+     130,
+     26
+    ],
+    "value": null,
+    "note": "both button rows, too small"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     407,
+     221,
+     10,
+     10
+    ],
+    "value": null,
+    "note": "red LED, lit"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     378,
+     268,
+     82,
+     28
+    ],
+    "value": "Arduino Mega",
+    "note": ""
+   }
+  ],
+  "119.54": [
+   {
+    "kind": "breadboard",
+    "box": [
+     195,
+     240,
+     155,
+     55
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     350,
+     200,
+     195,
+     65
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     203,
+     237,
+     20,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     232,
+     237,
+     20,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     260,
+     235,
+     18,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     288,
+     232,
+     20,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     320,
+     225,
+     20,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     380,
+     218,
+     25,
+     27
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     407,
+     212,
+     23,
+     28
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     432,
+     205,
+     23,
+     27
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     460,
+     200,
+     22,
+     28
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     485,
+     195,
+     25,
+     27
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "LED",
+    "box": [
+     425,
+     150,
+     16,
+     16
+    ],
+    "value": null,
+    "note": "red LED, lit"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     340,
+     265,
+     215,
+     85
+    ],
+    "value": "Arduino Mega",
+    "note": ""
+   }
+  ],
+  "129.11": [
+   {
+    "kind": "breadboard",
+    "box": [
+     218,
+     245,
+     150,
+     95
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     385,
+     235,
+     155,
+     90
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     232,
+     257,
+     22,
+     24
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     260,
+     256,
+     22,
+     24
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     288,
+     255,
+     22,
+     24
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     315,
+     254,
+     22,
+     24
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     340,
+     252,
+     22,
+     24
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     392,
+     263,
+     23,
+     26
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     417,
+     262,
+     23,
+     26
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     442,
+     260,
+     23,
+     26
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     467,
+     257,
+     23,
+     26
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     492,
+     253,
+     23,
+     26
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "LED",
+    "box": [
+     449,
+     175,
+     16,
+     16
+    ],
+    "value": null,
+    "note": "red LED, lit"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     274,
+     185,
+     14,
+     14
+    ],
+    "value": null,
+    "note": "yellow LED, off"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     380,
+     325,
+     140,
+     35
+    ],
+    "value": "Arduino Mega",
+    "note": "only the header pins at the bottom edge"
+   }
+  ],
+  "134.07": [
+   {
+    "kind": "breadboard",
+    "box": [
+     175,
+     225,
+     150,
+     95
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     340,
+     215,
+     150,
+     75
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     192,
+     242,
+     23,
+     27
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     220,
+     241,
+     23,
+     27
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     245,
+     240,
+     23,
+     27
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     268,
+     238,
+     23,
+     27
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     293,
+     236,
+     24,
+     27
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     345,
+     241,
+     25,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     370,
+     238,
+     25,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     395,
+     234,
+     25,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     420,
+     230,
+     24,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     443,
+     224,
+     24,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "LED",
+    "box": [
+     397,
+     152,
+     16,
+     16
+    ],
+    "value": null,
+    "note": "red LED, lit"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     226,
+     172,
+     14,
+     14
+    ],
+    "value": null,
+    "note": "yellow LED, off"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     310,
+     315,
+     180,
+     45
+    ],
+    "value": "Arduino Mega",
+    "note": "cut off at the bottom"
+   }
+  ],
+  "137.86": [
+   {
+    "kind": "breadboard",
+    "box": [
+     185,
+     240,
+     155,
+     80
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     345,
+     225,
+     155,
+     65
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     202,
+     248,
+     22,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     227,
+     247,
+     23,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     252,
+     246,
+     24,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     275,
+     245,
+     24,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     300,
+     243,
+     24,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     355,
+     250,
+     23,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     378,
+     245,
+     24,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     402,
+     240,
+     23,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     427,
+     236,
+     23,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     450,
+     232,
+     23,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "LED",
+    "box": [
+     232,
+     178,
+     14,
+     14
+    ],
+    "value": null,
+    "note": "yellow LED, lit"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     320,
+     320,
+     170,
+     40
+    ],
+    "value": "Arduino Mega",
+    "note": "cut off at the bottom"
+   }
+  ],
+  "142.60": [
+   {
+    "kind": "breadboard",
+    "box": [
+     180,
+     240,
+     155,
+     95
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     340,
+     220,
+     145,
+     70
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     195,
+     250,
+     22,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     220,
+     249,
+     24,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     247,
+     248,
+     23,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     272,
+     247,
+     23,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     296,
+     244,
+     23,
+     25
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     345,
+     250,
+     22,
+     24
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     370,
+     245,
+     23,
+     24
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     393,
+     240,
+     23,
+     24
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     416,
+     236,
+     24,
+     24
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "switch",
+    "box": [
+     440,
+     231,
+     23,
+     24
+    ],
+    "value": null,
+    "note": ""
+   },
+   {
+    "kind": "LED",
+    "box": [
+     222,
+     181,
+     14,
+     14
+    ],
+    "value": null,
+    "note": "yellow LED, lit"
+   },
+   {
+    "kind": "LED",
+    "box": [
+     395,
+     160,
+     12,
+     12
+    ],
+    "value": null,
+    "note": "red LED, off"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     305,
+     320,
+     170,
+     40
+    ],
+    "value": "Arduino Mega",
+    "note": "cut off at the bottom"
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+set -e
+cd ~/ada; export PYTHONPATH=.; W=/workspace/work; A=runs/p66/p66_640_state.pt; B=runs/p66/p66_960_state.pt
+python $W/deepcache.py $A $W/dc_66.npz
+python $W/deepfinal.py
+python $W/refine66.py
+python $W/pfeat.py $A $B $W/pf_66.npz 3
+python $W/smallfinal.py
+echo ALLDONE

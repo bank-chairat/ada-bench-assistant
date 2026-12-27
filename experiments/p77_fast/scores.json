@@ -1,0 +1,20 @@
+{
+ "v1": {
+  "own": 522,
+  "right": 540,
+  "two": 581,
+  "unsure": 338,
+  "unsure own": 204,
+  "unsure right": 222,
+  "parts": 667
+ },
+ "v2": {
+  "own": 250,
+  "right": 267,
+  "two": 286,
+  "unsure": 132,
+  "unsure own": 62,
+  "unsure right": 79,
+  "parts": 329
+ }
+}

@@ -1,0 +1,770 @@
+{
+ "video": "bigclive_20200609",
+ "drafted_by": "Claude (general AI), from the frame images; must be checked by Bank",
+ "frames": {
+  "39.34": [
+   {
+    "kind": "ignore",
+    "box": [
+     360,
+     65,
+     105,
+     195
+    ],
+    "value": null,
+    "note": "corn LED bulb (product, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     385,
+     360,
+     110,
+     70
+    ],
+    "value": null,
+    "note": "LED bulb (product, D39), under hand"
+   }
+  ],
+  "88.86": [
+   {
+    "kind": "ignore",
+    "box": [
+     25,
+     110,
+     270,
+     370
+    ],
+    "value": null,
+    "note": "HOPI plug-in power meter (not in tool list, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     340,
+     45,
+     90,
+     215
+    ],
+    "value": null,
+    "note": "corn LED bulb (product, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     530,
+     215,
+     175,
+     150
+    ],
+    "value": null,
+    "note": "LED bulb (product, D39), lit"
+   }
+  ],
+  "196.07": [
+   {
+    "kind": "tool: multimeter",
+    "box": [
+     330,
+     0,
+     250,
+     360
+    ],
+    "value": null,
+    "note": "multimeter, bottom under hand"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     450,
+     290,
+     140,
+     100
+    ],
+    "value": null,
+    "note": "corn LED bulb (product, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     570,
+     0,
+     120,
+     105
+    ],
+    "value": null,
+    "note": "LED bulb (product, D39)"
+   }
+  ],
+  "216.09": [
+   {
+    "kind": "tool: multimeter",
+    "box": [
+     350,
+     0,
+     225,
+     425
+    ],
+    "value": null,
+    "note": "multimeter"
+   },
+   {
+    "kind": "tool: test probe",
+    "box": [
+     0,
+     180,
+     210,
+     60
+    ],
+    "value": null,
+    "note": "probe, red tip"
+   },
+   {
+    "kind": "tool: test probe",
+    "box": [
+     290,
+     190,
+     355,
+     200
+    ],
+    "value": null,
+    "note": "probe, black tip"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     120,
+     180,
+     190,
+     80
+    ],
+    "value": null,
+    "note": "corn LED bulb (product, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     570,
+     0,
+     120,
+     105
+    ],
+    "value": null,
+    "note": "LED bulb (product, D39)"
+   }
+  ],
+  "230.99": [
+   {
+    "kind": "tool: multimeter",
+    "box": [
+     355,
+     0,
+     220,
+     460
+    ],
+    "value": null,
+    "note": "multimeter"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     165,
+     10,
+     110,
+     225
+    ],
+    "value": null,
+    "note": "corn LED bulb (product, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     570,
+     0,
+     120,
+     105
+    ],
+    "value": null,
+    "note": "LED bulb (product, D39)"
+   }
+  ],
+  "255.58": [
+   {
+    "kind": "ignore",
+    "box": [
+     335,
+     10,
+     165,
+     270
+    ],
+    "value": null,
+    "note": "corn LED bulb (product, D39), in hands"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     570,
+     0,
+     120,
+     105
+    ],
+    "value": null,
+    "note": "LED bulb (product, D39)"
+   }
+  ],
+  "262.05": [
+   {
+    "kind": "ignore",
+    "box": [
+     300,
+     130,
+     265,
+     110
+    ],
+    "value": null,
+    "note": "corn LED bulb (product, D39), in hands"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     570,
+     0,
+     120,
+     105
+    ],
+    "value": null,
+    "note": "LED bulb (product, D39)"
+   }
+  ],
+  "270.52": [
+   {
+    "kind": "ignore",
+    "box": [
+     320,
+     150,
+     210,
+     90
+    ],
+    "value": null,
+    "note": "corn LED bulb (product, D39), in hands"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     570,
+     0,
+     120,
+     105
+    ],
+    "value": null,
+    "note": "LED bulb (product, D39)"
+   }
+  ],
+  "328.42": [
+   {
+    "kind": "capacitor",
+    "box": [
+     495,
+     170,
+     50,
+     25
+    ],
+    "value": null,
+    "note": "green electrolytic capacitor"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     440,
+     80,
+     80,
+     90
+    ],
+    "value": null,
+    "note": "opened bulb and board, behind magnifier"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     570,
+     0,
+     120,
+     105
+    ],
+    "value": null,
+    "note": "LED bulb (product, D39)"
+   }
+  ],
+  "383.96": [
+   {
+    "kind": "board/module",
+    "box": [
+     455,
+     155,
+     60,
+     45
+    ],
+    "value": null,
+    "note": "bare LED driver board"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     420,
+     155,
+     40,
+     25
+    ],
+    "value": null,
+    "note": "green electrolytic capacitor"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     440,
+     80,
+     95,
+     105
+    ],
+    "value": null,
+    "note": "bulb base, opened (product part)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     430,
+     235,
+     90,
+     80
+    ],
+    "value": null,
+    "note": "bulb end cap (product part)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     570,
+     0,
+     120,
+     105
+    ],
+    "value": null,
+    "note": "LED bulb (product, D39)"
+   }
+  ],
+  "401.06": [
+   {
+    "kind": "board/module",
+    "box": [
+     445,
+     155,
+     60,
+     50
+    ],
+    "value": null,
+    "note": "bare LED driver board"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     475,
+     120,
+     25,
+     45
+    ],
+    "value": null,
+    "note": "green electrolytic capacitor, upright"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     315,
+     125,
+     140,
+     105
+    ],
+    "value": null,
+    "note": "corn LED bulb (product, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     495,
+     150,
+     100,
+     80
+    ],
+    "value": null,
+    "note": "bulb base, opened (product part)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     570,
+     0,
+     120,
+     105
+    ],
+    "value": null,
+    "note": "LED bulb (product, D39)"
+   }
+  ],
+  "471.84": [],
+  "486.45": [
+   {
+    "kind": "ignore",
+    "box": [
+     170,
+     140,
+     460,
+     330
+    ],
+    "value": null,
+    "note": "bag of SMD resistor tapes; parts too small to box one by one"
+   }
+  ],
+  "497.65": [],
+  "528.08": [
+   {
+    "kind": "ignore",
+    "box": [
+     420,
+     0,
+     105,
+     85
+    ],
+    "value": null,
+    "note": "LED disc board with parts, partly off frame"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     535,
+     0,
+     210,
+     80
+    ],
+    "value": null,
+    "note": "LED bulb (product, D39)"
+   }
+  ],
+  "605.93": [
+   {
+    "kind": "ignore",
+    "box": [
+     100,
+     0,
+     90,
+     150
+    ],
+    "value": null,
+    "note": "corn LED bulb (product, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     15,
+     120,
+     80,
+     70
+    ],
+    "value": null,
+    "note": "bulb base, opened (product part)"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     85,
+     95,
+     50,
+     50
+    ],
+    "value": null,
+    "note": "bare LED driver board"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     145,
+     145,
+     40,
+     35
+    ],
+    "value": null,
+    "note": "red film capacitor"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     295,
+     155,
+     180,
+     140
+    ],
+    "value": null,
+    "note": "LED bulb (product, D39) with LED disc, in hands"
+   }
+  ],
+  "637.45": [
+   {
+    "kind": "ignore",
+    "box": [
+     130,
+     270,
+     230,
+     210
+    ],
+    "value": null,
+    "note": "HOPI plug-in power meter (not in tool list, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     115,
+     0,
+     70,
+     150
+    ],
+    "value": null,
+    "note": "corn LED bulb (product, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     60,
+     160,
+     75,
+     70
+    ],
+    "value": null,
+    "note": "bulb base, opened (product part)"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     130,
+     150,
+     45,
+     45
+    ],
+    "value": null,
+    "note": "bare LED driver board"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     175,
+     160,
+     30,
+     35
+    ],
+    "value": null,
+    "note": "red film capacitor"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     600,
+     370,
+     100,
+     70
+    ],
+    "value": null,
+    "note": "LED disc, in hand"
+   }
+  ],
+  "657.56": [
+   {
+    "kind": "ignore",
+    "box": [
+     195,
+     175,
+     200,
+     305
+    ],
+    "value": null,
+    "note": "HOPI plug-in power meter (not in tool list, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     115,
+     0,
+     70,
+     150
+    ],
+    "value": null,
+    "note": "corn LED bulb (product, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     60,
+     160,
+     75,
+     70
+    ],
+    "value": null,
+    "note": "bulb base, opened (product part)"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     130,
+     150,
+     45,
+     45
+    ],
+    "value": null,
+    "note": "bare LED driver board"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     178,
+     160,
+     25,
+     35
+    ],
+    "value": null,
+    "note": "red film capacitor"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     430,
+     115,
+     200,
+     365
+    ],
+    "value": null,
+    "note": "LED bulb (product, D39) lit, with pink lamp holder"
+   }
+  ],
+  "687.44": [
+   {
+    "kind": "ignore",
+    "box": [
+     195,
+     250,
+     250,
+     230
+    ],
+    "value": null,
+    "note": "HOPI plug-in power meter (not in tool list, D39)"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     175,
+     175,
+     35,
+     35
+    ],
+    "value": null,
+    "note": "red film capacitor"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     520,
+     120,
+     70,
+     90
+    ],
+    "value": null,
+    "note": "corn LED bulb (product, D39)"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     520,
+     230,
+     40,
+     40
+    ],
+    "value": null,
+    "note": "bare LED driver board"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     535,
+     270,
+     110,
+     200
+    ],
+    "value": null,
+    "note": "pink lamp holder (product)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     545,
+     10,
+     205,
+     125
+    ],
+    "value": null,
+    "note": "LED bulb (product, D39) with LED disc"
+   }
+  ],
+  "753.81": [
+   {
+    "kind": "ignore",
+    "box": [
+     180,
+     145,
+     70,
+     50
+    ],
+    "value": null,
+    "note": "bulb base, opened (product part)"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     250,
+     150,
+     60,
+     25
+    ],
+    "value": null,
+    "note": "bare LED driver board"
+   },
+   {
+    "kind": "capacitor",
+    "box": [
+     235,
+     210,
+     40,
+     30
+    ],
+    "value": null,
+    "note": "red film capacitor"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     300,
+     95,
+     120,
+     110
+    ],
+    "value": null,
+    "note": "corn LED bulb (product, D39)"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     415,
+     65,
+     190,
+     195
+    ],
+    "value": null,
+    "note": "LED bulb (product, D39) with LED disc"
+   }
+  ]
+ }
+}

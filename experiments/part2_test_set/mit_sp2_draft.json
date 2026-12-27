@@ -1,0 +1,666 @@
+{
+ "video": "mit_sp2",
+ "drafted_by": "Claude (general AI), from the frame images; must be checked by Bank",
+ "frames": {
+  "32.19": [],
+  "75.65": [],
+  "147.28": [],
+  "19.73": [
+   {
+    "kind": "breadboard",
+    "box": [
+     205,
+     140,
+     130,
+     75
+    ],
+    "value": null,
+    "note": "small breadboard on the laptop"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     210,
+     140,
+     120,
+     55
+    ],
+    "value": null,
+    "note": "LEDs and buttons on the small breadboard, too small to separate"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     360,
+     145,
+     105,
+     95
+    ],
+    "value": null,
+    "note": "Arduino board, model not readable"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     445,
+     195,
+     120,
+     95
+    ],
+    "value": null,
+    "note": "breadboard with red/green/blue LEDs"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     450,
+     195,
+     110,
+     65
+    ],
+    "value": null,
+    "note": "LED rows, too small to separate"
+   }
+  ],
+  "22.87": [
+   {
+    "kind": "ignore",
+    "box": [
+     250,
+     120,
+     380,
+     200
+    ],
+    "value": null,
+    "note": "motion blur, parts not separable"
+   }
+  ],
+  "60.26": [
+   {
+    "kind": "breadboard",
+    "box": [
+     375,
+     255,
+     125,
+     75
+    ],
+    "value": null,
+    "note": "small breadboard on the laptop"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     380,
+     255,
+     115,
+     50
+    ],
+    "value": null,
+    "note": "LEDs and buttons on the small breadboard, too small to separate"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     515,
+     220,
+     125,
+     140
+    ],
+    "value": null,
+    "note": "Arduino and wires at the edge, unclear"
+   }
+  ],
+  "62.71": [
+   {
+    "kind": "breadboard",
+    "box": [
+     350,
+     295,
+     135,
+     65
+    ],
+    "value": null,
+    "note": "small breadboard on the laptop"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     355,
+     295,
+     125,
+     45
+    ],
+    "value": null,
+    "note": "LEDs and buttons on the small breadboard, too small to separate"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     495,
+     255,
+     145,
+     105
+    ],
+    "value": null,
+    "note": "wires and Arduino at the edge, unclear"
+   }
+  ],
+  "65.89": [
+   {
+    "kind": "breadboard",
+    "box": [
+     350,
+     265,
+     135,
+     85
+    ],
+    "value": null,
+    "note": "small breadboard on the laptop"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     355,
+     265,
+     125,
+     55
+    ],
+    "value": null,
+    "note": "LEDs and buttons on the small breadboard, too small to separate"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     530,
+     240,
+     110,
+     120
+    ],
+    "value": null,
+    "note": "Arduino and wires at the edge, unclear"
+   }
+  ],
+  "91.56": [
+   {
+    "kind": "ignore",
+    "box": [
+     420,
+     265,
+     140,
+     100
+    ],
+    "value": null,
+    "note": "bench far away, parts not separable"
+   }
+  ],
+  "97.53": [
+   {
+    "kind": "breadboard",
+    "box": [
+     355,
+     290,
+     120,
+     70
+    ],
+    "value": null,
+    "note": "small breadboard on the laptop"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     360,
+     290,
+     110,
+     45
+    ],
+    "value": null,
+    "note": "LEDs and buttons on the small breadboard, too small to separate"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     470,
+     250,
+     170,
+     110
+    ],
+    "value": null,
+    "note": "motion blur, Arduino and LED board"
+   }
+  ],
+  "103.62": [
+   {
+    "kind": "breadboard",
+    "box": [
+     305,
+     250,
+     105,
+     75
+    ],
+    "value": null,
+    "note": "small breadboard on the laptop"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     310,
+     250,
+     95,
+     50
+    ],
+    "value": null,
+    "note": "LEDs and buttons on the small breadboard, too small to separate"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     430,
+     265,
+     90,
+     70
+    ],
+    "value": null,
+    "note": "Arduino board, model not readable"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     490,
+     265,
+     115,
+     85
+    ],
+    "value": null,
+    "note": "breadboard with red/green/blue LEDs"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     495,
+     265,
+     105,
+     55
+    ],
+    "value": null,
+    "note": "LED rows, too small to separate"
+   }
+  ],
+  "110.69": [
+   {
+    "kind": "breadboard",
+    "box": [
+     300,
+     225,
+     120,
+     85
+    ],
+    "value": null,
+    "note": "small breadboard on the laptop"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     305,
+     225,
+     110,
+     55
+    ],
+    "value": null,
+    "note": "LEDs and buttons on the small breadboard, too small to separate"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     430,
+     240,
+     90,
+     85
+    ],
+    "value": null,
+    "note": "Arduino board, model not readable"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     510,
+     255,
+     115,
+     95
+    ],
+    "value": null,
+    "note": "breadboard with red/green/blue LEDs"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     515,
+     255,
+     105,
+     65
+    ],
+    "value": null,
+    "note": "LED rows, too small to separate"
+   }
+  ],
+  "114.75": [
+   {
+    "kind": "breadboard",
+    "box": [
+     310,
+     240,
+     115,
+     75
+    ],
+    "value": null,
+    "note": "small breadboard on the laptop"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     315,
+     240,
+     105,
+     50
+    ],
+    "value": null,
+    "note": "LEDs and buttons on the small breadboard, too small to separate"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     440,
+     245,
+     90,
+     90
+    ],
+    "value": null,
+    "note": "Arduino board, model not readable"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     515,
+     255,
+     115,
+     85
+    ],
+    "value": null,
+    "note": "breadboard with red/green/blue LEDs"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     520,
+     255,
+     105,
+     60
+    ],
+    "value": null,
+    "note": "LED rows, too small to separate"
+   }
+  ],
+  "120.95": [
+   {
+    "kind": "breadboard",
+    "box": [
+     320,
+     245,
+     125,
+     95
+    ],
+    "value": null,
+    "note": "small breadboard on the laptop"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     325,
+     245,
+     115,
+     60
+    ],
+    "value": null,
+    "note": "LEDs and buttons on the small breadboard, too small to separate"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     450,
+     235,
+     85,
+     100
+    ],
+    "value": null,
+    "note": "Arduino board, model not readable"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     535,
+     275,
+     105,
+     85
+    ],
+    "value": null,
+    "note": "breadboard with red/green/blue LEDs"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     540,
+     275,
+     100,
+     60
+    ],
+    "value": null,
+    "note": "LED rows, too small to separate"
+   }
+  ],
+  "123.14": [
+   {
+    "kind": "breadboard",
+    "box": [
+     320,
+     255,
+     120,
+     85
+    ],
+    "value": null,
+    "note": "small breadboard on the laptop"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     325,
+     255,
+     110,
+     55
+    ],
+    "value": null,
+    "note": "LEDs and buttons on the small breadboard, too small to separate"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     465,
+     250,
+     90,
+     105
+    ],
+    "value": null,
+    "note": "Arduino board, model not readable"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     540,
+     265,
+     100,
+     95
+    ],
+    "value": null,
+    "note": "breadboard with red/green/blue LEDs"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     545,
+     265,
+     95,
+     70
+    ],
+    "value": null,
+    "note": "LED rows, too small to separate"
+   }
+  ],
+  "129.06": [
+   {
+    "kind": "breadboard",
+    "box": [
+     320,
+     265,
+     130,
+     85
+    ],
+    "value": null,
+    "note": "small breadboard on the laptop"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     325,
+     265,
+     120,
+     55
+    ],
+    "value": null,
+    "note": "LEDs and buttons on the small breadboard, too small to separate"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     450,
+     260,
+     100,
+     95
+    ],
+    "value": null,
+    "note": "Arduino board, model not readable"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     560,
+     290,
+     80,
+     70
+    ],
+    "value": null,
+    "note": "breadboard with red/green/blue LEDs"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     560,
+     290,
+     80,
+     55
+    ],
+    "value": null,
+    "note": "LED rows, too small to separate"
+   }
+  ],
+  "132.00": [
+   {
+    "kind": "breadboard",
+    "box": [
+     350,
+     255,
+     125,
+     85
+    ],
+    "value": null,
+    "note": "small breadboard on the laptop"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     355,
+     255,
+     115,
+     55
+    ],
+    "value": null,
+    "note": "LEDs and buttons on the small breadboard, too small to separate"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     480,
+     240,
+     160,
+     120
+    ],
+    "value": null,
+    "note": "Arduino and LED board at the edge, unclear"
+   }
+  ],
+  "137.06": [
+   {
+    "kind": "breadboard",
+    "box": [
+     350,
+     240,
+     120,
+     75
+    ],
+    "value": null,
+    "note": "small breadboard on the laptop"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     355,
+     240,
+     110,
+     50
+    ],
+    "value": null,
+    "note": "LEDs and buttons on the small breadboard, too small to separate"
+   },
+   {
+    "kind": "board/module",
+    "box": [
+     470,
+     250,
+     95,
+     90
+    ],
+    "value": null,
+    "note": "Arduino board, model not readable"
+   },
+   {
+    "kind": "breadboard",
+    "box": [
+     540,
+     265,
+     100,
+     95
+    ],
+    "value": null,
+    "note": "breadboard with red/green/blue LEDs"
+   },
+   {
+    "kind": "ignore",
+    "box": [
+     545,
+     265,
+     95,
+     70
+    ],
+    "value": null,
+    "note": "LED rows, too small to separate"
+   }
+  ]
+ }
+}

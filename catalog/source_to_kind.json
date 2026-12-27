@@ -1,0 +1,17 @@
+{
+ "about": "D44: how each training source's classes become our kinds (catalog/kinds_model.json). 'hidden' = learned but not shown; null = label dropped (not a part we label, e.g. wires and resistor legs). ElectroCom61 uses catalog/electrocom61_to_kind.json (null there = hidden).",
+ "ai_breadboard": {
+  "Breadboard": "breadboard",
+  "IC": "chip",
+  "Line_area": null,
+  "capacitor": "capacitor",
+  "diode": "diode",
+  "led": "LED",
+  "resistor": "resistor"
+ },
+ "resistor_detection": {
+  "breadboard": "breadboard",
+  "resistor": "resistor",
+  "wire": null
+ }
+}

@@ -1,0 +1,146 @@
+%%bash
+set -e
+pip install -q ultralytics==8.4.234
+SRC=$(find /kaggle/input -maxdepth 6 -type d -path "*/ada/experiments" | head -1 | xargs dirname)
+W=/kaggle/working
+rm -rf $W/ada && mkdir -p $W/ada/data_cloud /tmp/data /tmp/data2 && cd $W/ada
+cp -r $SRC/ada $SRC/experiments $SRC/catalog $SRC/tools $SRC/runs .
+cp -r $SRC/data/kinds_commons3 /tmp/data/
+cp -r /tmp/data/kinds_commons3 /tmp/data2/
+sed "s#__ROOT__#/tmp/data/kinds_commons3#" $SRC/data/kinds_commons3/data.yaml > data_cloud/kinds_commons3.yaml
+sed "s#__ROOT__#/tmp/data2/kinds_commons3#" $SRC/data/kinds_commons3/data.yaml > data_cloud/kinds_commons3_b.yaml
+head -3 data_cloud/*.yaml
+ls /tmp/data/kinds_commons3/train/images | wc -l
+cat > /tmp/fix_labels.py <<'PY'
+import base64, glob, zlib
+rows = [ln.split() for ln in open("/tmp/fixes.txt") if ln.strip()]
+bad = [i + 1 for i, (r, c) in enumerate(rows) if f"{zlib.crc32(r.encode()) & 0xffff:04x}" != c]
+assert not bad, f"damaged lines: {bad}"
+raw = zlib.decompress(base64.b64decode("".join(r for r, _ in rows)))
+k = int.from_bytes(raw[:2], "big")
+bits, p = "".join(f"{b:08b}" for b in raw[2 + k:]), 0
+def take(n):
+    global p
+    p += n
+    return int(bits[p - n:p], 2)
+files = dropped = added = 0
+for key in raw[2:2 + k].decode().split():
+    count, nd, na = take(8), take(8), take(8)
+    drop = {take(8) for _ in range(nd)}
+    add = [[take(5)] + [take(11) / 2047 for _ in range(4)] for _ in range(na)]
+    rnd, pic = key.split("/")
+    paths = [q for r in ("/tmp/data", "/tmp/data2") for m in ("", "_r1", "_r2", "_r3", "_r4") for q in glob.glob(f"{r}/kinds_commons3/train/labels/{rnd}{m}__{pic}.txt")]
+    assert len(paths) == 10, (key, len(paths))
+    for q in paths:
+        old = [ln for ln in open(q).read().split("\n") if ln.strip()]
+        assert len(old) == count, (q, len(old), count)
+        new = [ln for i, ln in enumerate(old) if i not in drop]
+        new += [f"{c} {(a + x) / 2:.6f} {(b + y) / 2:.6f} {x - a:.6f} {y - b:.6f}" for c, a, b, x, y in add]
+        open(q, "w").write("\n".join(new) + "\n")
+        files += 1
+    dropped += nd
+    added += na
+print("LABELS CORRECTED", files, "files;", dropped, "boxes dropped,", added, "added per copy")
+assert (files, dropped, added) == (1220, 310, 470)
+PY
+cat > /tmp/fixes.txt <<'TXT'
+eNpdlnk8VOsfx885c2aMMRjbNLSNbGOQ2YxpP9bIkCJLSUiSJeJ2UaqZISXJUpESsm8pS0UU cd50
+I8rSYk17ttxbqttGrm73/qbb7/Wr5zf/vec83+3zfJ/v8xCGt4aFhobtjDTdypL96D8TDyA+ 4092
+QAKAlvxMbMALmw0QByDACxvwwgHsuIAdl/sz8YCVPPAb4NMMyMwMsDMDIpgBtZuZbwlg/f8f 9f95
+QBwzoBI+4JlvDhCw0hz4JuD/XxwBsFjwczFs1s8JsAEp2YCUbM7PPtlcHkCAHQ9YCQjL5nEA bb8e
+AqLzAJ88M4B+LpENyMw24wMEZM0HIvCBCHwggjmQpzngUwBUJAByAdTlAK3JYfMA+jkeB9CT 5f06
+AzQqhwP45ALfAK05gLocQE8OoAsHaC4OoBKHD2TNB+zMgTwBlTjm4EogggBYKQAyEwC6CABd 99a9
+lvzPjgPOge/IA5ADopkZiEsA5IOef7TGv2gO2v4ohgOeGs6/RwNwxQZtOWzAM+fH2PkXef8T e7dd
+jQuOy+/IBZEH4hIA2aDtj6y+Ixjox+HmgoOSC07K7wimwQHT4JiBaA4i6PlH+d8RtOWCtjyw 8caa
+Ih642AysiA8u5oMl8MG4fLAiPuiZD6bBB7XiL5HHoQiOwDnXzkk5S5u1n9KwhUOJxwg87G7w 38ce
+3G3c1GEKJjIYbKt7SMfXnZz7MRZnm5oyWw+nBa9O/p2Aw+FQvEr+MoNeNvGegdpwa3rB+NIX 2061
++ZAPhtEdqSmDMW783JHHH72daZBmTlBUSfcDx82HllyeMVhzI9chFoUQ1YSQEO038un8zJXT 8808
+YgiKv+6hJgltjZgcJV5mOUOUlZti5N6VMohEujvzVsgFXQpKkXcs++d1pZLfpMfgArxq+SWj 7ee4
+qg/yux/beu6DRdIWKWzBPyOcioK2dR0sMkVsZhL1C//0/7o86+T4rcQA/fpKHWbaMUmKSsm6 9b76
+37aF4SCx5NSNOnV8IBqi3jDpt4h72/p1PV0ka1tnPyxhvvYYLU/7/NHEJ+vaHt0pfEtCCQSi ba4c
+VRtTld2wT+Pi4AV5RPxsdm0G3CISw9YP/bl1WZKoCFvinXAWhaXj/TIutyq6ZnBgULDcM5j0 85cb
+KjtPiUgiEElkxdFne3Bd+N69HgmqkhgL0jkV0YcxHvlkgo3dyS/lLc50jIXZZBoyvGcW4xit cc5b
+b6LnGka+19/oX2q1tfqEHEqQyU0g3DgYm28LW222SUmFXKvhc/0+xCUhdqHhe387+fcwnK0S b131
+c96ukkykQfgLdosOVOT0QCnZUX8pBl/1KvmbtuX22NA/qHqxoLDUUmlQN+AJ5kOn0zmbrZ4e b808
+9pA3PzX2plRAIxKJ5Ezih9EAxIkk+KI9jccRYBzKq4xzu7oifef4Vb18Ke9t7GRrXpjbtkeb a737
+MssnI5ouzO5OSBvelE0nU4hkisQzXpHaZ9FzrzOpUlu4fWLbfdiLbTtvFMakIpFU/niv23FX 6a1c
+tGOxuWVLTaDHnHq9HYfq+kyfBFrdpKmVLda+pdeZTMBDePTcmoFEF8mCYk3LUkfbl9Qjd5Gh c475
+U5mpAdVhXtKBKR8WkUI8EntFePpUVY5Za9ZbCpmCoAQSWWl1kdLYX9m6Bw4PVDmntfYert6S 2ff5
+WBoctaApntIeXTAvn6yk5RZ7itEmrY78pJpR1ptkR0TJKMEhUj+sbVZPku++uDm94P7jOdGw 1d0e
+e0FR1om83P6r2X3Ymi77ZcwHdBqdSNEsqG5svjDgOjj7yHCl4Zh2xQqW8Cp24qy1RASJj3pO 1924
+xMTDIgw72lZ+tk8qU1dkTe+7eHNdv7+ZYjOj5dLU/IkM3Y19bR++fKKgKEq2rWI/U3Hasypv 2dab
+cqJMLIKzdlMDxr9aj3i7dB6WhKXtGhWm+rAwCstq5cNVw6bsTNKZ4GT17gjburLf9azCtNxK 2e60
+v5/BWIPkCNVEUlMrGad90Mv/GJwzLPLxoWMBy5yWUizgVTf30ebRC2oF2U4UIkTpLCc1d+/X efe9
+4Xy59wlTaUsobbXSe+HYkbkWE0G3E09PXon14ygf/cMGXhB188gonQJppsUdi04V2rrJ5xhC ebd8
+OkNob/weWSciKJ7be+zR6UT5mPX6v21DRwNfq1R3VrHcoVsUDFJbbofLYZayaDQihXai/WzA a9a9
+n8OO1O7rwvHtV7SWXOvAo3gYwaGq967cMeLLV3mtLso++qlkcXRziue7fbfsrfN1wkvXB7IY 94f2
+sl2m0Rkn2se2PTZ2XPr+umLG9hcmjTuVOU9cFcUVK2yWRynMSd+KlywyHc4TieiYj8T+j2ux 658e
+TrtYJX0vAx6eRW6/TrN42avP3zBMJhAhlOB/tcPT5TBv12bXF09WmBVNRzcvdHNJHg3H/mu9 d96b
+99cEk8BeWwcr8zrDYv/YV9Ptb59p2CYGIRASijs2bYrDIbLE19fbpD2MLrdrjPmafLS1JHZL f609
+zagLNWvHCLx4k7AjXESn0Ci05BtWdk5NtiPPCxlu/s3s+3cYKIwgqq6hDhlM4pNLhQc1IJGF c7b3
+SDgz16s5c21UkPeqOm1e2aLJsuHCkNicumzHZ6UrYtHTEUfOv7qLwAgUpLBO7dUDzXk1h/yn 7911
+ZCMHgzb+6jVgd1+sUs14v9mKJ/dq+uXwWTxr7+6/nJY2NZ1JJSBERKPEbzRFmT0ZpehtRLzR 5b68
+0Z+yLP4XXQ4l+79SJcTKTfNspPalBkvGWYUDWdmf2G+911/bcxmBCIHGL0srNdWuSMIu8+S/ 1891
+WAi2acEYZqGoqSv3fExEp4sUvfRqvSPi1o4PJU08qPg00mgWv8Hy/KPGFhQiEs3XjQ9K9y3Y 2e88
+RJ3fKV9lcujX8fh3VOu54RgGWV7a/uhz8fstVk9TXASysY5ba4m/Yl7a9eLz5U3puqfvUitO ded7
+qLpGJG2YFUP4U70c9YMmwrxNBaQzAYHkp8MOUp3B03lePdnpl/eG9ti48TQ30vUG52ma0NR2 1cef
+Zu282iDWuz7+UguqyfpCC0vc35Wjy6LLhhtFZ7n9odYw+CT5uN8v0SiEz0Bs/TYulbUv0hJ5 7588
+NmlVIOfP4rD9fYhYAsMS+TePSkMPt6uYxOe266dzJ1d6jT+ZaU8JeECE2MlBNanVtK7RxJWN 42e5
+dYZrnrza+0rDPOpzsdY1btN0JE3VXctSP1rU4iPyEeVfVDmzYK22B0k5xbj7yfituPtpOsqK aaa4
+c77KohPXBLkYeVbig82nTZQluWxm06PbBzakeyS1YNCEr0KOfbOzQ1SZXe4Mz2X2wS5Mbdan e2bf
+r1zX3sBqu4aVGvXAm5r5idut3OznyaS83cNcNt2gu/9hufJkzUrHKNh8mEYLhIhqNtYukfun ea92
+Kt6f2JJ06kEvfWbxTMQve+6lT2i+ac26t9YmsOjrp8L8hsioOfd7txyZm3U+r7rdvvczzbW1 0177
+fEhhQD7rgMG0AP37uvoNKpI2wawtFIthCJPC1q+LK6kXFsV9CLDoK6mNqvpUoDokNd3d0UNT 6ca0
+p6Gyma/uQkWGaNOGSdoVRz9z5zv1GJ7QjLCRU7POueIUq2J7b/U7qacz3Rli8Sqpjy9hC5/O 22df
+xJ8RKnYXW5gymRBCctow6ZmqBEN4EgyjqC71fWoJIhKJGtZKErf+2SqGYVjcitU+CFUKa+tu 08fa
+wb1S1u1OxuV8ad0Vnj1VGGJMJkMUzS7PhInDH0iV9RetGPhtvpomuQgMQ1DdvvP34zjZKf13 5acb
+qvr9IDrd/2BNgOm9PB8KxVlf1++iS/hhBoPh4RMY4b0jKW7HRYWL5RcLAglrNmw0rMN5Mc+/ 264e
+ewR3nXQPDEUhUZyVuCJrwXCEaGuyXtGK9xCdhdV0DC3jLoxemN+ZJBSoatd1fz6sTiLJ7iEi f809
+abx0pMzsH4fdkmrmpqLC7o6D3hYqOU1ZCVDKcX3vnp5wOgVbr2e/9GLQjB2DIRtyrGV9IdId 1a10
+GjMuO7ke8neZH7msKUe03ZlntrXwVEv/HzqyXcAUzFWrosvz8r6N9oNLetsX9MiGeY6LYbzW fdb1
+qNo+bohQdnHTZ0pbgjZgJkFeV07rkeTw8Lcng5w8V7JFOasyq3tAICd2pPHHS1/7+v7+5hGz 326a
+xeIErH6c5WFn9++gZQkwO6T6pXJwNHIJUiymIs5RR8r7IXr4OYkd5LDUN5FqbTDaMlaoL7xr a380
+Ed7hsny1uZGuuDLu2R0X+nJjY5Qiu2V0GcYsnsCSt6q8+G/EE3JYXoRu3FB79rP4zY3fTTDY 6399
+2Fsv5pioUkXNsMcn3KOhl8Fikz89mwohTafwJqn4QcljQj+a2z69vZIgke2fBElPG9rYvkd+ f5c3
+c/D5xibr+vsL5Z6v900yyPwDEzAY33I2XMyKkfobnyr1D8x/QPJZGdxpimYYqw10I9XU4Izt 4a44
+aCsi615LK6t4FDuod9ovB1pVW8ZcH65Nwk6VNxRZw7mu6iqPNTq/Ckmrf6nwpiptls4eMk9y 6a24
+93McPCPdUqv4tB8Ra9NFLSOwtoW4VTnGOEPQIPZNyDzxzCdFOGT/qd5q3z8nyzbq+BJVbv+G 9f3f
+hAWtKZtG+msn3730Zr7YcalWvqfiS3xjajidjjmTVosEYxclT2PUM8cpRCJKJLTaaT+8j2au 352f
+PHl2OwH/74WIh9mkkugOmKlRrB/c8soBPSCgVxEiPuq2WCYUuOeLnBmMb7tkN7dxXbRyvTKc 0a91
+2nwl3LDu0A4tqYbGao0N/qRqnXmSVxIpDEnFreQVxeu8G3x3jmZNZ9QVV+8pT6zZhj3OKQqX 2170
+PfFQSskRYWXwB9L9t9XkRgUYlld43dP7MQaBZO/ZIjdBf5BFC4a1fKXXOaaNjowM0zHfbwqc 1b98
+k44iiyz9EiJeTyis4Lpd3hrlnXX0o/aqCyGuycuGCByjttkP2bs19rvNmSpTOH9tlYtNZ1bG 49e1
+za5frHuFJVEYxr2ZPpZD07bmpbMHVNs9nH5VJQWNVxb0E9gOf+4IxMXcemZh0wqLZa9E2ELc 3475
+9cGTrBqJrU88n1rBYk4dvfMgzzDOoUaJqDZ4yzPzKjFKS+cSgYR+628i8rT29qJ/xJc9fnPc 36ce
+B13fZZR4G14YOaX4PM8Hc6bQWetWl91gGtIN5t0rMSPWKB0VHimXU3j6XK4BLT3+0W2f7A0F ae6f
+QWJZs9VrMnJ7O6Cmp5PM+Jadb3ofLndmbUTuTFK0XsARUwy1WYO+zlElAkF2wN0b2CNPFXHy 347e
+RxT3O4vjB/gvdiAWYhEmkumulbtGmDFhukVOVZOhZmIWqaodzSjbW3+LQmua2X7Q1mtg5Yzh ce44
+8H9fQOGhCU7L/uKbGMx3iDwZk+fu/lpc6WT5rA0yWbqo2UgkYLAg2bnkdvnIrTZpcPZ47mok 34aa
+NBraELnfiyo+PvceOafU16ixW9Q2Ebm8BPv+5DO4EVW8KE5torZfd+TItao32bz/AGB0AkM= 1386
+TXT
+python /tmp/fix_labels.py
+rm -f /tmp/data*/kinds_commons3/train/labels.cache
+COMMON="--epochs 25 --model yolo11s.yaml --init runs/pretrained/yolo11s_state.pt --device 0 --workers 2 --patience 20 --save-period 5"
+set +e
+CUDA_VISIBLE_DEVICES=0 python -m experiments.part3_detector.train --name commons3f_s --data data_cloud/kinds_commons3.yaml --batch 16 $COMMON > $W/commons3f_s.log 2>&1 &
+A=$!
+CUDA_VISIBLE_DEVICES=1 python -m experiments.part3_detector.train --name commons3f_s960 --data data_cloud/kinds_commons3_b.yaml --batch 8 --imgsz 960 $COMMON > $W/commons3f_s960.log 2>&1 &
+B=$!
+wait $A; echo "commons3f_s exit $?"
+wait $B; echo "commons3f_s960 exit $?"
+python - <<'PY'
+import glob, os, torch
+for f in sorted(glob.glob("runs/commons3f_s*/weights/*.pt")):
+    ck = torch.load(f, map_location="cpu", weights_only=False)
+    m = ck.get("ema") or ck["model"]
+    st = {k: v.half() if v.is_floating_point() else v for k, v in m.state_dict().items()}
+    out = "/kaggle/working/" + f.split("/")[1] + "_" + os.path.basename(f)[:-3] + "_state.pt"
+    torch.save({"state": st, "names": dict(m.names), "epoch": ck.get("epoch")}, out)
+    print(out, os.path.getsize(out))
+PY
+cp runs/commons3f_s/results.csv $W/commons3f_s_results.csv
+cp runs/commons3f_s960/results.csv $W/commons3f_s960_results.csv
+tail -c 1500 $W/commons3f_s.log
+tail -c 1500 $W/commons3f_s960.log
+mkdir -p /tmp/keep && mv $W/ada /tmp/keep/
+ls -lh $W
